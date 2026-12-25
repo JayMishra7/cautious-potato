@@ -4,14 +4,14 @@
   "city": "Mumbai",
   "country": "India",
   "working_version": "v001",
-  "status": "planned",
+  "status": "blockout_exported",
   "target_platform": "mobile-web",
   "visual_direction": "realistic",
   "quality_target": "balanced",
   "gameplay_role": "first_playable_zone",
   "boundaries": {
-    "type": "to_be_defined",
-    "reference_notes": "Define playable route bounds and streaming cells during blockout."
+    "type": "provisional_gameplay_blockout",
+    "reference_notes": "240 m provisional coastal route segment; not a geographic survey or exact map."
   },
   "asset_references": [
     {
@@ -35,14 +35,65 @@
       "role": "traffic"
     }
   ],
-  "local_assets": [],
+  "local_assets": [
+    {
+      "asset_id": "ZN-MUM-001A",
+      "name": "Coastal road segment",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001B",
+      "name": "Promenade paving module",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001C",
+      "name": "Marine sea wall module",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001D",
+      "name": "Promenade railing module",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001E",
+      "name": "Coastal palm tree",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001F",
+      "name": "Coastal planter and shrubs",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001G",
+      "name": "Mumbai skyline block cluster",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001H",
+      "name": "Arabian Sea water plane",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    }
+  ],
   "landmarks": [],
   "performance": {
-    "streaming_cells": null,
-    "visible_asset_budget": null
+    "streaming_cells": 1,
+    "visible_asset_budget": "Profile draw calls in runtime; provisional target only."
   },
   "notes": [
     "Create a playable blockout before detailed landmark modelling.",
-    "Keep shared vehicles and props in their global category folders; reference them here rather than duplicating them."
+    "Keep shared vehicles and props in their global category folders; reference them here rather than duplicating them.",
+    "Batch 010 exports a Marine Drive-inspired modular coastal blockout; route dimensions and camera tuning remain provisional.",
+    "No exact landmark model or surveyed geography is included."
   ]
 }
