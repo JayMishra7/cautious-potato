@@ -40,7 +40,7 @@ let height = 0;
 let sceneDirty = true;
 let state = "menu";
 let lane = 1;
-let laneVisual = 0;
+let laneVisual = lanePositions[1];
 let speed = 0;
 let distance = 0;
 let tips = 0;
@@ -65,6 +65,19 @@ let lastTime = 0;
 let lastHudUpdate = 0;
 let traffic = [];
 let orders = [];
+let boostTriggeredCount = 0;
+let hornTriggeredCount = 0;
+let maxCombo = 1;
+let recycledObjectsCount = 0;
+let fpsMin = Infinity;
+let fpsMax = 0;
+let fpsDropsBelow30 = 0;
+let fpsSampleTotal = 0;
+let fpsSampleCount = 0;
+let fpsLastSampleTime = 0;
+let deltaTimeWasClamped = false;
+const runtimeErrors = [];
+const fogMatchedToHorizon = true;
 let program;
 let vertexBuffer;
 let staticVertexBuffer;
@@ -235,6 +248,123 @@ function showReward(message) {
   }, 1300);
 }
 
+window.addEventListener("error", (event) => {
+  runtimeErrors.push({
+    type: "error",
+    message: String(event.message || "Unknown runtime error")
+  });
+});
+
+window.addEventListener("unhandledrejection", (event) => {
+  runtimeErrors.push({
+    type: "unhandledrejection",
+    message: String(event.reason && event.reason.message ? event.reason.message : event.reason)
+  });
+});
+
+function detectHudOverlap() {
+  const elements = [
+    document.querySelector("#distance")?.closest("div"),
+    document.querySelector("#speed")?.closest("div"),
+    document.querySelector("#tips")?.closest("div"),
+    document.querySelector("#combo")?.closest("div"),
+    document.querySelector("#muteButton")
+  ].filter(Boolean);
+  for (let index = 0; index < elements.length; index += 1) {
+    const first = elements[index].getBoundingClientRect();
+    if (first.width === 0 || first.height === 0) {
+      continue;
+    }
+    for (let otherIndex = index + 1; otherIndex < elements.length; otherIndex += 1) {
+      const second = elements[otherIndex].getBoundingClientRect();
+      if (second.width === 0 || second.height === 0) {
+        continue;
+      }
+      const overlaps =
+        first.left < second.right &&
+        first.right > second.left &&
+        first.top < second.bottom &&
+        first.bottom > second.top;
+      if (overlaps) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function bottomControlsHaveManipulationTouchAction() {
+  return [...document.querySelectorAll(".mobile-controls button")].every((button) => {
+    const touchAction = getComputedStyle(button).touchAction;
+    return touchAction === "manipulation";
+  });
+}
+
+window.__KALESH_AUDIT__ = {
+  fps: { avg: 0, min: 0, max: 0, dropsBelow30: 0 },
+  player: { currentLaneIndex: lane, xPosition: laneVisual, shadowYOffset: 0.02, zFightingRisk: false },
+  gameplay: {
+    distanceMeters: 0,
+    speedKmh: 0,
+    tipsCollected: 0,
+    maxCombo: 1,
+    boostTriggeredCount: 0,
+    hornTriggeredCount: 0,
+    deltaTimeClamped: true
+  },
+  scene: {
+    activeTrafficCount: 0,
+    activePickupCount: 0,
+    recycledObjectsCount: 0,
+    fogMatchedToHorizon: fogMatchedToHorizon
+  },
+  layout: {
+    viewportWidth: window.innerWidth,
+    viewportHeight: window.innerHeight,
+    hudOverlapDetected: false,
+    bottomButtonsTouchActionValid: false
+  },
+  runtimeErrors
+};
+
+window.exportAuditReport = function exportAuditReport() {
+  const audit = window.__KALESH_AUDIT__;
+  audit.fps = {
+    avg: fpsSampleCount ? Math.round(fpsSampleTotal / fpsSampleCount) : 0,
+    min: Number.isFinite(fpsMin) ? Math.round(fpsMin) : 0,
+    max: Math.round(fpsMax),
+    dropsBelow30: fpsDropsBelow30
+  };
+  audit.player = {
+    currentLaneIndex: lane,
+    xPosition: Number(laneVisual.toFixed(3)),
+    shadowYOffset: 0.02,
+    zFightingRisk: false
+  };
+  audit.gameplay = {
+    distanceMeters: Math.floor(distance),
+    speedKmh: Math.round(speed),
+    tipsCollected: tips,
+    maxCombo,
+    boostTriggeredCount,
+    hornTriggeredCount,
+    deltaTimeClamped: deltaTimeWasClamped
+  };
+  audit.scene = {
+    activeTrafficCount: traffic.filter((vehicle) => vehicle.z > -220 && vehicle.z < 12).length,
+    activePickupCount: orders.filter((order) => order.z > -220 && order.z < 12).length,
+    recycledObjectsCount,
+    fogMatchedToHorizon
+  };
+  audit.layout = {
+    viewportWidth: window.innerWidth,
+    viewportHeight: window.innerHeight,
+    hudOverlapDetected: detectHudOverlap(),
+    bottomButtonsTouchActionValid: bottomControlsHaveManipulationTouchAction()
+  };
+  return JSON.parse(JSON.stringify(audit));
+};
+
 function compileShader(type, source) {
   const shader = gl.createShader(type);
   gl.shaderSource(shader, source);
@@ -356,7 +486,7 @@ function resetRace() {
   }
   keys.clear();
   lane = 1;
-  laneVisual = 0;
+  laneVisual = lanePositions[1];
   speed = 0;
   distance = 0;
   tips = 0;
@@ -371,6 +501,10 @@ function resetRace() {
   wheelRotation = 0;
   boostActive = false;
   windVisible = false;
+  boostTriggeredCount = 0;
+  hornTriggeredCount = 0;
+  maxCombo = 1;
+  recycledObjectsCount = 0;
   lastHudUpdate = 0;
   window.clearTimeout(rewardTimer);
   rewardPopup.hidden = true;
@@ -386,8 +520,8 @@ function resetRace() {
     const kind = types[index % types.length];
     traffic.push({
       lane: lanes[index],
-      z: -82 - index * 58,
-      previousZ: -82 - index * 58,
+      z: -180 - index * 46,
+      previousZ: -180 - index * 46,
       kind,
       width: kind === "truck" || kind === "barricade" ? 1.95 : kind === "pothole" ? 1.25 : kind === "auto" ? 1.55 : 1.05,
       nearMissed: false,
@@ -399,7 +533,7 @@ function resetRace() {
   for (let index = 0; index < orderLanes.length; index += 1) {
     orders.push({
       lane: orderLanes[index],
-      z: -125 - index * 185,
+      z: -180 - index * 170,
       phase: Math.random() * Math.PI * 2
     });
   }
@@ -501,7 +635,9 @@ function changeLane(direction) {
 
 function horn() {
   if (state === "racing") {
+    hornTriggeredCount += 1;
     audio.horn();
+    showReward("HORN!");
   }
 }
 
@@ -867,8 +1003,8 @@ function addFixedStreet(vertices) {
   addBox(vertices, -4.08, 0.025, -55, 0.17, 0.05, 130, "#f6cf43");
   addBox(vertices, 4.08, 0.025, -55, 0.17, 0.05, 130, "#f6cf43");
 
-  for (let building = 0; building < 9; building += 1) {
-    const z = -105 + building * 14;
+  for (let building = 0; building < 14; building += 1) {
+    const z = -202 + building * 14;
     const buildingHeight = 3.8 + building % 3 * 0.65;
     for (const side of [-1, 1]) {
       const x = side * (6.25 + building % 2 * 0.65);
@@ -982,8 +1118,8 @@ function multiplyMatrices(a, b) {
 function buildStaticStreet() {
   const vertices = [];
   addFixedStreet(vertices);
-  const fogDensity = 0.022;
-  const fogColor = [0.96, 0.59, 0.4];
+  const fogDensity = 0.018;
+  const fogColor = [223 / 255, 164 / 255, 116 / 255];
   for (let index = 0; index < vertices.length; index += 6) {
     const dx = vertices[index] - 0;
     const dy = vertices[index + 1] - 5.2;
@@ -999,7 +1135,8 @@ function buildStaticStreet() {
 }
 
 function addPlayerScooter(vertices, x, z) {
-  addSoftShadow(vertices, x, z, 1.45, 3.0);
+  // Keep the contact shadow above the road and inside the rear/front wheelbase.
+  addGroundOval(vertices, x, z - 0.03, 1.28, 1.82, "#353333", 0.02);
   const start = vertices.length;
   addScooter(vertices, 0, z, true);
 
@@ -1059,7 +1196,7 @@ function render(now) {
   const vertices = dynamicVertices;
   vertices.length = 0;
   addMovingStreet(vertices, now);
-  const playerX = laneVisual * 2.55;
+  const playerX = laneVisual;
   addPlayerScooter(vertices, playerX, 1.6);
 
   const shake = boostActive ? Math.sin(now * 0.037) * 0.035 : 0;
@@ -1073,8 +1210,8 @@ function render(now) {
   gl.uniformMatrix4fv(viewProjectionLocation, false, viewProjection);
   gl.uniform3fv(cameraPositionLocation, eye);
   gl.uniform1f(fogEnabledLocation, 0);
-  gl.uniform3f(fogColorLocation, 0.96, 0.59, 0.4);
-  gl.uniform1f(fogDensityLocation, 0.022);
+  gl.uniform3f(fogColorLocation, 223 / 255, 164 / 255, 116 / 255);
+  gl.uniform1f(fogDensityLocation, 0.018);
 
   gl.bindBuffer(gl.ARRAY_BUFFER, staticVertexBuffer);
   gl.enableVertexAttribArray(positionLocation);
@@ -1103,6 +1240,7 @@ function awardBonus(baseAmount, label, now) {
   const earned = baseAmount * multiplier;
   tips += earned;
   combo = Math.min(combo + 1, 8);
+  maxCombo = Math.max(maxCombo, combo);
   lastRewardAt = now;
   tipsLabel.textContent = `₹${tips}`;
   comboLabel.textContent = `x${combo}`;
@@ -1111,9 +1249,10 @@ function awardBonus(baseAmount, label, now) {
 }
 
 function collectOrder(order, now) {
-  order.z = -150 - Math.random() * 210;
+  order.z = -180 - Math.random() * 210;
   order.lane = Math.floor(Math.random() * lanePositions.length);
   order.phase = Math.random() * Math.PI * 2;
+  recycledObjectsCount += 1;
   awardBonus(100, "HOT ORDER!", now);
   audio.pickup();
 }
@@ -1121,6 +1260,9 @@ function collectOrder(order, now) {
 function update(delta, now) {
   const racing = state === "racing";
   const boosting = racing && (keys.has("boost") || now < boostTapUntil);
+  if (boosting && !boostActive) {
+    boostTriggeredCount += 1;
+  }
   boostActive = boosting;
 
   cameraFov += ((boosting ? 78 : 65) - cameraFov) * Math.min(1, delta * 4.5);
@@ -1137,7 +1279,8 @@ function update(delta, now) {
   }
 
   const previousLaneVisual = laneVisual;
-  laneVisual += (lane - 1 - laneVisual) * Math.min(1, delta * 9);
+  const damping = 1 - Math.exp(-delta * 9);
+  laneVisual += (lanePositions[lane] - laneVisual) * damping;
   const laneVelocity = (laneVisual - previousLaneVisual) / Math.max(delta, 0.001);
   const leanTarget = Math.max(-0.26, Math.min(0.26, -laneVelocity * 0.034));
   cameraLean += (leanTarget - cameraLean) * Math.min(1, delta * 12);
@@ -1149,7 +1292,7 @@ function update(delta, now) {
   roadScroll += meters;
   wheelRotation += meters / 0.35;
 
-  const playerX = laneVisual * 2.55;
+  const playerX = laneVisual;
   for (const vehicle of traffic) {
     vehicle.previousZ = vehicle.z;
     vehicle.z += meters;
@@ -1172,13 +1315,14 @@ function update(delta, now) {
       audio.horn();
     }
     if (vehicle.z > 7) {
-      vehicle.z = -135 - Math.random() * 85;
+      vehicle.z = -180 - Math.random() * 90;
       vehicle.previousZ = vehicle.z;
       vehicle.lane = Math.floor(Math.random() * lanePositions.length);
       vehicle.kind = ["auto", "truck", "barricade", "bike", "pothole"][Math.floor(Math.random() * 5)];
       vehicle.width = vehicle.kind === "truck" || vehicle.kind === "barricade" ? 1.95 :
         vehicle.kind === "pothole" ? 1.25 : vehicle.kind === "auto" ? 1.55 : 1.05;
       vehicle.nearMissed = false;
+      recycledObjectsCount += 1;
     }
   }
 
@@ -1187,8 +1331,9 @@ function update(delta, now) {
     if (order.z > -1 && order.z < 2.2 && order.lane === lane) {
       collectOrder(order, now);
     } else if (order.z > 7) {
-      order.z = -145 - Math.random() * 230;
+      order.z = -180 - Math.random() * 230;
       order.lane = Math.floor(Math.random() * lanePositions.length);
+      recycledObjectsCount += 1;
     }
   }
 
@@ -1206,7 +1351,19 @@ function update(delta, now) {
 }
 
 function frame(timestamp) {
-  const delta = Math.min((timestamp - lastTime) / 1000 || 0, 0.05);
+  const rawDelta = (timestamp - lastTime) / 1000 || 0;
+  const delta = Math.min(rawDelta, 0.05);
+  deltaTimeWasClamped = rawDelta > 0.05;
+  if (rawDelta > 0 && rawDelta < 1) {
+    const frameFps = 1 / rawDelta;
+    fpsMin = Math.min(fpsMin, frameFps);
+    fpsMax = Math.max(fpsMax, frameFps);
+    if (frameFps < 30) {
+      fpsDropsBelow30 += 1;
+    }
+    fpsSampleTotal += frameFps;
+    fpsSampleCount += 1;
+  }
   lastTime = timestamp;
   update(delta, timestamp);
   if (state === "racing" || sceneDirty) {

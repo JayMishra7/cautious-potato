@@ -376,7 +376,7 @@ button {
   background: rgba(10, 14, 22, 0.72);
   color: white;
   font-size: 21px;
-  touch-action: none;
+  touch-action: manipulation;
   user-select: none;
 }
 
