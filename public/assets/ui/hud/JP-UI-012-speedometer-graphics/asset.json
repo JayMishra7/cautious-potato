@@ -1,0 +1,18 @@
+{
+  "id": "JP-UI-012",
+  "name": "Speedometer graphics",
+  "version": "v001",
+  "status": "Exported",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/speedometer.svg",
+    "exports/v001/speedometer.svg"
+  ],
+  "source": "Original JP RIDER vector artwork",
+  "license": "Original project asset; no third-party assets used",
+  "attribution": "None required",
+  "integration": "Pending",
+  "mobileQA": "Pending"
+}
