@@ -185,3 +185,13 @@ Five additional motorcycle classes exported in one self-contained low-poly glTF 
 - ZN-MUM-001H — Arabian Sea water plane
 
 Eight original modular components exported in one self-contained low-poly glTF, plus provisional zone layout JSON. Fictional Marine Drive-inspired blockout; not a surveyed map. Renderer integration, route tuning and mobile QA pending.
+
+
+## BATCH-LAND-001 — Mumbai landmark architecture
+- JP-LAND-001A — Gateway of India inspired arch
+- JP-LAND-001B — Rajabai Clock Tower inspired landmark
+- JP-LAND-001C — Mumbai Art Deco facade module
+- JP-LAND-001D — Marine Drive apartment frontage
+- JP-LAND-001E — Nariman Point skyline cluster
+
+Five original landmark-inspired architectural blockouts exported in one self-contained glTF. These are simplified interpretations, not exact replicas; detail refinement, placement and mobile QA pending.
