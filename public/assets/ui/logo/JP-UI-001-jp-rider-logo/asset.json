@@ -8,6 +8,8 @@
     "SVG"
   ],
   "files": [
+    "source/v001/jp-rider-wordmark-v001.svg",
+    "exports/v001/jp-rider-wordmark-v001.svg",
     "source/v001/jp-rider-app-icon-v001.svg",
     "exports/v001/jp-rider-app-icon-v001.svg"
   ],
@@ -31,6 +33,11 @@
       "version": "v001",
       "date": "2026-12-25",
       "change": "Created SVG source and standalone runtime export."
+    },
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Added square app icon variant alongside primary wordmark."
     }
   ]
 }
