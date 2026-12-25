@@ -14,7 +14,7 @@ Working branch: `chore/asset-library-foundation`
 
 ## Production batches
 
-**Inventory checkpoint: 17 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
+**Inventory checkpoint: 18 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
 
 | # | Batch ID | Batch | Status | Pack link | Remaining gate |
 |---:|---|---|---|---|---|
@@ -35,6 +35,7 @@ Working branch: `chore/asset-library-foundation`
 | 15 | BATCH-FX-001 | Mumbai atmosphere effects | **Exported** | [Open pack](../effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit) | Visual refinement, renderer integration and mobile QA pending |
 | 16 | BATCH-MISS-001 | Mission gameplay props | **Exported** | [Open pack](../missions/gameplay/JP-MISS-003-mission-gameplay-props) | HUD/billboard integration, event wiring and mobile QA pending |
 | 17 | BATCH-RACE-001 | Modular racing road kit | **Exported** | [Open pack](../environment/racing-road/JP-RACE-001-modular-racing-road-kit) | Visual review, route assembly, collision setup, renderer integration and mobile QA pending |
+| 18 | BATCH-RACE-002 | Racing safety barrier kit | **Exported** | [Open pack](../environment/racing-barriers/JP-RACE-002-racing-safety-barrier-kit) | Visual review, scale/pivot checks, collision setup, renderer integration and mobile QA pending |
 
 ## BATCH-UI-001 — UI and icons
 
@@ -401,3 +402,17 @@ Preview: [Mission gameplay props v001](../missions/gameplay/JP-MISS-003-mission-
 | JP-RACE-001E | Straight road transition connector | glTF 2.0 | Exported |
 
 Pack manifest: `public/assets/environment/racing-road/JP-RACE-001-modular-racing-road-kit/asset.json`. One self-contained glTF contains five named road-surface meshes. Nominal width 10 m; curve radii are provisional. Reuse JP-ROAD-001A/B/G/H for straight road, markings, curb/drain and median dressing. Geometry is a blockout, not a finished road material or collision solution.
+
+
+## BATCH-RACE-002 — Racing safety barrier kit
+
+**Status: Exported — 4/4 lightweight barrier blockouts complete; visual review/integration/QA pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| JP-RACE-002A | Concrete racing barrier | glTF 2.0 | Exported |
+| JP-RACE-002B | Stacked tyre barrier | glTF 2.0 | Exported |
+| JP-RACE-002C | Metal guardrail | glTF 2.0 | Exported |
+| JP-RACE-002D | Barrier end cap and corner protector | glTF 2.0 | Exported |
+
+Pack manifest: `public/assets/environment/racing-barriers/JP-RACE-002-racing-safety-barrier-kit/asset.json`. Four named barrier meshes are packaged in one embedded glTF 2.0 file. Collision setup and final material treatment are not included in this blockout export.
