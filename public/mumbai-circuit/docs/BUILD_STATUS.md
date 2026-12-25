@@ -32,12 +32,13 @@
 - Countdown, pause, one-lap finish, race results and local best-time save.
 - Responsive premium-styled menu and briefing screens.
 
-## Delivery mode design committed (not yet playable)
-- Three fictional Mumbai night delivery stories are defined in `docs/MISSION_CATALOG.md` and `src/missions.js`.
-- Medicine: approximately two blocks / 420 m; sealed parcel handoff at a residential entrance.
-- Food: 5 km route to a randomly selected authored fictional home.
-- Essentials: 518 m sealed document run between local office/reception points.
-- These are design/configuration records only. Mission selection UI, route geometry, navigation, package handling, destination interactions, timers and delivery scoring remain to be implemented and tested.
+## Story challenge design committed (not yet playable)
+- Three short fictional story introductions are defined in src/missions.js.
+- Stories configure challenges on the same 520 m circuit; no separate maps or delivery routes.
+- Mission targets: 420 m medicine, 5,000 m food, 518 m essential documents.
+- The race director is intended to end at the exact configured distance, including partial laps.
+- Beginner is the default and must be winnable for new players; difficulty presets adjust AI pace, time allowance and rewards.
+- Challenge board, selectable bike/difficulty UI, distance-based finish integration, reward persistence and repeated browser tests remain to be implemented.
 
 ## Not yet complete / not yet accepted
 
