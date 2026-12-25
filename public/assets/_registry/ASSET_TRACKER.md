@@ -22,7 +22,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-PROP-001 | Small roadside 3D props | **Exported** | JP-PROP-002 v001 committed: 7 low-poly glTF props; integration, collision tuning and mobile QA pending. |
 | BATCH-AUD-001 | Audio effects | **Exported** | JP-AUD-001 v001 committed: 12 procedural Web Audio sound functions; gameplay wiring and mobile listening QA pending. |
 | BATCH-GEAR-001 | Helmets and rider accessories | **Exported** | JP-GEAR-002 v001 committed: 6 low-poly equipment meshes; rig fit, refinement and mobile QA pending. |
-| BATCH-CHAR-001 | Rider character | **Exported** | JP-RIDER-001 v001 seated rider blockout committed; rigging, animation, motorcycle fit, refinement, integration and mobile QA pending. |
+| BATCH-CHAR-001 | Rider character | **Exported** | JP-RIDER-001 v001 seated rider blockout committed; isometric geometry preview generated; visual acceptance, rigging, animation, motorcycle fit, refinement, integration and mobile QA pending. |
 | BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
 | BATCH-BIKE-001 | Player motorcycles | Not started | Starter sportbike first, then additional classes. |
 | BATCH-ZONE-001 | Mumbai world and zones | Not started | Marine Drive first, then other Mumbai zones. |
@@ -178,3 +178,11 @@ Pack: `public/assets/characters/riders/JP-RIDER-001-main-rider/`.
 - JP-BIKE-001 remains review-state: its export is gzip-compressed GLB and must be decompressed and validated before runtime loading.
 
 Do not mark any of these 3D assets `QA approved` until visual previews, a glTF validator pass, scale/pivot checks and target-device rendering have been completed.
+
+
+## Preview links
+- [Main rider glTF preview](./previews/rider-v001-preview.svg)
+- [Rider equipment glTF preview](./previews/gear-v001-preview.svg)
+- [Mumbai roadside props glTF preview](./previews/props-v001-preview.svg)
+
+These previews are generated from the committed glTF geometry and transforms. They are preliminary inspection aids, not final renderer screenshots or QA approval.
