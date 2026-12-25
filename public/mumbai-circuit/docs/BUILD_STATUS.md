@@ -17,7 +17,7 @@
 - The built site output is generated at `dist/mumbai-circuit/`.
 - GitHub Pages deploy assembles the old root game plus the built Mumbai Circuit folder. The deploy workflow only runs from `main`.
 
-## Implemented in prototype 0.2
+## Implemented in prototype 0.3
 
 - Separate project folder: `public/mumbai-circuit/`.
 - Three.js + Vite with pinned dependencies.
@@ -32,7 +32,14 @@
 - Countdown, pause, one-lap finish, race results and local best-time save.
 - Responsive premium-styled menu and briefing screens.
 
-## Story challenge design committed (not yet playable)
+## First medicine challenge implementation
+- Rider name entry is stored locally.
+- First story briefing launches the shared circuit with the basic procedural bike.
+- Rookie medicine race target is 420 m and finish logic supports partial laps.
+- Beginner AI pace is reduced and first-completion coins/XP are saved locally once.
+- Shared JP-STREET-001, JP-PROP-002 and JP-LAND-001 glTF packs are requested by the runtime as optional trackside dressing.
+
+## Remaining story challenges (not yet playable)
 - Three short fictional story introductions are defined in src/missions.js.
 - Stories configure challenges on the same 520 m circuit; no separate maps or delivery routes.
 - Mission targets: 420 m medicine, 5,000 m food, 518 m essential documents.
