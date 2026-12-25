@@ -133,7 +133,8 @@
     "No exact landmark model or surveyed geography is included.",
     "Batch 011 adds five original landmark-inspired architectural blockouts; these require visual refinement and placement review.",
     "Batch 012 adds seven original Mumbai street-life blockouts; sidewalk clearance, placement and mobile QA remain pending.",
-    "Batch 013 adds eight original road infrastructure blockouts; dimensions are provisional game geometry and require route alignment/collision review."
+    "Batch 013 adds eight original road infrastructure blockouts; dimensions are provisional game geometry and require route alignment/collision review.",
+    "Batch 014 adds generic Mumbai traffic identity blockouts; no official transport or government marks are included. Vehicle scale, wheel pivots, collision and mobile QA pending."
   ],
   "street_details": [
     {
@@ -241,6 +242,57 @@
       "name": "Concrete median divider",
       "version": "v001",
       "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    }
+  ],
+  "traffic_identity": [
+    {
+      "asset_id": "JP-TRAFFIC-001A",
+      "name": "Mumbai black-and-yellow taxi",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001B",
+      "name": "Mumbai auto-rickshaw",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001C",
+      "name": "Red-band city bus identity variant",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001D",
+      "name": "Traffic police roadside booth",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001E",
+      "name": "Taxi stand signpost",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001F",
+      "name": "Public parking signpost",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001G",
+      "name": "Flexible roadside bollard",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
       "status": "blockout_exported"
     }
   ]
