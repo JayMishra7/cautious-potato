@@ -1,0 +1,70 @@
+{
+  "version": "v001",
+  "presets": {
+    "clear": {
+      "haze": 0.08,
+      "dust": 0.04,
+      "rain": 0,
+      "wetness": 0.02,
+      "goldenHour": 0.18,
+      "hazeColor": [
+        0.2,
+        0.28,
+        0.36
+      ]
+    },
+    "coastalHaze": {
+      "haze": 0.42,
+      "dust": 0.06,
+      "rain": 0,
+      "wetness": 0.04,
+      "goldenHour": 0.22,
+      "hazeColor": [
+        0.48,
+        0.58,
+        0.66
+      ]
+    },
+    "monsoonLight": {
+      "haze": 0.16,
+      "dust": 0.01,
+      "rain": 0.48,
+      "wetness": 0.36,
+      "goldenHour": 0,
+      "hazeColor": [
+        0.2,
+        0.28,
+        0.34
+      ]
+    },
+    "monsoonHeavy": {
+      "haze": 0.24,
+      "dust": 0,
+      "rain": 0.88,
+      "wetness": 0.72,
+      "goldenHour": 0,
+      "hazeColor": [
+        0.12,
+        0.18,
+        0.24
+      ]
+    },
+    "goldenHour": {
+      "haze": 0.14,
+      "dust": 0.08,
+      "rain": 0,
+      "wetness": 0.02,
+      "goldenHour": 0.92,
+      "hazeColor": [
+        0.72,
+        0.42,
+        0.24
+      ]
+    }
+  },
+  "notes": [
+    "Preset values are artistic controls, not meteorological simulation.",
+    "Shader snippets require integration into the existing renderer and correct uniforms.",
+    "Avoid stacking high rain, dust and haze simultaneously on low-end phones."
+  ]
+}
