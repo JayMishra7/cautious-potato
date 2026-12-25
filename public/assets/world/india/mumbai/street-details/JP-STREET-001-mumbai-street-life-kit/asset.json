@@ -1,0 +1,70 @@
+{
+  "batch_id": "BATCH-STREET-001",
+  "asset_pack_id": "JP-STREET-001",
+  "name": "Mumbai Street Life Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "world/india/mumbai/street-details",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false,
+    "branding": "Generic fictional signage; no real company logos"
+  },
+  "technical": {
+    "models": 7,
+    "scene_nodes": 49,
+    "mesh_variants": 11,
+    "materials": 11,
+    "external_textures": 0,
+    "embedded_geometry": true,
+    "geometry_buffer_bytes": 168
+  },
+  "components": [
+    {
+      "asset_id": "JP-STREET-001A",
+      "name": "Mumbai neighbourhood shopfront",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-STREET-001B",
+      "name": "City bus shelter",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-STREET-001C",
+      "name": "Local bus stop pole and sign",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-STREET-001D",
+      "name": "Street vendor handcart",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-STREET-001E",
+      "name": "Compact roadside chai stall",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-STREET-001F",
+      "name": "Street utility cabinet",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-STREET-001G",
+      "name": "Residential building entrance",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "Original low-poly blockouts for a Mumbai-inspired street environment.",
+    "Shop and stall signage intentionally generic; no real business names or logos.",
+    "Not final photorealistic models; collision, placement, refinement, renderer integration and mobile QA pending."
+  ]
+}
