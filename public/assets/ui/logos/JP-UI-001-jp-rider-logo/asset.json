@@ -1,0 +1,28 @@
+{
+  "id": "JP-UI-001",
+  "name": "JP RIDER primary logo and app icon",
+  "version": "v001",
+  "status": "Source created",
+  "created": "2026-12-25",
+  "formats": ["SVG"],
+  "files": ["source/v001/jp-rider-wordmark-v001.svg"],
+  "target": "Scalable primary wordmark for web UI; app icon variant is pending",
+  "uses": ["main menu", "loading screen", "brand header"],
+  "zone": "global",
+  "source": "Original JP RIDER wordmark authored for this project",
+  "license": "Original project asset; no third-party logos or trademarks intentionally used",
+  "attribution": "No external attribution required",
+  "dependencies": [],
+  "technical": {
+    "viewBox": "0 0 1200 360",
+    "background": "transparent",
+    "scalable": true
+  },
+  "history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Created first vector wordmark; app icon variant remains pending."
+    }
+  ]
+}
