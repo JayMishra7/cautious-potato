@@ -7,7 +7,7 @@
 
 ## CI evidence
 
-- Workflow: [Mumbai Circuit CI](https://github.com/JayMishra7/cautious-potato/actions/runs/51746217166)
+- Workflow: [Mumbai Circuit CI](https://github.com/JayMishra7/cautious-potato/actions/runs/51746399123)
 - Result: success
 - Completed steps: dependency install, Vite build, built entry point check and bundle check.
 - The built site output is generated at `dist/mumbai-circuit/`.
@@ -28,7 +28,7 @@
 
 ## Not yet complete / not yet accepted
 
-- The first CI pass validates compilation and output files; it is not a browser runtime test.
+- The latest CI pass validates dependency installation, Vite compilation and output files; it is not a browser runtime test.
 - No live public preview has been deployed from this branch.
 - Track dimensions, joins, checkpoint positions and road-edge behaviour need visual playtesting.
 - Bike and rider are procedural greybox geometry, not production models.
