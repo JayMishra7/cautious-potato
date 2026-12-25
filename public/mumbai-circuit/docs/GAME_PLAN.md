@@ -34,16 +34,16 @@ The compact circuit remains the first race venue. Delivery is a separate mode wi
 **Mode selection:** the start screen will offer Circuit Race and Delivery Stories. Delivery Stories opens a three-card mission board; each card shows purpose, distance, route character, difficulty and reward. The 5 km mission uses a longer route corridor, not a 520 m loop repeated without narrative reason.
 
 ## 4. Circuit section plan
-The six section lengths are planning targets totalling approximately 1,200 m. The final route must be measured from assembled geometry.
+The six section lengths below are provisional proportions for the compact approximately 520 m prototype. The final route must be measured from assembled geometry.
 
 | Order | Section | Target length | Gameplay purpose |
 |---:|---|---:|---|
-| 1 | Main acceleration straight | 250 m | Start, launch and top-speed opportunity |
-| 2 | Sweeping turn | 150 m | Smooth braking and lean |
-| 3 | Back straight | 250 m | Overtaking and speed |
-| 4 | Chicane | 150 m | Direction change and precision |
-| 5 | Hairpin | 150 m | Heavy braking and low-speed control |
-| 6 | Final approach | 250 m | Final acceleration and finish |
+| 1 | Main acceleration straight | 108 m | Start, launch and top-speed opportunity |
+| 2 | Sweeping turn | 65 m | Smooth braking and lean |
+| 3 | Back straight | 108 m | Overtaking and speed |
+| 4 | Chicane | 65 m | Direction change and precision |
+| 5 | Hairpin | 65 m | Heavy braking and low-speed control |
+| 6 | Final approach | 109 m | Final acceleration and finish |
 
 Track requirements: closed-loop continuity; consistent road width; coherent banking/elevation; safe run-off; barriers outside the rideable surface; start/finish line; ordered checkpoints; collision boundaries; recovery/respawn points; minimap route; reverse-direction support.
 
