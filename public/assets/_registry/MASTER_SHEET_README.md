@@ -3,7 +3,7 @@
 Inventory snapshot: 25 December 2026  
 Repository: https://github.com/JayMishra7/cautious-potato  
 Branch: chore/asset-library-foundation (public branch; not yet merged into main)  
-Rows: 69 component/asset records, including exported components, one review-state bike and planned manifest-only entries.
+Rows: 70 catalogue rows, including a separate JP-UI-001 app-icon file entry; the inventory covers exported components, one review-state bike and planned manifest-only entries.
 
 ## How to use
 - Use the Direct public asset URL for loading assets from the public GitHub branch.
@@ -20,3 +20,7 @@ See [JP-RIDER Asset Inventory CSV](./JP_RIDER_ASSET_MASTER.csv).
 - [Asset tracker](./ASSET_TRACKER.md)
 - [Master asset index](./ASSET_INDEX.md)
 - [Licence register](./LICENSE_REGISTER.md)
+
+
+## QA checkpoint
+See [Asset QA checkpoint](./ASSET_QA_CHECKPOINT.md) for structural inspection findings and unresolved visual QA. The canonical JP-UI-001 logo folder is `ui/logo/`; the duplicate `ui/logos/` folder was removed. The CSV includes separate direct links for the wordmark and app-icon SVG exports.
