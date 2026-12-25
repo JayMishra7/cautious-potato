@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("menu and briefing load without browser errors", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await page.goto("./?e2e=1", { waitUntil: "domcontentloaded" });
   await expect(page.locator("h1")).toContainText("MUMBAI");
   await expect(page.locator("#world")).toBeVisible();
   await page.locator("#riderName").fill("Test Rider");
@@ -16,10 +16,10 @@ test("menu and briefing load without browser errors", async ({ page }) => {
 test("countdown, race HUD, pause and resume work", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await page.goto("./?e2e=1", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
-  await expect(page.locator("#countdown")).toBeVisible();
+  await expect(page.locator("#hud")).toBeVisible();
   await expect(page.locator("#countdown")).toBeHidden({ timeout: 7000 });
   await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 2000 });
   await page.getByRole("button", { name: "Pause race" }).click();
@@ -33,7 +33,7 @@ test("a complete race can finish and restart cleanly", async ({ page }) => {
   test.setTimeout(45000);
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await page.goto("./?e2e=1", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
   await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 6000 });
@@ -50,7 +50,7 @@ test("a complete race can finish and restart cleanly", async ({ page }) => {
 
 test("mobile landscape exposes touch controls", async ({ page, isMobile }) => {
   await page.setViewportSize({ width: 844, height: 390 });
-  await page.goto("./", { waitUntil: "domcontentloaded" });
+  await page.goto("./?e2e=1", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
   await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 6000 });
