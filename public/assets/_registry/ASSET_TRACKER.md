@@ -434,3 +434,14 @@ Pack manifest: `public/assets/environment/racing-start-finish/JP-RACE-003-race-s
 
 | 20 | BATCH-RACE-004 | Compact Mumbai night circuit prototype | **Review** | [Open Mumbai Circuit](../../mumbai-circuit) | Approx. 520 m loop committed in project code; measure route, inspect visuals, validate collision and complete repeated desktop/mobile QA. |
 | 21 | BATCH-MISS-002 | Mumbai story-driven race challenges — three configurations | **Planned** | [Mission catalogue](../../mumbai-circuit/docs/MISSION_CATALOG.md) | Stories are briefings only; all use the same circuit and race controls. Medicine 420 m prototype wired in 0.3; 5 km and 518 m challenges remain future configurations. |
+## Mumbai Circuit runtime integration evidence
+
+The following reusable v001 packs are referenced by the Mumbai Circuit runtime loader in `public/mumbai-circuit/src/main.js`. Their export paths were checked in the repository tree. This confirms code wiring and file presence, not successful visual rendering on every browser/device.
+
+| Asset ID | Runtime file | Runtime status | Remaining QA |
+|---|---|---|---|
+| JP-STREET-001 | `world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit/exports/v001/mumbai-street-life-v001.gltf` | **Integrated — loader reference verified** | Placement, visual review and mobile QA |
+| JP-PROP-002 | `environment/street-props/JP-PROP-002-mumbai-street-props-kit/exports/v001/mumbai-street-props-v001.gltf` | **Integrated — loader reference verified** | Placement, visual refinement and mobile QA |
+| JP-LAND-001 | `world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks/exports/v001/mumbai-iconic-landmarks-v001.gltf` | **Integrated — loader reference verified** | Scale, placement, visual review and mobile QA |
+
+The CSV master inventory includes one pack-level row for each of these IDs in addition to any component-level rows. Do not upgrade these entries to `QA approved` until rendered in the game and checked on target mobile browsers.
