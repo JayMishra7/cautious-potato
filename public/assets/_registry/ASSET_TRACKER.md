@@ -14,7 +14,7 @@ Working branch: `chore/asset-library-foundation`
 
 ## Production batches
 
-**Inventory checkpoint: 18 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
+**Inventory checkpoint: 19 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
 
 | # | Batch ID | Batch | Status | Pack link | Remaining gate |
 |---:|---|---|---|---|---|
@@ -36,6 +36,7 @@ Working branch: `chore/asset-library-foundation`
 | 16 | BATCH-MISS-001 | Mission gameplay props | **Exported** | [Open pack](../missions/gameplay/JP-MISS-003-mission-gameplay-props) | HUD/billboard integration, event wiring and mobile QA pending |
 | 17 | BATCH-RACE-001 | Modular racing road kit | **Exported** | [Open pack](../environment/racing-road/JP-RACE-001-modular-racing-road-kit) | Visual review, route assembly, collision setup, renderer integration and mobile QA pending |
 | 18 | BATCH-RACE-002 | Racing safety barrier kit | **Exported** | [Open pack](../environment/racing-barriers/JP-RACE-002-racing-safety-barrier-kit) | Visual review, scale/pivot checks, collision setup, renderer integration and mobile QA pending |
+| 19 | BATCH-RACE-003 | Race start and finish kit | **Exported** | [Open pack](../environment/racing-start-finish/JP-RACE-003-race-start-finish-kit) | Visual review, countdown/lap event wiring, renderer integration and mobile QA pending |
 
 ## BATCH-UI-001 — UI and icons
 
@@ -416,3 +417,17 @@ Pack manifest: `public/assets/environment/racing-road/JP-RACE-001-modular-racing
 | JP-RACE-002D | Barrier end cap and corner protector | glTF 2.0 | Exported |
 
 Pack manifest: `public/assets/environment/racing-barriers/JP-RACE-002-racing-safety-barrier-kit/asset.json`. Four named barrier meshes are packaged in one embedded glTF 2.0 file. Collision setup and final material treatment are not included in this blockout export.
+
+
+## BATCH-RACE-003 — Race start and finish kit
+
+**Status: Exported — 4/4 lightweight start/finish blockouts complete; visual review/integration/QA pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| JP-RACE-003A | 3D race starting gantry | glTF 2.0 | Exported |
+| JP-RACE-003B | Race starting light assembly | glTF 2.0 | Exported |
+| JP-RACE-003C | Lap counter and timing board | glTF 2.0 | Exported |
+| JP-RACE-003D | Starting grid floor markings | glTF 2.0 | Exported |
+
+Pack manifest: `public/assets/environment/racing-start-finish/JP-RACE-003-race-start-finish-kit/asset.json`. Four named meshes are packaged in one embedded glTF 2.0 file. Reuse JP-MISS-003A and JP-MISS-003B for existing 2D checkpoint/finish billboards. Grid markings may need a final decal/road-overlay treatment.
