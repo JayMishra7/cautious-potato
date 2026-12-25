@@ -17,7 +17,7 @@ Working branch: `chore/asset-library-foundation`
 | Batch ID | Batch | Status | Notes |
 |---|---|---|---|
 | BATCH-UI-001 | UI and icons | **Exported** | 15/15 v001 SVG exports committed and verified; favicon integrated. Remaining UI integration and mobile QA tracked separately. |
-| BATCH-ENV-001 | Road signs and markings | Not started | Signs, lane arrows, zebra crossings and road decals. |
+| BATCH-ENV-001 | Road signs and markings | **Exported** | JP-ENV-001 v001 committed: 12 reusable sign and road-marking components; integration and mobile QA pending. |
 | BATCH-DEL-001 | Delivery props | Not started | Bag, parcels, pickup/drop-off and reward markers. |
 | BATCH-PROP-001 | Small roadside 3D props | Not started | Cones, barriers, bins, lights, benches and poles. |
 | BATCH-AUD-001 | Audio effects | Not started | Engine, horns, traffic ambience and UI feedback. |
@@ -30,7 +30,7 @@ Working branch: `chore/asset-library-foundation`
 
 ## BATCH-UI-001 — UI and icons
 
-**Status: In progress — asset exports complete; integration/QA pending**
+**Status: Exported — 15/15 assets complete; integration/QA pending**
 
 Planned asset list:
 
@@ -57,3 +57,25 @@ Planned asset list:
 An item is not considered complete merely because a concept image exists. Before marking an asset `Exported`, check in its editable source where applicable, preview, manifest, licence/attribution record and optimized runtime export. Mark `Integrated` only after it is loaded in the game. Mark `QA approved` only after mobile-browser testing.
 
 Do not overwrite released versions. Use the naming and versioning rules in this registry.
+
+
+## BATCH-ENV-001 — Road signs and markings
+
+**Status: Exported — 12/12 components complete; integration/QA pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| JP-ENV-001A | Speed limit 40 sign | SVG | Exported |
+| JP-ENV-001B | No entry sign | SVG | Exported |
+| JP-ENV-001C | One way sign | SVG | Exported |
+| JP-ENV-001D | U-turn sign | SVG | Exported |
+| JP-ENV-001E | Pedestrian crossing warning | SVG | Exported |
+| JP-ENV-001F | School zone warning | SVG | Exported |
+| JP-ENV-001G | Stop sign | SVG | Exported |
+| JP-ENV-001H | Lane direction arrow | SVG | Exported |
+| JP-ENV-001I | Zebra crossing road marking | SVG | Exported |
+| JP-ENV-001J | Stop line road marking | SVG | Exported |
+| JP-ENV-001K | Divider chevrons | SVG | Exported |
+| JP-ENV-001L | Speed hump marking | SVG | Exported |
+
+Pack manifest: `public/assets/environment/road-signs/JP-ENV-001-mumbai-road-signs-markings/asset.json`.
