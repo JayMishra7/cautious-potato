@@ -17,20 +17,27 @@
 - The built site output is generated at `dist/mumbai-circuit/`.
 - GitHub Pages deploy assembles the old root game plus the built Mumbai Circuit folder. The deploy workflow only runs from `main`.
 
-## Implemented in prototype 0.1
+## Implemented in prototype 0.2
 
 - Separate project folder: `public/mumbai-circuit/`.
 - Three.js + Vite with pinned dependencies.
 - Night-time urban scene, fog, city blockout, streetlights and trackside barriers.
 - Compact approximately 520 m circuit target for a faster first race.
 - Procedural Mumbai-inspired street-life set dressing around the circuit.
-- Closed-loop track geometry scaled to an approximately 1,200 m target.
+- Closed-loop track geometry scaled to an approximately 520 m target.
 - Six visible checkpoint arches and six-sector progress HUD.
 - Procedural sportbike and two AI rivals following the circuit path.
 - Third-person chase camera.
 - Keyboard and mobile touch controls for steering, throttle and brake.
 - Countdown, pause, one-lap finish, race results and local best-time save.
 - Responsive premium-styled menu and briefing screens.
+
+## Delivery mode design committed (not yet playable)
+- Three fictional Mumbai night delivery stories are defined in `docs/MISSION_CATALOG.md` and `src/missions.js`.
+- Medicine: approximately two blocks / 420 m; sealed parcel handoff at a residential entrance.
+- Food: 5 km route to a randomly selected authored fictional home.
+- Essentials: 518 m sealed document run between local office/reception points.
+- These are design/configuration records only. Mission selection UI, route geometry, navigation, package handling, destination interactions, timers and delivery scoring remain to be implemented and tested.
 
 ## Not yet complete / not yet accepted
 
@@ -42,7 +49,7 @@
 - Physics are arcade-style; no full tyre grip, suspension or gear simulation yet.
 - Track collision, off-track recovery and respawn are not implemented.
 - Audio is not implemented; the UI labels it as in development.
-- Five-level progression, coins/XP rewards and unlock garage are not implemented yet.
+- Five-level race progression, delivery mission selection, coins/XP rewards and unlock garage are not implemented yet.
 - Shared asset-library GLBs and SVGs are not yet loaded by this prototype.
 - iOS Safari, Android Chrome, low-end device and landscape QA remain open.
 
