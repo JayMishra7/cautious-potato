@@ -1,0 +1,102 @@
+{
+  "asset_id": "JP-AUD-001",
+  "name": "JP RIDER Procedural Sound Effects Engine",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "audio",
+  "subcategory": "gameplay-sfx",
+  "target_platform": "mobile-web",
+  "formats": [
+    "JavaScript Web Audio API"
+  ],
+  "files": [
+    "source/v001/jp-rider-audio-v001.js",
+    "exports/v001/jp-rider-audio-v001.js"
+  ],
+  "sounds": [
+    {
+      "id": "JP-AUD-001A",
+      "name": "Motorcycle engine idle and start"
+    },
+    {
+      "id": "JP-AUD-001B",
+      "name": "Motorcycle acceleration/rev"
+    },
+    {
+      "id": "JP-AUD-001C",
+      "name": "Motorcycle braking/skid"
+    },
+    {
+      "id": "JP-AUD-001D",
+      "name": "Motorcycle horn"
+    },
+    {
+      "id": "JP-AUD-001E",
+      "name": "Auto-rickshaw horn"
+    },
+    {
+      "id": "JP-AUD-001F",
+      "name": "Mumbai traffic ambience"
+    },
+    {
+      "id": "JP-AUD-001G",
+      "name": "Delivery completed"
+    },
+    {
+      "id": "JP-AUD-001H",
+      "name": "Coin collection"
+    },
+    {
+      "id": "JP-AUD-001I",
+      "name": "Mission failed"
+    },
+    {
+      "id": "JP-AUD-001J",
+      "name": "UI button click"
+    },
+    {
+      "id": "JP-AUD-001K",
+      "name": "Rain ambience"
+    },
+    {
+      "id": "JP-AUD-001L",
+      "name": "Countdown beep"
+    }
+  ],
+  "source": {
+    "creator": "Original JP RIDER procedural Web Audio synthesis",
+    "external_samples": false
+  },
+  "license": {
+    "type": "original",
+    "commercial_use": "Project use permitted",
+    "attribution_required": false,
+    "review_status": "generated from code; no third-party recordings or music"
+  },
+  "technical": {
+    "dependencies": [],
+    "external_audio_files": 0,
+    "uses_browser_web_audio_api": true,
+    "requires_user_gesture_to_start": true,
+    "formats_supported": [
+      "Web Audio API"
+    ],
+    "runtime_asset_size_bytes": 5615
+  },
+  "game_uses": [
+    "gameplay_engine_audio",
+    "traffic_ambience",
+    "delivery_feedback",
+    "UI_feedback",
+    "weather_ambience"
+  ],
+  "design_notes": "Audio is synthesized at runtime via browser Web Audio API rather than stored as pre-recorded WAV/OGG. This keeps the package tiny and avoids external sample licensing. Ambient engine/traffic loops need gameplay event wiring and device-level listening QA.",
+  "history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Created a lightweight procedural Web Audio effects engine with 12 sound functions."
+    }
+  ]
+}
