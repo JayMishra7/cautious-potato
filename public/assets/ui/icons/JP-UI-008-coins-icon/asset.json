@@ -1,0 +1,18 @@
+{
+  "id": "JP-UI-008",
+  "name": "Coins icon",
+  "version": "v001",
+  "status": "Exported",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/coins.svg",
+    "exports/v001/coins.svg"
+  ],
+  "source": "Original JP RIDER vector artwork",
+  "license": "Original project asset; no third-party assets used",
+  "attribution": "None required",
+  "integration": "Pending",
+  "mobileQA": "Pending"
+}
