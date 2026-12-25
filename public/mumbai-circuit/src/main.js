@@ -29,7 +29,7 @@ const asphalt=mat("#202630",.94), lineMat=mat("#d7d2c6",.6), gold=mat("#c9a36a",
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),mat("#090f18",1));
 ground.rotation.x=-Math.PI/2; ground.position.y=-.65; ground.receiveShadow=true; scene.add(ground);
 
-// A closed, authored six-sector centreline. Geometry is scaled to a measured 1,200 m target.
+// A closed, authored six-sector centreline. Geometry is scaled to an approximately 520 m prototype target; route length still requires runtime measurement.
 const rawPoints=[[0,0],[0,-110],[10,-210],[55,-285],[150,-315],[245,-275],[315,-205],[355,-110],[350,0],[320,100],[265,175],[185,225],[95,255],[0,250],[-95,220],[-165,155],[-195,65],[-175,-20],[-115,-95],[-45,-145]].map(([x,z])=>new THREE.Vector3(x,0,z));
 const roughCurve=new THREE.CatmullRomCurve3(rawPoints,true,"catmullrom",.18);
 const CIRCUIT_TARGET_METRES=520;
