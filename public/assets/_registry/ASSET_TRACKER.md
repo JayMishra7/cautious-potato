@@ -16,7 +16,7 @@ Working branch: `chore/asset-library-foundation`
 
 | Batch ID | Batch | Status | Notes |
 |---|---|---|---|
-| BATCH-UI-001 | UI and icons | **In progress** | 15/15 v001 SVG exports committed; favicon integrated. Remaining UI integration and mobile QA pending. |
+| BATCH-UI-001 | UI and icons | **Exported** | 15/15 v001 SVG exports committed and verified; favicon integrated. Remaining UI integration and mobile QA tracked separately. |
 | BATCH-ENV-001 | Road signs and markings | Not started | Signs, lane arrows, zebra crossings and road decals. |
 | BATCH-DEL-001 | Delivery props | Not started | Bag, parcels, pickup/drop-off and reward markers. |
 | BATCH-PROP-001 | Small roadside 3D props | Not started | Cones, barriers, bins, lights, benches and poles. |
