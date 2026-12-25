@@ -38,6 +38,11 @@
       "version": "v001",
       "date": "2026-12-25",
       "change": "Added square app icon variant alongside primary wordmark."
+    },
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Added square app icon variant alongside primary wordmark."
     }
   ]
 }
