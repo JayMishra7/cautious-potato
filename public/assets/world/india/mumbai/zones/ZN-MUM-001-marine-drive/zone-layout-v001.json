@@ -1,0 +1,69 @@
+{
+  "zone_id": "ZN-MUM-001",
+  "name": "Marine Drive",
+  "city": "Mumbai",
+  "country": "India",
+  "version": "v001",
+  "status": "blockout_exported",
+  "units": "metres (provisional)",
+  "design_scope": "Fictional coastal boulevard blockout inspired by Marine Drive; not a geographic survey.",
+  "route_blockout": {
+    "shape": "straight modular coastal stretch",
+    "provisional_length_m": 240,
+    "road_width_m": 12,
+    "promenade_width_m": 8,
+    "sea_wall_height_m": 1.1,
+    "segments": [
+      "coastal road",
+      "promenade",
+      "sea wall",
+      "railing"
+    ],
+    "note": "Gameplay placeholder dimensions; tune against camera and movement scale."
+  },
+  "components": [
+    {
+      "asset_id": "ZN-MUM-001A",
+      "name": "Coastal road segment"
+    },
+    {
+      "asset_id": "ZN-MUM-001B",
+      "name": "Promenade paving module"
+    },
+    {
+      "asset_id": "ZN-MUM-001C",
+      "name": "Marine sea wall module"
+    },
+    {
+      "asset_id": "ZN-MUM-001D",
+      "name": "Promenade railing module"
+    },
+    {
+      "asset_id": "ZN-MUM-001E",
+      "name": "Coastal palm tree"
+    },
+    {
+      "asset_id": "ZN-MUM-001F",
+      "name": "Coastal planter and shrubs"
+    },
+    {
+      "asset_id": "ZN-MUM-001G",
+      "name": "Mumbai skyline block cluster"
+    },
+    {
+      "asset_id": "ZN-MUM-001H",
+      "name": "Arabian Sea water plane"
+    }
+  ],
+  "performance": {
+    "streaming_cells": 1,
+    "visible_asset_budget": "profile draw calls in runtime"
+  },
+  "landmarks": [],
+  "next_steps": [
+    "Integrate modular scene in game renderer",
+    "Tune route length, scale and collisions",
+    "Replace skyline placeholders with reviewed local landmark assets",
+    "Test target mobile browsers"
+  ]
+}
