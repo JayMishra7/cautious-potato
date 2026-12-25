@@ -186,3 +186,27 @@ Do not mark any of these 3D assets `QA approved` until visual previews, a glTF v
 - [Mumbai roadside props glTF preview](./previews/props-v001-preview.svg)
 
 These previews are generated from the committed glTF geometry and transforms. They are preliminary inspection aids, not final renderer screenshots or QA approval.
+
+
+## BATCH-VEH-001 — Mumbai traffic vehicles
+
+**Status: Exported — 10/10 lightweight v001 blockouts complete; integration/QA pending**
+
+| Asset ID | Vehicle | Target format | Status |
+|---|---|---|---|
+| JP-VEH-003 | Mumbai city bus | glTF 2.0 | Exported |
+| JP-VEH-004 | Compact hatchback | glTF 2.0 | Exported |
+| JP-VEH-005 | Mumbai sedan | glTF 2.0 | Exported |
+| JP-VEH-006 | Urban SUV | glTF 2.0 | Exported |
+| JP-VEH-007 | Delivery van | glTF 2.0 | Exported |
+| JP-VEH-008 | Light goods truck | glTF 2.0 | Exported |
+| JP-VEH-009 | Heavy goods truck | glTF 2.0 | Exported |
+| JP-VEH-010 | Mumbai police vehicle | glTF 2.0 | Exported |
+| JP-VEH-011 | City ambulance | glTF 2.0 | Exported |
+| JP-VEH-012 | City scooter | glTF 2.0 | Exported |
+
+Pack: `public/assets/vehicles/traffic/JP-VEH-003-012-mumbai-traffic-vehicle-pack/`.
+
+The self-contained glTF contains ten named vehicle root nodes, embedded geometry, simple materials and no external textures. These are first-pass low-poly blockouts, not final photorealistic vehicles. Review silhouettes, scale, pivots, wheel placement, collision bounds and mobile performance before integration. Generic unbranded styling is used throughout.
+
+Preview: [Mumbai traffic vehicles v001](../vehicles/traffic/JP-VEH-003-012-mumbai-traffic-vehicle-pack/preview/mumbai-traffic-vehicles-v001.svg).
