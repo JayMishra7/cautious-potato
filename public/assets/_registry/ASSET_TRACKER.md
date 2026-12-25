@@ -16,7 +16,7 @@ Working branch: `chore/asset-library-foundation`
 
 | Batch ID | Batch | Status | Notes |
 |---|---|---|---|
-| BATCH-UI-001 | UI and icons | **In progress** | All 15 UI assets have v001 SVG exports; favicon integrated. Remaining UI integration and mobile QA pending. |
+| BATCH-UI-001 | UI and icons | **In progress** | 15/15 v001 SVG exports committed; favicon integrated. Remaining UI integration and mobile QA pending. |
 | BATCH-ENV-001 | Road signs and markings | Not started | Signs, lane arrows, zebra crossings and road decals. |
 | BATCH-DEL-001 | Delivery props | Not started | Bag, parcels, pickup/drop-off and reward markers. |
 | BATCH-PROP-001 | Small roadside 3D props | Not started | Cones, barriers, bins, lights, benches and poles. |
@@ -36,21 +36,21 @@ Planned asset list:
 
 | Asset ID | Asset | Target format | Status |
 |---|---|---|---|
-| JP-UI-001 | JP RIDER logo and app icon | Exported | Exported |
-| JP-UI-002 | Game favicon | Integrated | Integrated |
-| JP-UI-003 | Main menu background | Exported | Exported |
-| JP-UI-004 | Settings icon | Exported | Exported |
-| JP-UI-005 | Garage icon | Exported | Exported |
-| JP-UI-006 | Delivery mission icon | Exported | Exported |
-| JP-UI-007 | Racing mission icon | Exported | Exported |
-| JP-UI-008 | Coins icon | Exported | Exported |
-| JP-UI-009 | Reward points icon | Exported | Exported |
-| JP-UI-010 | Map/navigation icons | Exported | Exported |
-| JP-UI-011 | Pause/play icons | Exported | Exported |
-| JP-UI-012 | Speedometer graphics | Exported | Exported |
-| JP-UI-013 | Fuel/boost indicators | Exported | Exported |
-| JP-UI-014 | Achievement badges | Exported | Exported |
-| JP-UI-015 | Loading screen graphics | Exported | Exported |
+| JP-UI-001 | JP RIDER logo and app icon | SVG | Exported |
+| JP-UI-002 | Game favicon | SVG | Integrated |
+| JP-UI-003 | Main menu background | SVG | Exported |
+| JP-UI-004 | Settings icon | SVG | Exported |
+| JP-UI-005 | Garage icon | SVG | Exported |
+| JP-UI-006 | Delivery mission icon | SVG | Exported |
+| JP-UI-007 | Racing mission icon | SVG | Exported |
+| JP-UI-008 | Coins icon | SVG | Exported |
+| JP-UI-009 | Reward points icon | SVG | Exported |
+| JP-UI-010 | Map/navigation icons | SVG | Exported |
+| JP-UI-011 | Pause/play icons | SVG | Exported |
+| JP-UI-012 | Speedometer graphics | SVG | Exported |
+| JP-UI-013 | Fuel/boost indicators | SVG | Exported |
+| JP-UI-014 | Achievement badges | SVG | Exported |
+| JP-UI-015 | Loading screen graphics | SVG | Exported |
 
 ## Asset completion rules
 
