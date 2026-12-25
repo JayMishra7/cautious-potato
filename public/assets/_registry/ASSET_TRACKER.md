@@ -21,7 +21,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-DEL-001 | Delivery props | **Exported** | JP-MISS-002 v001 committed: 8 delivery prop components; integration and mobile QA pending. |
 | BATCH-PROP-001 | Small roadside 3D props | **Exported** | JP-PROP-002 v001 committed: 7 low-poly glTF props; integration, collision tuning and mobile QA pending. |
 | BATCH-AUD-001 | Audio effects | **Exported** | JP-AUD-001 v001 committed: 12 procedural Web Audio sound functions; gameplay wiring and mobile listening QA pending. |
-| BATCH-GEAR-001 | Helmets and rider accessories | Not started | Helmet, gloves, boots and backpack. |
+| BATCH-GEAR-001 | Helmets and rider accessories | **Exported** | JP-GEAR-002 v001 committed: 6 low-poly equipment meshes; rig fit, refinement and mobile QA pending. |
 | BATCH-CHAR-001 | Rider character | Not started | Main rider model and animations. |
 | BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
 | BATCH-BIKE-001 | Player motorcycles | Not started | Starter sportbike first, then additional classes. |
@@ -136,3 +136,19 @@ Pack manifest: `public/assets/environment/street-props/JP-PROP-002-mumbai-street
 | JP-AUD-001L | Countdown beep | Web Audio API | Exported |
 
 Pack manifest: `public/assets/audio/JP-AUD-001-procedural-sfx/asset.json`.
+
+
+## BATCH-GEAR-001 — Helmets and rider accessories
+
+**Status: Exported — 6/6 starter meshes complete; rig integration/QA pending**
+
+| Asset ID | Equipment | Target format | Status |
+|---|---|---|---|
+| JP-GEAR-002A | Full-face helmet | glTF 2.0 | Exported |
+| JP-GEAR-002B | Open-face helmet | glTF 2.0 | Exported |
+| JP-GEAR-002C | Riding gloves pair | glTF 2.0 | Exported |
+| JP-GEAR-002D | Riding boots pair | glTF 2.0 | Exported |
+| JP-GEAR-002E | Riding jacket | glTF 2.0 | Exported |
+| JP-GEAR-002F | Riding trousers | glTF 2.0 | Exported |
+
+Pack manifest: `public/assets/characters/gear/JP-GEAR-002-rider-equipment-kit/asset.json`.
