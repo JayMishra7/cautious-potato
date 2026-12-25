@@ -132,3 +132,11 @@ Each asset must have an `asset.json` manifest containing: stable ID, name, categ
 2. Traffic variety, street props and first mission assets.
 3. Remaining Mumbai zones and landmarks.
 4. Garage/UI polish, effects, audio and additional motorcycles.
+
+
+## Master asset catalogue
+
+- [JP RIDER Asset Master Sheet (CSV)](./_registry/JP_RIDER_ASSET_MASTER.csv)
+- [Master sheet guide and link rules](./_registry/MASTER_SHEET_README.md)
+
+The catalogue records component IDs, batches, versions, statuses, direct public raw-file URLs and GitHub file pages. The working asset links currently point to the public `chore/asset-library-foundation` branch, not the deployed `main` branch.
