@@ -1,0 +1,99 @@
+{
+  "asset_id": "JP-ENV-001",
+  "name": "Mumbai Road Signs and Markings Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "environment",
+  "subcategory": "road-signs-and-markings",
+  "target_platform": "mobile-web",
+  "visual_direction": "realistic Mumbai-inspired urban road signage",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/mumbai-road-signs-markings-v001.svg",
+    "exports/v001/mumbai-road-signs-markings-v001.svg"
+  ],
+  "components": [
+    {
+      "id": "JP-ENV-001A",
+      "name": "Speed limit 40 sign"
+    },
+    {
+      "id": "JP-ENV-001B",
+      "name": "No entry sign"
+    },
+    {
+      "id": "JP-ENV-001C",
+      "name": "One way sign"
+    },
+    {
+      "id": "JP-ENV-001D",
+      "name": "U-turn sign"
+    },
+    {
+      "id": "JP-ENV-001E",
+      "name": "Pedestrian crossing warning"
+    },
+    {
+      "id": "JP-ENV-001F",
+      "name": "School zone warning"
+    },
+    {
+      "id": "JP-ENV-001G",
+      "name": "Stop sign"
+    },
+    {
+      "id": "JP-ENV-001H",
+      "name": "Lane direction arrow"
+    },
+    {
+      "id": "JP-ENV-001I",
+      "name": "Zebra crossing road marking"
+    },
+    {
+      "id": "JP-ENV-001J",
+      "name": "Stop line road marking"
+    },
+    {
+      "id": "JP-ENV-001K",
+      "name": "Divider chevrons"
+    },
+    {
+      "id": "JP-ENV-001L",
+      "name": "Speed hump marking"
+    }
+  ],
+  "source": {
+    "creator": "Original JP RIDER project artwork",
+    "source_url": null
+  },
+  "license": {
+    "type": "original",
+    "commercial_use": "Project use permitted",
+    "attribution_required": false,
+    "review_status": "original artwork; no third-party assets used"
+  },
+  "technical": {
+    "vector": true,
+    "texture_resolution": null,
+    "file_size_bytes": 4483,
+    "animations": [],
+    "dependencies": []
+  },
+  "game_uses": [
+    "city_environment",
+    "race_routes",
+    "delivery_routes",
+    "junctions"
+  ],
+  "design_notes": "Reusable SVG symbol sprite and contact-sheet preview. Sign designs are stylized game assets and should not be treated as authoritative real-world road-sign artwork.",
+  "history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Created 12 original road sign and road-marking symbols with source and runtime SVG export."
+    }
+  ]
+}
