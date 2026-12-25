@@ -1,0 +1,18 @@
+{
+  "id": "JP-UI-011",
+  "name": "Pause and play icons",
+  "version": "v001",
+  "status": "Exported",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/pause-play.svg",
+    "exports/v001/pause-play.svg"
+  ],
+  "source": "Original JP RIDER vector artwork",
+  "license": "Original project asset; no third-party assets used",
+  "attribution": "None required",
+  "integration": "Pending",
+  "mobileQA": "Pending"
+}
