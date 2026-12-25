@@ -2,7 +2,10 @@
 
 **Branch:** feature/mumbai-circuit  
 **Prototype version:** 0.2 short-circuit iteration
-**Automated QA:** Playwright desktop/mobile regression suite wired into GitHub Actions (Ubuntu 24.04 runner)\n**Track target:** approximately 520 m, 10 m road width\n**Street dressing:** procedural Mumbai-inspired shopfronts, chai stalls, auto-rickshaws, black-yellow taxis, bus stop, streetlights, utility poles and cones  
+**Regression repeat policy:** three fresh browser iterations per test scenario
+**Automated QA:** Playwright desktop/mobile regression suite wired into GitHub Actions (Ubuntu 24.04 runner)
+**Track target:** approximately 520 m, 10 m road width
+**Street dressing:** procedural Mumbai-inspired shopfronts, chai stalls, auto-rickshaws, black-yellow taxis, bus stop, streetlights, utility poles and cones  
 **Visual direction:** realistic motorcycle/environment, night lighting  
 **Latest build validation:** GitHub Actions CI passed on 2026-12-25.
 
@@ -18,7 +21,9 @@
 
 - Separate project folder: `public/mumbai-circuit/`.
 - Three.js + Vite with pinned dependencies.
-- Night-time urban scene, fog, city blockout, streetlights and trackside barriers.\n- Compact approximately 520 m circuit target for a faster first race.\n- Procedural Mumbai-inspired street-life set dressing around the circuit.
+- Night-time urban scene, fog, city blockout, streetlights and trackside barriers.
+- Compact approximately 520 m circuit target for a faster first race.
+- Procedural Mumbai-inspired street-life set dressing around the circuit.
 - Closed-loop track geometry scaled to an approximately 1,200 m target.
 - Six visible checkpoint arches and six-sector progress HUD.
 - Procedural sportbike and two AI rivals following the circuit path.
