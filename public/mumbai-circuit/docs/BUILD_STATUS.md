@@ -3,11 +3,11 @@
 **Branch:** feature/mumbai-circuit  
 **Prototype version:** 0.2 short-circuit iteration
 **Regression repeat policy:** three fresh browser iterations per test scenario
-**Automated QA:** Playwright desktop/mobile regression suite wired into GitHub Actions (Ubuntu 24.04 runner)
+**Automated QA:** Playwright desktop/mobile regression suite wired into GitHub Actions (Ubuntu 24.04 runner); mobile project explicitly uses Chromium so CI does not request an uninstalled WebKit binary
 **Track target:** approximately 520 m, 10 m road width
 **Street dressing:** procedural Mumbai-inspired shopfronts, chai stalls, auto-rickshaws, black-yellow taxis, bus stop, streetlights, utility poles and cones  
 **Visual direction:** realistic motorcycle/environment, night lighting  
-**Build validation:** Vite production build passed in GitHub Actions. Browser regression is being corrected and must pass before a live preview is treated as release-ready.
+**Build validation:** Vite production build passed in GitHub Actions. Browser regression previously failed because the iPhone device preset selected WebKit while CI installed only Chromium. The project is now pinned to Chromium; a fresh run is required before calling the suite green.
 
 ## CI evidence
 
