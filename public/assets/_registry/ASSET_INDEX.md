@@ -220,3 +220,15 @@ Seven original generic street-detail blockouts exported in one self-contained GL
 - JP-ROAD-001H — Concrete median divider
 
 Eight original road infrastructure blockouts in one self-contained GLTF; alignment, collision, integration and mobile QA pending.
+
+
+## BATCH-TRAFFIC-001 — Mumbai traffic identity kit
+- JP-TRAFFIC-001A — Mumbai black-and-yellow taxi
+- JP-TRAFFIC-001B — Mumbai auto-rickshaw
+- JP-TRAFFIC-001C — Red-band city bus identity variant
+- JP-TRAFFIC-001D — Traffic police roadside booth
+- JP-TRAFFIC-001E — Taxi stand signpost
+- JP-TRAFFIC-001F — Public parking signpost
+- JP-TRAFFIC-001G — Flexible roadside bollard
+
+Seven original traffic identity and roadside civic blockouts in one self-contained GLTF; generic branding only, refinement and mobile QA pending.
