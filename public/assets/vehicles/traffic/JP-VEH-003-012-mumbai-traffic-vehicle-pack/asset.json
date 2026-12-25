@@ -20,14 +20,17 @@
   },
   "technical": {
     "models": 10,
-    "meshes": 61,
+    "meshes": 74,
     "materials": 13,
     "external_textures": 0,
     "embedded_geometry": true,
     "shared_primitive": true,
     "estimated_geometry_bytes": 504,
     "animations": [],
-    "dependencies": []
+    "dependencies": [],
+    "nodes": 83,
+    "triangle_count": 888,
+    "file_size_bytes": 19295
   },
   "components": [
     {
