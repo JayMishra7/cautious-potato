@@ -64,7 +64,7 @@ function createBike(color){const g=new THREE.Group(),paint=mat(color,.28,.72),tr
 const player=createBike("#b9bec5"),rivals=[createBike("#b4433f"),createBike("#316b83")];scene.add(player,...rivals);
 // Reuse the actual shared-library Mumbai street and roadside-prop GLBs (embedded glTF buffers).
 const assetLoader=new GLTFLoader();
-const assetBase=`${import.meta.env.BASE_URL}../../assets/`;
+const assetBase=`${import.meta.env.BASE_URL}../assets/`;
 function loadTracksideAsset(path,dist,side,scale=1){assetLoader.load(assetBase+path,gltf=>{const f=frameAt(dist/TRACK_LENGTH),p=f.p.clone().addScaledVector(f.side,side*18),asset=gltf.scene;asset.scale.setScalar(scale);asset.position.set(p.x,0,p.z);asset.rotation.y=Math.atan2(f.tangent.x,f.tangent.z)+(side<0?Math.PI:0);asset.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});scene.add(asset);},undefined,error=>console.warn("Optional Mumbai asset failed to load:",path,error));}
 loadTracksideAsset("world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit/exports/v001/mumbai-street-life-v001.gltf",42,-1,.55);
 loadTracksideAsset("environment/street-props/JP-PROP-002-mumbai-street-props-kit/exports/v001/mumbai-street-props-v001.gltf",TRACK_LENGTH*.28,1,.85);
