@@ -19,7 +19,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-UI-001 | UI and icons | **Exported** | 15/15 v001 SVG exports committed and verified; favicon integrated. Remaining UI integration and mobile QA tracked separately. |
 | BATCH-ENV-001 | Road signs and markings | **Exported** | JP-ENV-001 v001 committed: 12 reusable sign and road-marking components; integration and mobile QA pending. |
 | BATCH-DEL-001 | Delivery props | **Exported** | JP-MISS-002 v001 committed: 8 delivery prop components; integration and mobile QA pending. |
-| BATCH-PROP-001 | Small roadside 3D props | Not started | Cones, barriers, bins, lights, benches and poles. |
+| BATCH-PROP-001 | Small roadside 3D props | **Exported** | JP-PROP-002 v001 committed: 7 low-poly glTF props; integration, collision tuning and mobile QA pending. |
 | BATCH-AUD-001 | Audio effects | Not started | Engine, horns, traffic ambience and UI feedback. |
 | BATCH-GEAR-001 | Helmets and rider accessories | Not started | Helmet, gloves, boots and backpack. |
 | BATCH-CHAR-001 | Rider character | Not started | Main rider model and animations. |
@@ -97,3 +97,20 @@ Pack manifest: `public/assets/environment/road-signs/JP-ENV-001-mumbai-road-sign
 | JP-MISS-002H | VIP parcel | SVG | Exported |
 
 Pack manifest: `public/assets/missions/food-delivery/JP-MISS-002-delivery-props-kit/asset.json`.
+
+
+## BATCH-PROP-001 — Small roadside 3D props
+
+**Status: Exported — 7/7 props complete; integration/QA pending**
+
+| Asset ID | Prop | Target format | Status |
+|---|---|---|---|
+| JP-PROP-002A | Traffic cone | glTF 2.0 | Exported |
+| JP-PROP-002B | Road barricade | glTF 2.0 | Exported |
+| JP-PROP-002C | Street dustbin | glTF 2.0 | Exported |
+| JP-PROP-002D | Streetlight | glTF 2.0 | Exported |
+| JP-PROP-002E | Road divider | glTF 2.0 | Exported |
+| JP-PROP-002F | Public bench | glTF 2.0 | Exported |
+| JP-PROP-002G | Roadside stall | glTF 2.0 | Exported |
+
+Pack manifest: `public/assets/environment/street-props/JP-PROP-002-mumbai-street-props-kit/asset.json`.
