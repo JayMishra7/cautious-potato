@@ -14,7 +14,7 @@ Working branch: `chore/asset-library-foundation`
 
 ## Production batches
 
-**Inventory checkpoint: 19 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
+**Inventory checkpoint: 21 production batches recorded (19 asset packs + 2 Mumbai Circuit design/prototype records).** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
 
 | # | Batch ID | Batch | Status | Pack link | Remaining gate |
 |---:|---|---|---|---|---|
@@ -431,3 +431,6 @@ Pack manifest: `public/assets/environment/racing-barriers/JP-RACE-002-racing-saf
 | JP-RACE-003D | Starting grid floor markings | glTF 2.0 | Exported |
 
 Pack manifest: `public/assets/environment/racing-start-finish/JP-RACE-003-race-start-finish-kit/asset.json`. Four named meshes are packaged in one embedded glTF 2.0 file. Reuse JP-MISS-003A and JP-MISS-003B for existing 2D checkpoint/finish billboards. Grid markings may need a final decal/road-overlay treatment.
+
+| 20 | BATCH-RACE-004 | Compact Mumbai night circuit prototype | **Review** | [Open Mumbai Circuit](../../mumbai-circuit) | Approx. 520 m loop committed in project code; measure route, inspect visuals, validate collision and complete repeated desktop/mobile QA. |
+| 21 | BATCH-MISS-002 | Mumbai night delivery stories — three mission definitions | **Planned** | [Mission catalogue](../../mumbai-circuit/docs/MISSION_CATALOG.md) | Medicine ~2 blocks/420 m, food 5 km to an authored fictional home, essentials documents 518 m. Design/config only; implement mode UI, routes, pickup/drop-off and QA. |
