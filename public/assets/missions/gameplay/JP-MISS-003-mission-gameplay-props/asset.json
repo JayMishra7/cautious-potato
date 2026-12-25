@@ -1,0 +1,79 @@
+{
+  "batch_id": "BATCH-MISS-001",
+  "asset_pack_id": "JP-MISS-003",
+  "name": "Mission Gameplay Props Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "missions/gameplay",
+  "target_platform": "mobile-web",
+  "formats": [
+    "SVG"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false
+  },
+  "technical": {
+    "component_count": 8,
+    "external_dependencies": 0,
+    "textures": 0,
+    "individual_exports": true
+  },
+  "components": [
+    {
+      "id": "JP-MISS-003A",
+      "name": "Racing checkpoint gate",
+      "file": "exports/v001/checkpoint-gate-v001.svg",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-MISS-003B",
+      "name": "Race finish gate",
+      "file": "exports/v001/finish-gate-v001.svg",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-MISS-003C",
+      "name": "Coin pickup token",
+      "file": "exports/v001/coin-token-v001.svg",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-MISS-003D",
+      "name": "Reward star token",
+      "file": "exports/v001/reward-star-v001.svg",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-MISS-003E",
+      "name": "Delivery timer marker",
+      "file": "exports/v001/timer-marker-v001.svg",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-MISS-003F",
+      "name": "Combo streak emblem",
+      "file": "exports/v001/combo-emblem-v001.svg",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-MISS-003G",
+      "name": "Mission rank badge",
+      "file": "exports/v001/rank-badge-v001.svg",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-MISS-003H",
+      "name": "Delivery streak marker",
+      "file": "exports/v001/streak-marker-v001.svg",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "Original lightweight vector gameplay markers and billboard-ready graphics.",
+    "Checkpoint and finish gates are 2D graphic concepts; not 3D world geometry.",
+    "Integrate as HUD icons, billboard sprites or decal textures as appropriate.",
+    "Gameplay event wiring, scaling, contrast/accessibility and mobile QA pending."
+  ]
+}
