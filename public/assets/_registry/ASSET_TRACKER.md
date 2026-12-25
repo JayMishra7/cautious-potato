@@ -25,7 +25,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-CHAR-001 | Rider character | **Exported** | JP-RIDER-001 v001 seated rider blockout committed; isometric geometry preview generated; visual acceptance, rigging, animation, motorcycle fit, refinement, integration and mobile QA pending. |
 | BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
 | BATCH-BIKE-001 | Player motorcycle fleet | **Exported** | JP-BIKE-002–006 v001 committed as five named motorcycle blockouts; JP-BIKE-001 starter sportbike remains separately in review; fit, refinement, integration and mobile QA pending. |
-| BATCH-ZONE-001 | Mumbai world and zones | Not started | Marine Drive first, then other Mumbai zones. |
+| BATCH-ZONE-001 | Marine Drive starter zone | **Exported** | ZN-MUM-001 v001 committed: 8 modular coastal environment components and provisional zone layout; renderer integration, route tuning and mobile QA pending. |
 | BATCH-VFX-001 | Weather and visual effects | Not started | Rain, smoke, boost, collision and lighting effects. |
 
 ## BATCH-UI-001 — UI and icons
@@ -231,3 +231,25 @@ The self-contained glTF includes five named motorcycle root nodes, shared low-po
 JP-BIKE-001 starter sportbike remains in its original folder and review status; this batch does not replace it.
 
 Preview: [Motorcycle fleet v001](../vehicles/motorcycles/fleet/JP-BIKE-002-006-motorcycle-fleet-pack/preview/motorcycle-fleet-v001.svg).
+
+
+## BATCH-ZONE-001 — Marine Drive starter zone
+
+**Status: Exported — 8/8 modular environment components complete; integration/QA pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| ZN-MUM-001A | Coastal road segment | glTF 2.0 | Exported |
+| ZN-MUM-001B | Promenade paving module | glTF 2.0 | Exported |
+| ZN-MUM-001C | Marine sea wall module | glTF 2.0 | Exported |
+| ZN-MUM-001D | Promenade railing module | glTF 2.0 | Exported |
+| ZN-MUM-001E | Coastal palm tree | glTF 2.0 | Exported |
+| ZN-MUM-001F | Coastal planter and shrubs | glTF 2.0 | Exported |
+| ZN-MUM-001G | Mumbai skyline block cluster | glTF 2.0 | Exported |
+| ZN-MUM-001H | Arabian Sea water plane | glTF 2.0 | Exported |
+
+Pack: `public/assets/world/india/mumbai/zones/ZN-MUM-001-marine-drive/`.
+
+The self-contained glTF contains eight named component roots, embedded geometry and materials, with no external textures. A provisional zone layout JSON and catalogue preview are included. This is a fictional Marine Drive-inspired blockout, not a surveyed or geographically accurate reconstruction. Route bounds, collisions, renderer integration and mobile QA remain pending.
+
+Preview: [Marine Drive zone v001](../world/india/mumbai/zones/ZN-MUM-001-marine-drive/preview/marine-drive-zone-v001.svg).
