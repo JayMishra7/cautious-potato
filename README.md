@@ -6,6 +6,11 @@ Jay Gaming Experience
 A browser-based pseudo-3D bike race with traffic, road collisions, Hindi meme
 reactions, and a victory screen.
 
+Play on mobile or desktop: https://JayMishra7.github.io/cautious-potato/
+
+The site is deployed automatically to GitHub Pages when changes are pushed to
+`main`.
+
 ### Run locally
 
 ```bash
