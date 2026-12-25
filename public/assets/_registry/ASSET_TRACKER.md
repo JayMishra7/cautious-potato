@@ -25,7 +25,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-CHAR-001 | Rider character | **Exported** | JP-RIDER-001 v001 seated rider blockout committed; isometric geometry preview generated; visual acceptance, rigging, animation, motorcycle fit, refinement, integration and mobile QA pending. |
 | BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
 | BATCH-BIKE-001 | Player motorcycle fleet | **Exported** | JP-BIKE-002–006 v001 committed as five named motorcycle blockouts; JP-BIKE-001 starter sportbike remains separately in review; fit, refinement, integration and mobile QA pending. |
-| BATCH-ZONE-001 | Marine Drive starter zone | **Exported** | ZN-MUM-001 v001 committed: 8 modular coastal environment components and provisional zone layout; renderer integration, route tuning and mobile QA pending. |
+| BATCH-ZONE-001 | Marine Drive starter zone | **Exported** | ZN-MUM-001 v001 includes 8 modular coastal environment components; renderer integration, route tuning and mobile QA pending. |\n| BATCH-LAND-001 | Mumbai landmark architecture | **Exported** | JP-LAND-001A–E v001 committed: five named architectural blockouts; landmark detail, placement, collision, renderer integration and mobile QA pending. |
 | BATCH-VFX-001 | Weather and visual effects | Not started | Rain, smoke, boost, collision and lighting effects. |
 
 ## BATCH-UI-001 — UI and icons
@@ -253,3 +253,22 @@ Pack: `public/assets/world/india/mumbai/zones/ZN-MUM-001-marine-drive/`.
 The self-contained glTF contains eight named component roots, embedded geometry and materials, with no external textures. A provisional zone layout JSON and catalogue preview are included. This is a fictional Marine Drive-inspired blockout, not a surveyed or geographically accurate reconstruction. Route bounds, collisions, renderer integration and mobile QA remain pending.
 
 Preview: [Marine Drive zone v001](../world/india/mumbai/zones/ZN-MUM-001-marine-drive/preview/marine-drive-zone-v001.svg).
+
+
+## BATCH-LAND-001 — Mumbai landmark architecture
+
+**Status: Exported — 5/5 architectural blockouts complete; refinement/integration/QA pending**
+
+| Asset ID | Landmark / architecture | Target format | Status |
+|---|---|---|---|
+| JP-LAND-001A | Gateway of India inspired arch | glTF 2.0 | Exported |
+| JP-LAND-001B | Rajabai Clock Tower inspired landmark | glTF 2.0 | Exported |
+| JP-LAND-001C | Mumbai Art Deco facade module | glTF 2.0 | Exported |
+| JP-LAND-001D | Marine Drive apartment frontage | glTF 2.0 | Exported |
+| JP-LAND-001E | Nariman Point skyline cluster | glTF 2.0 | Exported |
+
+Pack: `public/assets/world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks/`.
+
+The self-contained glTF includes five named landmark roots, shared box geometry and material variants. Models are simplified original interpretations, not exact architectural replicas. Visual refinement, placement, scale, collision, camera framing, renderer integration and mobile QA remain pending.
+
+Preview: [Mumbai landmarks v001](../world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks/preview/mumbai-landmarks-v001.svg).
