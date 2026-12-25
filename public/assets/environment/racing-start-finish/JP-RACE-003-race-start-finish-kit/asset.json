@@ -1,0 +1,78 @@
+{
+  "batch_id": "BATCH-RACE-003",
+  "asset_id": "JP-RACE-003",
+  "name": "Race Start and Finish Kit",
+  "category": "environment/racing-start-finish",
+  "version": "v001",
+  "status": "Exported",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "target_platform": "Mobile web / WebGL",
+  "game_uses": [
+    "Mumbai Urban Circuit",
+    "Race countdown and grid",
+    "Lap/timing display"
+  ],
+  "zone_scope": [
+    "Mumbai Urban Circuit"
+  ],
+  "source": "Original procedural geometry generated for JP RIDER",
+  "creator": "JP RIDER asset pipeline",
+  "licence": "Original project asset; no third-party textures or trademarks",
+  "attribution": "None",
+  "dependencies": [
+    "JP-MISS-003A",
+    "JP-MISS-003B",
+    "JP-RACE-001A",
+    "JP-RACE-001B",
+    "JP-RACE-002A"
+  ],
+  "technical_metrics": {
+    "texture_count": 0,
+    "embedded_geometry": true,
+    "components": 4,
+    "gantry_span_m": 10
+  },
+  "components": [
+    {
+      "id": "JP-RACE-003A",
+      "name": "3D race starting gantry",
+      "format": "glTF 2.0",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-RACE-003B",
+      "name": "Race starting light assembly",
+      "format": "glTF 2.0",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-RACE-003C",
+      "name": "Lap counter and timing board",
+      "format": "glTF 2.0",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-RACE-003D",
+      "name": "Starting grid floor markings",
+      "format": "glTF 2.0",
+      "status": "Exported"
+    }
+  ],
+  "change_history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Initial four-component race start/finish blockout export."
+    }
+  ],
+  "qa": {
+    "structural": "Generated as glTF 2.0 with embedded geometry",
+    "visual_review": "Pending",
+    "scale_pivot": "Pending",
+    "countdown_event_wiring": "Pending",
+    "renderer_integration": "Pending",
+    "mobile_qa": "Pending"
+  }
+}
