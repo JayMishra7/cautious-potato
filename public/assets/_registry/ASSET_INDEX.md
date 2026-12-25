@@ -147,3 +147,18 @@ The catalogue records component IDs, batches, versions, statuses, direct public 
 The canonical JP-UI-001 logo folder is `ui/logo/JP-UI-001-jp-rider-logo`. The former duplicate `ui/logos/JP-UI-001-jp-rider-logo` folder was removed to prevent duplicate asset IDs. The asset master CSV and link register are the source of truth for exported file URLs and per-component references.
 
 The production tracker distinguishes `Exported` from `Integrated` and `QA approved`. A runtime export existing does not imply that it has been visually inspected or used by the game. See [Asset QA checkpoint](./ASSET_QA_CHECKPOINT.md) before starting the next batch.
+
+
+## BATCH-VEH-001 — Mumbai traffic vehicle pack
+- JP-VEH-003 — Mumbai city bus
+- JP-VEH-004 — Compact hatchback
+- JP-VEH-005 — Mumbai sedan
+- JP-VEH-006 — Urban SUV
+- JP-VEH-007 — Delivery van
+- JP-VEH-008 — Light goods truck
+- JP-VEH-009 — Heavy goods truck
+- JP-VEH-010 — Mumbai police vehicle
+- JP-VEH-011 — City ambulance
+- JP-VEH-012 — City scooter
+
+All ten are exported as named roots in one self-contained low-poly glTF pack. They are blockouts pending silhouette review, scale/pivot and collision checks, integration and mobile QA. No real-world branding is included.
