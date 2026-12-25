@@ -1,0 +1,307 @@
+:root {
+  color: #fff;
+  background: #10131a;
+  font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #77a9cb;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 24px;
+  pointer-events: none;
+  text-shadow: 0 3px 0 #111;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  transform: rotate(-4deg);
+  line-height: 0.82;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 2px #111;
+}
+
+.brand span {
+  color: #fff;
+  font-size: 28px;
+}
+
+.brand strong {
+  color: #ffcf33;
+  font-size: 38px;
+}
+
+.race-stats {
+  display: flex;
+  gap: 8px;
+}
+
+.race-stats div {
+  min-width: 116px;
+  padding: 8px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: rgba(11, 13, 20, 0.78);
+  text-align: right;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.race-stats small,
+.race-stats strong {
+  display: block;
+}
+
+.race-stats small {
+  color: #ffcf33;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.race-stats strong {
+  margin-top: 2px;
+  font-size: 20px;
+  font-family: "Arial Black", sans-serif;
+}
+
+.start-screen,
+.meme-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, rgba(5, 7, 12, 0.82), rgba(5, 7, 12, 0.12));
+  transition: opacity 220ms ease;
+}
+
+.start-card {
+  width: min(520px, calc(100vw - 32px));
+  margin-left: -26%;
+  transform: rotate(-2deg);
+  text-shadow: 0 5px 0 #111;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: #ffcf33;
+  font-family: "Arial Black", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.24em;
+}
+
+.start-card h1 {
+  margin: 0;
+  font-size: clamp(64px, 10vw, 132px);
+  line-height: 0.76;
+  -webkit-text-stroke: 4px #111;
+}
+
+.start-card h1 span {
+  color: #ef4a50;
+}
+
+.tagline {
+  margin: 24px 0 18px;
+  font-family: "Arial Black", sans-serif;
+  font-size: clamp(18px, 3vw, 28px);
+  text-shadow: 0 3px 0 #111;
+}
+
+#startButton,
+#restartButton {
+  border: 4px solid #111;
+  border-radius: 8px;
+  padding: 14px 28px;
+  background: #ffcf33;
+  color: #111;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 8px 8px 0 #111;
+  transform: skew(-5deg);
+}
+
+#startButton:active,
+#restartButton:active {
+  transform: translate(4px, 4px) skew(-5deg);
+  box-shadow: 4px 4px 0 #111;
+}
+
+.controls {
+  margin-top: 24px;
+  color: #dfe7f1;
+  font-family: "Arial Black", sans-serif;
+  font-size: 12px;
+  text-shadow: 0 2px 0 #111;
+}
+
+.meme-overlay {
+  z-index: 20;
+  visibility: hidden;
+  opacity: 0;
+  background: rgba(8, 10, 15, 0.74);
+  backdrop-filter: blur(5px);
+}
+
+.meme-overlay.show {
+  visibility: visible;
+  opacity: 1;
+}
+
+.meme-card {
+  width: min(430px, calc(100vw - 32px));
+  border: 5px solid #111;
+  border-radius: 12px;
+  padding: 24px;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  box-shadow: 12px 12px 0 #ef4a50;
+  transform: rotate(-2deg);
+}
+
+.meme-face {
+  font-size: 90px;
+  line-height: 1;
+  filter: saturate(0.9);
+}
+
+.meme-card h2 {
+  margin: 12px 0 4px;
+  font-size: 42px;
+  line-height: 0.95;
+  -webkit-text-stroke: 1px #111;
+}
+
+.meme-card p {
+  margin: 12px 0 20px;
+  color: #353535;
+  font-family: "Arial Black", sans-serif;
+  font-size: 18px;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  color: #ffcf33;
+  font-size: clamp(100px, 20vw, 240px);
+  line-height: 1;
+  text-shadow: 8px 8px 0 #111, -3px -3px 0 #111;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.countdown.show {
+  opacity: 1;
+  animation: pop 550ms ease;
+}
+
+.mobile-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  display: none;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+.mobile-controls button {
+  width: 68px;
+  height: 58px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  background: rgba(10, 14, 22, 0.72);
+  color: white;
+  font-size: 22px;
+  touch-action: none;
+}
+
+.mobile-controls #boostControl {
+  width: 92px;
+  color: #ffcf33;
+  font-size: 14px;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .hud {
+    padding: 10px;
+  }
+
+  .brand span {
+    font-size: 17px;
+  }
+
+  .brand strong {
+    font-size: 25px;
+  }
+
+  .race-stats div {
+    min-width: 82px;
+    padding: 6px 8px;
+  }
+
+  .race-stats strong {
+    font-size: 14px;
+  }
+
+  .start-card {
+    margin-left: 0;
+  }
+
+  .start-card h1 {
+    -webkit-text-stroke: 2px #111;
+  }
+
+  .mobile-controls {
+    display: flex;
+  }
+
+  .controls {
+    display: none;
+  }
+}

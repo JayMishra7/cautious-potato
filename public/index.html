@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalesh Rider 3D</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="Kalesh Rider 3D bike racing game"></canvas>
+
+      <header class="hud" id="hud">
+        <div class="brand">
+          <span>KALESH</span>
+          <strong>RIDER</strong>
+        </div>
+        <div class="race-stats">
+          <div>
+            <small>RACE</small>
+            <strong id="distance">0 / 1200 m</strong>
+          </div>
+          <div>
+            <small>SPEED</small>
+            <strong><span id="speed">0</span> km/h</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="start-screen" id="startScreen">
+        <div class="start-card">
+          <p class="kicker">INDIAN STREET RACE</p>
+          <h1>KALESH<br /><span>RIDER</span></h1>
+          <p class="tagline">गलत वाहन से टकराओ मत!</p>
+          <button id="startButton" type="button">RACE START</button>
+          <p class="controls">Controls: <b>← →</b> or <b>A D</b> &nbsp; <b>↑</b> / <b>W</b> Boost</p>
+        </div>
+      </section>
+
+      <section class="meme-overlay" id="memeOverlay" aria-live="assertive">
+        <div class="meme-card">
+          <div class="meme-face" id="memeFace">🤦</div>
+          <h2 id="memeTitle">KALESH HO GAYA!</h2>
+          <p id="memeText">सही वाहन चुनो भाई!</p>
+          <button id="restartButton" type="button">PHIR SE TRY</button>
+        </div>
+      </section>
+
+      <div class="countdown" id="countdown"></div>
+
+      <nav class="mobile-controls" aria-label="Mobile controls">
+        <button id="leftControl" type="button" aria-label="Move left">←</button>
+        <button id="boostControl" type="button" aria-label="Boost">BOOST</button>
+        <button id="rightControl" type="button" aria-label="Move right">→</button>
+      </nav>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
