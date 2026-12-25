@@ -33,6 +33,7 @@ Working branch: `chore/asset-library-foundation`
 | 13 | BATCH-ROAD-001 | Mumbai road infrastructure | **Exported** | [Open pack](../environment/road-infrastructure/JP-ROAD-001-mumbai-road-kit) | Visual refinement, renderer integration and mobile QA pending |
 | 14 | BATCH-TRAFFIC-001 | Mumbai traffic identity | **Exported** | [Open pack](../vehicles/traffic/JP-TRAFFIC-001-mumbai-traffic-identity-kit) | Visual refinement, renderer integration and mobile QA pending |
 | 15 | BATCH-FX-001 | Mumbai atmosphere effects | **Exported** | [Open pack](../effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit) | Visual refinement, renderer integration and mobile QA pending |
+| 16 | BATCH-MISS-001 | Mission gameplay props | **Exported** | [Open pack](../missions/gameplay/JP-MISS-003-mission-gameplay-props) | HUD/billboard integration, event wiring and mobile QA pending |
 
 ## BATCH-UI-001 — UI and icons
 
@@ -362,3 +363,25 @@ Pack: `public/assets/effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit/`.
 Texture-free procedural source pack: wet-road response, coastal haze, sunset grade, rain streaks, dust specks and five atmosphere presets. Shader snippets require integration into the raw WebGL renderer; performance and mobile QA pending.
 
 Preview: [Mumbai atmosphere v001](../effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit/preview/mumbai-atmosphere-v001.svg).
+
+
+## BATCH-MISS-001 — Mission gameplay props
+
+**Status: Exported — 8/8 standalone SVG assets complete; integration/QA pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| JP-MISS-003A | Racing checkpoint gate | SVG | Exported |
+| JP-MISS-003B | Race finish gate | SVG | Exported |
+| JP-MISS-003C | Coin pickup token | SVG | Exported |
+| JP-MISS-003D | Reward star token | SVG | Exported |
+| JP-MISS-003E | Delivery timer marker | SVG | Exported |
+| JP-MISS-003F | Combo streak emblem | SVG | Exported |
+| JP-MISS-003G | Mission rank badge | SVG | Exported |
+| JP-MISS-003H | Delivery streak marker | SVG | Exported |
+
+Pack: `public/assets/missions/gameplay/JP-MISS-003-mission-gameplay-props/`.
+
+Eight original standalone vector graphics for checkpoints, finish gate, coin/reward pickups, timer, combo, rank and delivery streak. Gate graphics are 2D billboard/HUD concepts, not 3D geometry. Integration, gameplay event wiring, mobile sizing/accessibility and QA pending.
+
+Preview: [Mission gameplay props v001](../missions/gameplay/JP-MISS-003-mission-gameplay-props/preview/mission-gameplay-props-v001.svg).
