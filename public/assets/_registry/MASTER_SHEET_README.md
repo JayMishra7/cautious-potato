@@ -24,3 +24,10 @@ See [JP-RIDER Asset Inventory CSV](./JP_RIDER_ASSET_MASTER.csv).
 
 ## QA checkpoint
 See [Asset QA checkpoint](./ASSET_QA_CHECKPOINT.md) for structural inspection findings and unresolved visual QA. The canonical JP-UI-001 logo folder is `ui/logo/`; the duplicate `ui/logos/` folder was removed. The CSV includes separate direct links for the wordmark and app-icon SVG exports.
+
+## Visual preview links
+- [Main rider preview](./previews/rider-v001-preview.svg)
+- [Rider equipment preview](./previews/gear-v001-preview.svg)
+- [Roadside props preview](./previews/props-v001-preview.svg)
+
+The CSV now includes a Preview image URL column. SVG assets link to their own export; the 3D assets link to generated isometric previews.
