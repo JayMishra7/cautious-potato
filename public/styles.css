@@ -2,6 +2,7 @@
   color: #fff;
   background: #10131a;
   font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+  color-scheme: dark;
 }
 
 * {
@@ -14,28 +15,36 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 button {
   font: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .game-shell {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #77a9cb;
+  isolation: isolate;
 }
 
 #game {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  touch-action: none;
 }
 
 .hud {
   position: absolute;
+  z-index: 10;
   top: 0;
   left: 0;
   right: 0;
@@ -101,6 +110,7 @@ button {
 .start-screen,
 .meme-overlay {
   position: absolute;
+  z-index: 20;
   inset: 0;
   display: grid;
   place-items: center;
@@ -169,7 +179,7 @@ button {
 }
 
 .meme-overlay {
-  z-index: 20;
+  z-index: 40;
   visibility: hidden;
   opacity: 0;
   background: rgba(8, 10, 15, 0.74);
@@ -218,7 +228,7 @@ button {
   inset: 0;
   display: grid;
   place-items: center;
-  z-index: 10;
+  z-index: 30;
   color: #ffcf33;
   font-size: clamp(100px, 20vw, 240px);
   line-height: 1;
@@ -234,8 +244,9 @@ button {
 
 .mobile-controls {
   position: absolute;
+  z-index: 25;
   left: 50%;
-  bottom: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
   display: none;
   gap: 10px;
   transform: translateX(-50%);
@@ -250,6 +261,7 @@ button {
   color: white;
   font-size: 22px;
   touch-action: none;
+  user-select: none;
 }
 
 .mobile-controls #boostControl {
@@ -304,4 +316,28 @@ button {
   .controls {
     display: none;
   }
+}
+
+.start-screen[hidden],
+.meme-overlay[hidden],
+.countdown[hidden],
+.mobile-controls[hidden],
+.webgl-error[hidden] {
+  display: none;
+}
+
+.webgl-error {
+  position: absolute;
+  z-index: 50;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  margin: 0;
+  border: 2px solid #ffcf33;
+  border-radius: 10px;
+  padding: 14px;
+  background: rgba(11, 13, 20, 0.92);
+  color: white;
+  font-family: "Arial Black", sans-serif;
+  text-align: center;
 }

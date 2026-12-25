@@ -37,7 +37,7 @@
         </div>
       </section>
 
-      <section class="meme-overlay" id="memeOverlay" aria-live="assertive">
+      <section class="meme-overlay" id="memeOverlay" aria-live="assertive" hidden>
         <div class="meme-card">
           <div class="meme-face" id="memeFace">🤦</div>
           <h2 id="memeTitle">KALESH HO GAYA!</h2>
@@ -46,13 +46,16 @@
         </div>
       </section>
 
-      <div class="countdown" id="countdown"></div>
+      <div class="countdown" id="countdown" aria-live="polite" hidden></div>
 
-      <nav class="mobile-controls" aria-label="Mobile controls">
+      <nav class="mobile-controls" aria-label="Mobile controls" hidden>
         <button id="leftControl" type="button" aria-label="Move left">←</button>
         <button id="boostControl" type="button" aria-label="Boost">BOOST</button>
         <button id="rightControl" type="button" aria-label="Move right">→</button>
       </nav>
+      <p class="webgl-error" id="webglError" role="alert" hidden>
+        This game needs WebGL. Try enabling hardware acceleration or opening it in a modern browser.
+      </p>
     </main>
     <script src="./app.js"></script>
   </body>

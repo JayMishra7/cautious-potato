@@ -3,8 +3,8 @@ Jay Gaming Experience
 
 ## Kalesh Rider 3D
 
-A browser-based pseudo-3D bike race with traffic, road collisions, Hindi meme
-reactions, and a victory screen.
+A browser-based WebGL bike race with Indian street traffic, collisions, Hindi
+meme reactions, mobile controls, and a victory screen.
 
 Play on mobile or desktop: https://JayMishra7.github.io/cautious-potato/
 
