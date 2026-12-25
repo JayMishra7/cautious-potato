@@ -14,7 +14,7 @@ Working branch: `chore/asset-library-foundation`
 
 ## Production batches
 
-**Inventory checkpoint: 15 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
+**Inventory checkpoint: 17 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
 
 | # | Batch ID | Batch | Status | Pack link | Remaining gate |
 |---:|---|---|---|---|---|
@@ -34,6 +34,7 @@ Working branch: `chore/asset-library-foundation`
 | 14 | BATCH-TRAFFIC-001 | Mumbai traffic identity | **Exported** | [Open pack](../vehicles/traffic/JP-TRAFFIC-001-mumbai-traffic-identity-kit) | Visual refinement, renderer integration and mobile QA pending |
 | 15 | BATCH-FX-001 | Mumbai atmosphere effects | **Exported** | [Open pack](../effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit) | Visual refinement, renderer integration and mobile QA pending |
 | 16 | BATCH-MISS-001 | Mission gameplay props | **Exported** | [Open pack](../missions/gameplay/JP-MISS-003-mission-gameplay-props) | HUD/billboard integration, event wiring and mobile QA pending |
+| 17 | BATCH-RACE-001 | Modular racing road kit | **Exported** | [Open pack](../environment/racing-road/JP-RACE-001-modular-racing-road-kit) | Visual review, route assembly, collision setup, renderer integration and mobile QA pending |
 
 ## BATCH-UI-001 — UI and icons
 
@@ -385,3 +386,18 @@ Pack: `public/assets/missions/gameplay/JP-MISS-003-mission-gameplay-props/`.
 Eight original standalone vector graphics for checkpoints, finish gate, coin/reward pickups, timer, combo, rank and delivery streak. Gate graphics are 2D billboard/HUD concepts, not 3D geometry. Integration, gameplay event wiring, mobile sizing/accessibility and QA pending.
 
 Preview: [Mission gameplay props v001](../missions/gameplay/JP-MISS-003-mission-gameplay-props/preview/mission-gameplay-props-v001.svg).
+
+
+## BATCH-RACE-001 — Modular racing road kit
+
+**Status: Exported — 5/5 lightweight road modules complete; route assembly/integration/QA pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| JP-RACE-001A | Left 90-degree road curve | glTF 2.0 | Exported |
+| JP-RACE-001B | Right 90-degree road curve | glTF 2.0 | Exported |
+| JP-RACE-001C | Chicane S-curve connector | glTF 2.0 | Exported |
+| JP-RACE-001D | 180-degree hairpin curve | glTF 2.0 | Exported |
+| JP-RACE-001E | Straight road transition connector | glTF 2.0 | Exported |
+
+Pack manifest: `public/assets/environment/racing-road/JP-RACE-001-modular-racing-road-kit/asset.json`. One self-contained glTF contains five named road-surface meshes. Nominal width 10 m; curve radii are provisional. Reuse JP-ROAD-001A/B/G/H for straight road, markings, curb/drain and median dressing. Geometry is a blockout, not a finished road material or collision solution.
