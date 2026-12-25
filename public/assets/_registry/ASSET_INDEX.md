@@ -172,3 +172,16 @@ All ten are exported as named roots in one self-contained low-poly glTF pack. Th
 - JP-BIKE-006 — Urban scooter
 
 Five additional motorcycle classes exported in one self-contained low-poly glTF pack. JP-BIKE-001 remains separate and in review. New models require silhouette, rider-fit, scale/pivot, integration and mobile QA review.
+
+
+## BATCH-ZONE-001 — Marine Drive starter zone
+- ZN-MUM-001A — Coastal road segment
+- ZN-MUM-001B — Promenade paving module
+- ZN-MUM-001C — Marine sea wall module
+- ZN-MUM-001D — Promenade railing module
+- ZN-MUM-001E — Coastal palm tree
+- ZN-MUM-001F — Coastal planter and shrubs
+- ZN-MUM-001G — Mumbai skyline block cluster
+- ZN-MUM-001H — Arabian Sea water plane
+
+Eight original modular components exported in one self-contained low-poly glTF, plus provisional zone layout JSON. Fictional Marine Drive-inspired blockout; not a surveyed map. Renderer integration, route tuning and mobile QA pending.
