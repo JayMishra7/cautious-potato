@@ -58,3 +58,7 @@ Use a modular Three.js/WebGL renderer with a locally pinned dependency and a sta
 7. Existing root game files and the live experience must remain unaffected.
 
 See docs/GAME_PLAN.md, docs/ASSET_INTEGRATION_MAP.md and docs/QA_CHECKLIST.md.
+
+
+## Planned delivery stories
+Mumbai Circuit is expanding into a separate Delivery Stories mode with three fictional night missions: a medicine parcel about two blocks away, a 5 km late-food delivery to a randomly selected authored fictional home, and a 518 m sealed essential-documents handoff. These are committed as design/configuration only; route gameplay and delivery interactions are not playable yet. See `docs/MISSION_CATALOG.md`.
