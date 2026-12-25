@@ -272,3 +272,24 @@ Pack: `public/assets/world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-land
 The self-contained glTF includes five named landmark roots, shared box geometry and material variants. Models are simplified original interpretations, not exact architectural replicas. Visual refinement, placement, scale, collision, camera framing, renderer integration and mobile QA remain pending.
 
 Preview: [Mumbai landmarks v001](../world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks/preview/mumbai-landmarks-v001.svg).
+
+
+## BATCH-STREET-001 — Mumbai street life kit
+
+**Status: Exported — 7/7 street-detail blockouts complete; refinement/integration/QA pending**
+
+| Asset ID | Street detail | Target format | Status |
+|---|---|---|---|
+| JP-STREET-001A | Mumbai neighbourhood shopfront | glTF 2.0 | Exported |
+| JP-STREET-001B | City bus shelter | glTF 2.0 | Exported |
+| JP-STREET-001C | Local bus stop pole and sign | glTF 2.0 | Exported |
+| JP-STREET-001D | Street vendor handcart | glTF 2.0 | Exported |
+| JP-STREET-001E | Compact roadside chai stall | glTF 2.0 | Exported |
+| JP-STREET-001F | Street utility cabinet | glTF 2.0 | Exported |
+| JP-STREET-001G | Residential building entrance | glTF 2.0 | Exported |
+
+Pack: `public/assets/world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit/`.
+
+The self-contained glTF contains seven named roots, 49 scene nodes, shared box geometry and 11 material variants. Generic signage only; no real business logos. Visual refinement, placement, collision, renderer integration and mobile QA remain pending.
+
+Preview: [Mumbai street-life kit v001](../world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit/preview/mumbai-street-life-v001.svg).
