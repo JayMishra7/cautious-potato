@@ -1,7 +1,6 @@
 # JP RIDER — Master Asset Inventory
 
-Status values: `planned`, `in-progress`, `review`, `approved`, `deprecated`.
-All entries below begin as `planned`. No asset is considered created or licensed until its manifest and files are checked in.
+Status values used across the library: `Planned`, `Review`, `Exported`, `Integrated`, `QA approved`, and `Deprecated`. Exported records have committed source/runtime files; integration and QA are tracked separately. The inventory includes 15 exported production batches plus pre-existing and planned records.
 
 ## Priority 0 — first playable asset batch
 
@@ -108,7 +107,7 @@ Landmark recreations must be checked for accuracy and any applicable usage restr
 - JP-UI-009 — settings and accessibility icons
 
 ## Effects — JP-FX
-- JP-FX-001 — exhaust and engine smoke
+- JP-FX-001 — Mumbai atmosphere effects (rain, wet-road response, coastal haze, sunset grade and dust)
 - JP-FX-002 — dust and road debris
 - JP-FX-003 — rain and water spray
 - JP-FX-004 — boost trail
@@ -144,7 +143,7 @@ The catalogue records component IDs, batches, versions, statuses, direct public 
 
 ## Catalogue accuracy checkpoint — 2026-12-25
 
-The canonical JP-UI-001 logo folder is `ui/logo/JP-UI-001-jp-rider-logo`. The former duplicate `ui/logos/JP-UI-001-jp-rider-logo` folder was removed to prevent duplicate asset IDs. The asset master CSV and link register are the source of truth for exported file URLs and per-component references.
+The canonical JP-UI-001 logo folder is `ui/logo/JP-UI-001-jp-rider-logo`. The former duplicate `ui/logos/JP-UI-001-jp-rider-logo` folder was removed. The logo/wordmark and app-icon are separate output files under the same component ID; the app-icon file is tracked separately in the File Register to avoid duplicate component IDs. The asset master CSV and link register are the source of truth for exported file URLs and per-component references.
 
 The production tracker distinguishes `Exported` from `Integrated` and `QA approved`. A runtime export existing does not imply that it has been visually inspected or used by the game. See [Asset QA checkpoint](./ASSET_QA_CHECKPOINT.md) before starting the next batch.
 
