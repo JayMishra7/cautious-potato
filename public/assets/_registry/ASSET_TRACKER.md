@@ -16,7 +16,7 @@ Working branch: `chore/asset-library-foundation`
 
 | Batch ID | Batch | Status | Notes |
 |---|---|---|---|
-| BATCH-UI-001 | UI and icons | **Not started** | First planned production batch; lightweight SVG/WebP assets. |
+| BATCH-UI-001 | UI and icons | **In progress** | JP-UI-001 primary wordmark source created; remaining UI assets pending. |
 | BATCH-ENV-001 | Road signs and markings | Not started | Signs, lane arrows, zebra crossings and road decals. |
 | BATCH-DEL-001 | Delivery props | Not started | Bag, parcels, pickup/drop-off and reward markers. |
 | BATCH-PROP-001 | Small roadside 3D props | Not started | Cones, barriers, bins, lights, benches and poles. |
@@ -30,13 +30,13 @@ Working branch: `chore/asset-library-foundation`
 
 ## BATCH-UI-001 — UI and icons
 
-**Status: Not started**
+**Status: In progress**
 
 Planned asset list:
 
 | Asset ID | Asset | Target format | Status |
 |---|---|---|---|
-| JP-UI-001 | JP RIDER logo and app icon | SVG, PNG/WebP | Not started |
+| JP-UI-001 | JP RIDER logo and app icon | SVG, PNG/WebP | Source created — wordmark SVG done; app icon pending |
 | JP-UI-002 | Game favicon | PNG/ICO | Not started |
 | JP-UI-003 | Main menu background | WebP | Not started |
 | JP-UI-004 | Settings icon | SVG | Not started |
