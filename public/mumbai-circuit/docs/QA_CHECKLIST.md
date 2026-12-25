@@ -2,7 +2,7 @@
 
 This checklist defines the “nothing important left behind” standard. Items remain open until evidence is recorded.
 
-## Product and design
+## Automated browser regression (required on every change)\n- [ ] Chromium desktop: menu, briefing, countdown, race, pause/resume and finish flow pass.\n- [ ] Mobile landscape viewport: HUD and touch controls remain visible and usable.\n- [ ] No uncaught page errors or failed local module requests.\n- [ ] Full race can be completed repeatedly without stale state or duplicate rewards.\n- [ ] Capture trace/screenshots on failure; attach them to the GitHub Actions run.\n\n## Iteration and defect protocol\n1. Run the focused test for the changed feature.\n2. Run the complete browser suite after the fix.\n3. Repeat the affected scenario at least three times (fresh page/context each run).\n4. Record each defect with ID, severity (P0–P3), build SHA, device/browser, exact steps, expected/actual result, evidence and owner.\n5. A fix is not closed until the original reproduction fails no longer and regression tests pass.\n6. P0/P1 defects block deployment; P2/P3 are documented and triaged.\n\n## Product and design
 - [ ] Premium visual direction approved with an in-game screenshot, not only a concept sheet.
 - [ ] First-time user flow is understandable.
 - [ ] Game title, logo, typography and colour system are consistent.
@@ -11,7 +11,7 @@ This checklist defines the “nothing important left behind” standard. Items r
 
 ## Track and world
 - [ ] Circuit is a continuous closed loop.
-- [ ] Measured route length is close to the 1,200 m target and recorded.
+- [ ] Measured route length is close to the 520 m target and recorded.
 - [ ] Road width is consistent near the 10 m target.
 - [ ] All six planned sections are present and drivable.
 - [ ] Road meshes join without holes, overlaps, z-fighting or visible seams.
