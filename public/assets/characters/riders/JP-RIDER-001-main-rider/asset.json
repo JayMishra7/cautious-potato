@@ -5,41 +5,38 @@
   "subcategory": "rider",
   "working_version": "v001",
   "release_version": null,
-  "status": "planned",
-  "visual_direction": "realistic",
+  "status": "exported",
+  "visual_direction": "realistic-inspired low-poly blockout",
   "target_platform": "mobile-web",
   "quality_target": "balanced",
-  "formats_planned": [
-    "blend",
-    "glb"
+  "formats": [
+    "glTF 2.0"
   ],
+  "files": {
+    "runtime_export": "exports/v001/JP-RIDER-001_main-rider_v001.gltf",
+    "source": "source/v001/build_rider.mjs"
+  },
   "game_uses": [
     "player_avatar",
-    "riding_animation",
-    "garage"
+    "riding_pose_prototype",
+    "garage_prototype"
   ],
-  "zones": [
-    "global"
-  ],
-  "source": {
-    "creator": "TBD",
-    "source_url": null
-  },
   "license": {
-    "type": "original-planned",
-    "commercial_use": null,
-    "attribution_required": null,
-    "review_status": "pending"
+    "type": "original",
+    "commercial_use": true,
+    "attribution_required": false,
+    "review_status": "original_asset"
   },
   "technical": {
-    "polygon_count": null,
-    "texture_resolution": null,
-    "texture_format": null,
-    "file_size_bytes": null,
+    "mesh_count": 13,
+    "scene_nodes": 13,
+    "texture_count": 0,
+    "file_size_bytes": 168,
     "animations": [],
-    "dependencies": []
+    "dependencies": [],
+    "notes": "Self-contained glTF with embedded shared cube geometry and per-part nodes; no textures, skeleton, or external files."
   },
-  "design_notes": "Animation-ready rider sized and rigged for JP-BIKE-001. Realistic but performance-conscious model.",
-  "previous_versions": [],
-  "created_date": "2026-12-25"
+  "design_notes": "First-pass seated riding-pose character blockout in dark graphite riding gear. Helmet, jacket, trousers, arms, legs and boots are separate named nodes. Lightweight proportion/placement prototype, not a photorealistic or rigged final rider. Fit and proportions must be checked against JP-BIKE-001 before integration.",
+  "created_date": "2026-12-25",
+  "previous_versions": []
 }
