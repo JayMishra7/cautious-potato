@@ -6,9 +6,10 @@ test("menu and briefing load without browser errors", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator("h1")).toContainText("MUMBAI");
   await expect(page.locator("#world")).toBeVisible();
+  await page.locator("#riderName").fill("Test Rider");
   await page.getByRole("button", { name: /START RACE/i }).click();
   await expect(page.locator("#briefing")).toBeVisible();
-  await expect(page.locator("#briefing")).toContainText("Two rivals");
+  await expect(page.locator("#briefing")).toContainText("420 metres");
   expect(errors).toEqual([]);
 });
 
@@ -38,6 +39,8 @@ test("a complete race can finish and restart cleanly", async ({ page }) => {
   await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 6000 });
   await page.locator('[data-control="throttle"]').dispatchEvent("pointerdown", { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0 });
   await expect(page.locator("#results")).toBeVisible({ timeout: 30000 });
+  await expect(page.locator("#resultTitle")).toContainText("VICTORY");
+  await expect(page.locator("#resultLap")).toHaveText("420 M");
   await expect(page.locator("#resultTime")).not.toHaveText("00:00.00");
   await page.getByRole("button", { name: /RACE AGAIN/i }).click();
   await expect(page.locator("#countdown")).toBeVisible();
