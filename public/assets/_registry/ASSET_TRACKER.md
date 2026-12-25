@@ -20,7 +20,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-ENV-001 | Road signs and markings | **Exported** | JP-ENV-001 v001 committed: 12 reusable sign and road-marking components; integration and mobile QA pending. |
 | BATCH-DEL-001 | Delivery props | **Exported** | JP-MISS-002 v001 committed: 8 delivery prop components; integration and mobile QA pending. |
 | BATCH-PROP-001 | Small roadside 3D props | **Exported** | JP-PROP-002 v001 committed: 7 low-poly glTF props; integration, collision tuning and mobile QA pending. |
-| BATCH-AUD-001 | Audio effects | Not started | Engine, horns, traffic ambience and UI feedback. |
+| BATCH-AUD-001 | Audio effects | **Exported** | JP-AUD-001 v001 committed: 12 procedural Web Audio sound functions; gameplay wiring and mobile listening QA pending. |
 | BATCH-GEAR-001 | Helmets and rider accessories | Not started | Helmet, gloves, boots and backpack. |
 | BATCH-CHAR-001 | Rider character | Not started | Main rider model and animations. |
 | BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
@@ -114,3 +114,25 @@ Pack manifest: `public/assets/missions/food-delivery/JP-MISS-002-delivery-props-
 | JP-PROP-002G | Roadside stall | glTF 2.0 | Exported |
 
 Pack manifest: `public/assets/environment/street-props/JP-PROP-002-mumbai-street-props-kit/asset.json`.
+
+
+## BATCH-AUD-001 — Audio effects
+
+**Status: Exported — 12/12 sound functions complete; integration/QA pending**
+
+| Asset ID | Sound | Delivery | Status |
+|---|---|---|---|
+| JP-AUD-001A | Motorcycle engine idle/start | Web Audio API | Exported |
+| JP-AUD-001B | Motorcycle acceleration/rev | Web Audio API | Exported |
+| JP-AUD-001C | Motorcycle braking/skid | Web Audio API | Exported |
+| JP-AUD-001D | Motorcycle horn | Web Audio API | Exported |
+| JP-AUD-001E | Auto-rickshaw horn | Web Audio API | Exported |
+| JP-AUD-001F | Mumbai traffic ambience | Web Audio API | Exported |
+| JP-AUD-001G | Delivery completed | Web Audio API | Exported |
+| JP-AUD-001H | Coin collection | Web Audio API | Exported |
+| JP-AUD-001I | Mission failed | Web Audio API | Exported |
+| JP-AUD-001J | UI button click | Web Audio API | Exported |
+| JP-AUD-001K | Rain ambience | Web Audio API | Exported |
+| JP-AUD-001L | Countdown beep | Web Audio API | Exported |
+
+Pack manifest: `public/assets/audio/JP-AUD-001-procedural-sfx/asset.json`.
