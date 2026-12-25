@@ -1,0 +1,72 @@
+{
+  "batch_id": "BATCH-TRAFFIC-001",
+  "asset_pack_id": "JP-TRAFFIC-001",
+  "name": "Mumbai Traffic Identity Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "vehicles/traffic/identity",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false,
+    "branding": "Generic fictional liveries and signage; no official BEST, police, taxi-union or business marks"
+  },
+  "technical": {
+    "models": 7,
+    "scene_nodes": 55,
+    "mesh_variants": 10,
+    "materials": 10,
+    "external_textures": 0,
+    "embedded_geometry": true,
+    "geometry_buffer_bytes": 168
+  },
+  "components": [
+    {
+      "asset_id": "JP-TRAFFIC-001A",
+      "name": "Mumbai black-and-yellow taxi",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001B",
+      "name": "Mumbai auto-rickshaw",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001C",
+      "name": "Red-band city bus identity variant",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001D",
+      "name": "Traffic police roadside booth",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001E",
+      "name": "Taxi stand signpost",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001F",
+      "name": "Public parking signpost",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001G",
+      "name": "Flexible roadside bollard",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "Original low-poly blockouts for Mumbai traffic identity and roadside civic props.",
+    "Taxi and auto-rickshaw are generic interpretations; city bus uses a generic red-band livery, not an official operator reproduction.",
+    "No official BEST logo, government seal, taxi-union mark or third-party branding is included.",
+    "Refine proportions, wheel alignment, scale, collision and local livery accuracy before gameplay integration.",
+    "Visual review, renderer integration and mobile QA pending."
+  ]
+}
