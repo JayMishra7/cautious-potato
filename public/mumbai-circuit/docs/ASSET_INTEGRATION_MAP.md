@@ -7,7 +7,7 @@
 - **Integrated:** loaded and used in the actual circuit runtime.
 - **QA approved:** visual, functional, legal and target-device checks passed.
 
-No asset listed below is currently confirmed as integrated into Mumbai Circuit.
+Prototype 0.3 now loads the shared JP-STREET-001, JP-PROP-002 and JP-LAND-001 embedded glTF packs as optional trackside dressing. Their final scale, visual quality and mobile performance still require visual QA; they are not yet QA approved.
 
 ## Existing assets to reuse
 | Asset / pack | Intended use | Current caveat / next action |
