@@ -1,6 +1,6 @@
 # JP RIDER — Master Asset Inventory
 
-Status values used across the library: `Planned`, `Review`, `Exported`, `Integrated`, `QA approved`, and `Deprecated`. Exported records have committed source/runtime files; integration and QA are tracked separately. The inventory includes 17 exported production batches plus pre-existing and planned records.
+Status values used across the library: `Planned`, `Review`, `Exported`, `Integrated`, `QA approved`, and `Deprecated`. Exported records have committed source/runtime files; integration and QA are tracked separately. The inventory includes 18 exported production batches plus pre-existing and planned records.
 
 ## Priority 0 — first playable asset batch
 
@@ -265,3 +265,12 @@ Eight standalone SVG graphics for race checkpoints/finish, pickups and mission p
 - JP-RACE-001E — Straight road transition connector
 
 Five original, texture-free road-surface blockout meshes in one self-contained glTF 2.0 package. Nominal road width 10 m; provisional dimensions only. Visual review, route assembly, alignment, collision setup, renderer integration and mobile QA pending.
+
+
+## BATCH-RACE-002 — Racing safety barrier kit
+- JP-RACE-002A — Concrete racing barrier
+- JP-RACE-002B — Stacked tyre barrier
+- JP-RACE-002C — Metal guardrail
+- JP-RACE-002D — Barrier end cap and corner protector
+
+Four original, texture-free barrier blockouts in one self-contained glTF 2.0 package. Collision setup, visual review, scale/pivot checks, renderer integration and mobile QA pending.
