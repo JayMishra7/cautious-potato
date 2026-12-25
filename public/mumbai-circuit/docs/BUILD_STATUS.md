@@ -7,7 +7,7 @@
 **Track target:** approximately 520 m, 10 m road width
 **Street dressing:** procedural Mumbai-inspired shopfronts, chai stalls, auto-rickshaws, black-yellow taxis, bus stop, streetlights, utility poles and cones  
 **Visual direction:** realistic motorcycle/environment, night lighting  
-**Latest build validation:** GitHub Actions CI passed on 2026-12-25.
+**Build validation:** Vite production build passed in GitHub Actions. Browser regression is being corrected and must pass before a live preview is treated as release-ready.
 
 ## CI evidence
 
