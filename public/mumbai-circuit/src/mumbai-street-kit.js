@@ -2,7 +2,7 @@
 export function addMumbaiStreetKit({THREE,scene,trackLength,frameAt}) {
   const group=new THREE.Group(); group.name="Mumbai street life kit"; scene.add(group);
   const mat=(color,roughness=.8,metalness=0,emissive=0x000000,intensity=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:intensity});
-  const concrete=mat("#555b63"), dark=mat("#171d25"), shutter=mat("#77808a",.7,.25), warm=mat("#e4ad62",.35,.1,0xe4ad62,.55), teal=mat("#237c79",.5,.1), red=mat("#a84237",.55), yellow=mat("#d4a84f",.55), glass=mat("#20394a",.25,.2), tyre=mat("#090b0e",.95);
+  const concrete=mat("#555b63"), dark=mat("#171d25"), metal=mat("#8995a5",.35,.65), shutter=mat("#77808a",.7,.25), warm=mat("#e4ad62",.35,.1,0xe4ad62,.55), teal=mat("#237c79",.5,.1), red=mat("#a84237",.55), yellow=mat("#d4a84f",.55), glass=mat("#20394a",.25,.2), tyre=mat("#090b0e",.95);
   const box=(parent,w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;};
   const cylinder=(parent,r1,r2,h,m,x,y,z,segments=10)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o;};
   function sign(parent,labelColor,lightColor){box(parent,4,.72,.16,dark,0,3.25,.88);box(parent,3.78,.5,.05,labelColor,0,3.25,.98);box(parent,3.45,.08,.04,lightColor,0,3.25,1.02);}
