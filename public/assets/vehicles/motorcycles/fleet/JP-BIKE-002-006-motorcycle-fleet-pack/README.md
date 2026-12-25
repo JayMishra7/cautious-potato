@@ -2,7 +2,7 @@
 
 **Batch:** BATCH-BIKE-001 · **Version:** v001 · **Status:** Exported; refinement and integration pending
 
-Five original lightweight motorcycle blockouts for JP RIDER. Each model is a named root in one self-contained glTF 2.0 scene. Shared box and wheel-cylinder geometry keeps the pack small; materials and geometry are embedded with no external textures.
+Five original lightweight motorcycle blockouts for JP RIDER. Each model is a named root in one self-contained glTF 2.0 scene. Shared box and wheel-cylinder geometry keeps the pack small; ten material variants and geometry are embedded with no external textures. Wheel cylinder orientation is set for side-mounted motorcycle wheels.
 
 ## Models
 - **JP-BIKE-002 — Performance superbike** (sport)
