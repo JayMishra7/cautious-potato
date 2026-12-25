@@ -19,7 +19,8 @@ test("countdown, race HUD, pause and resume work", async ({ page }) => {
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
   await expect(page.locator("#countdown")).toBeVisible();
-  await expect(page.locator("#countdown")).toBeHidden({ timeout: 7000 });\n  await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 2000 });
+  await expect(page.locator("#countdown")).toBeHidden({ timeout: 7000 });
+  await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 2000 });
   await page.getByRole("button", { name: "Pause race" }).click();
   await expect(page.locator("#pause")).toBeVisible();
   await page.getByRole("button", { name: /RESUME/i }).click();
