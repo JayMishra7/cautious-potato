@@ -24,7 +24,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-GEAR-001 | Helmets and rider accessories | **Exported** | JP-GEAR-002 v001 committed: 6 low-poly equipment meshes; rig fit, refinement and mobile QA pending. |
 | BATCH-CHAR-001 | Rider character | **Exported** | JP-RIDER-001 v001 seated rider blockout committed; isometric geometry preview generated; visual acceptance, rigging, animation, motorcycle fit, refinement, integration and mobile QA pending. |
 | BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
-| BATCH-BIKE-001 | Player motorcycles | Not started | Starter sportbike first, then additional classes. |
+| BATCH-BIKE-001 | Player motorcycle fleet | **Exported** | JP-BIKE-002–006 v001 committed as five named motorcycle blockouts; JP-BIKE-001 starter sportbike remains separately in review; fit, refinement, integration and mobile QA pending. |
 | BATCH-ZONE-001 | Mumbai world and zones | Not started | Marine Drive first, then other Mumbai zones. |
 | BATCH-VFX-001 | Weather and visual effects | Not started | Rain, smoke, boost, collision and lighting effects. |
 
@@ -210,3 +210,24 @@ Pack: `public/assets/vehicles/traffic/JP-VEH-003-012-mumbai-traffic-vehicle-pack
 The self-contained glTF contains ten named vehicle root nodes, embedded geometry, simple materials and no external textures. These are first-pass low-poly blockouts, not final photorealistic vehicles. Review silhouettes, scale, pivots, wheel placement, collision bounds and mobile performance before integration. Generic unbranded styling is used throughout.
 
 Preview: [Mumbai traffic vehicles v001](../vehicles/traffic/JP-VEH-003-012-mumbai-traffic-vehicle-pack/preview/mumbai-traffic-vehicles-v001.svg).
+
+
+## BATCH-BIKE-001 — Player motorcycle fleet
+
+**Status: Exported — 5/5 additional motorcycle classes complete; integration/QA pending**
+
+| Asset ID | Motorcycle | Target format | Status |
+|---|---|---|---|
+| JP-BIKE-002 | Performance superbike | glTF 2.0 | Exported |
+| JP-BIKE-003 | Naked street motorcycle | glTF 2.0 | Exported |
+| JP-BIKE-004 | Adventure motorcycle | glTF 2.0 | Exported |
+| JP-BIKE-005 | Commuter motorcycle | glTF 2.0 | Exported |
+| JP-BIKE-006 | Urban scooter | glTF 2.0 | Exported |
+
+Pack: `public/assets/vehicles/motorcycles/fleet/JP-BIKE-002-006-motorcycle-fleet-pack/`.
+
+The self-contained glTF includes five named motorcycle root nodes, shared low-poly box/wheel geometry, material variants and embedded buffers. These are lightweight first-pass blockouts, not final photorealistic models. Check silhouette, wheel alignment, steering/fork pivots, scale and rider fit before integration and mobile QA.
+
+JP-BIKE-001 starter sportbike remains in its original folder and review status; this batch does not replace it.
+
+Preview: [Motorcycle fleet v001](../vehicles/motorcycles/fleet/JP-BIKE-002-006-motorcycle-fleet-pack/preview/motorcycle-fleet-v001.svg).
