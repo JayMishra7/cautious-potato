@@ -163,3 +163,18 @@ Pack manifest: `public/assets/characters/gear/JP-GEAR-002-rider-equipment-kit/as
 | JP-RIDER-001 | Main rider character, seated riding pose | glTF 2.0 | Exported |
 
 Pack: `public/assets/characters/riders/JP-RIDER-001-main-rider/`.
+
+
+## Asset library QA checkpoint — 2026-12-25
+
+**Checkpoint status: structural review completed; visual review and game integration still pending.**
+
+- Consolidated the duplicate JP-UI-001 logo record: `public/assets/ui/logo/JP-UI-001-jp-rider-logo/` is the canonical folder. The stale duplicate `public/assets/ui/logos/JP-UI-001-jp-rider-logo/` files were removed.
+- Confirmed the rider glTF parses as glTF 2.0 with 13 named scene nodes, 13 meshes, 4 materials and an embedded buffer. It is a cube-based seated blockout, not a rigged or animated rider.
+- Confirmed the rider equipment glTF parses as glTF 2.0 with 6 named nodes/meshes, 6 materials, 12 accessors and embedded geometry. It remains a low-poly blockout; fitting and shape review remain open.
+- Confirmed the roadside props glTF parses as glTF 2.0 with 7 named nodes/meshes, 7 materials, 14 accessors and embedded geometry.
+- These checks verify file structure and named contents only. They do not constitute a visual approval, Khronos validator pass, renderer compatibility test or mobile QA sign-off.
+- Road signs and delivery props are single SVG sprite/contact sheets. The component catalogue links each component ID to the shared export; standalone per-symbol exports are not currently present.
+- JP-BIKE-001 remains review-state: its export is gzip-compressed GLB and must be decompressed and validated before runtime loading.
+
+Do not mark any of these 3D assets `QA approved` until visual previews, a glTF validator pass, scale/pivot checks and target-device rendering have been completed.
