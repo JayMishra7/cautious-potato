@@ -5,13 +5,14 @@
   "subcategory": "motorcycle/sport",
   "working_version": "v001",
   "release_version": null,
-  "status": "planned",
+  "status": "review",
   "visual_direction": "realistic",
   "target_platform": "mobile-web",
   "quality_target": "balanced",
   "formats_planned": [
-    "blend",
-    "glb"
+    "blend (not yet available)",
+    "glb",
+    "python source"
   ],
   "game_uses": [
     "player_vehicle",
@@ -23,24 +24,39 @@
     "global"
   ],
   "source": {
-    "creator": "TBD",
+    "creator": "JP RIDER asset pipeline",
+    "source_file": "source/v001/build_jp_bike.py",
     "source_url": null
   },
   "license": {
-    "type": "original-planned",
-    "commercial_use": null,
-    "attribution_required": null,
-    "review_status": "pending"
+    "type": "original-procedural",
+    "commercial_use": true,
+    "attribution_required": false,
+    "review_status": "original work"
   },
   "technical": {
-    "polygon_count": null,
+    "polygon_count": 2624,
+    "mesh_count": 52,
+    "dimensions_m": [
+      0.9,
+      2.63,
+      1.395
+    ],
+    "file_size_bytes": 53852,
     "texture_resolution": null,
     "texture_format": null,
-    "file_size_bytes": null,
     "animations": [],
-    "dependencies": []
+    "dependencies": [
+      "trimesh",
+      "numpy"
+    ],
+    "notes": "Procedural blockout model; untextured geometry with material colours. Needs visual review, UV/PBR texture work, and in-game scale/camera validation."
   },
-  "design_notes": "First player motorcycle. Original fictional design; realistic proportions and materials. Balanced mobile-web geometry and texture budget. Do not copy manufacturer logos or protected model styling.",
+  "design_notes": "Original fictional sportbike with JP red fairings, dark frame, metal components, windsreen, mirrors, exhaust and wheel details. Realistic-proportion blockout targeting balanced mobile-web performance. Not a branded replica.",
   "previous_versions": [],
-  "created_date": "2026-12-25"
+  "created_date": "2026-12-25",
+  "formats_created": [
+    "glb",
+    "python source"
+  ]
 }
