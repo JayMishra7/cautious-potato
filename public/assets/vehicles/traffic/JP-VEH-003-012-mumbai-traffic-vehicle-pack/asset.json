@@ -25,12 +25,12 @@
     "external_textures": 0,
     "embedded_geometry": true,
     "shared_primitive": true,
-    "estimated_geometry_bytes": 504,
+    "estimated_geometry_bytes": 168,
     "animations": [],
     "dependencies": [],
     "nodes": 83,
     "triangle_count": 888,
-    "file_size_bytes": 19295
+    "file_size_bytes": 18845
   },
   "components": [
     {
