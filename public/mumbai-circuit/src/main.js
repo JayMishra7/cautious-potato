@@ -1,5 +1,6 @@
 import "./style.css";
 import * as THREE from "three";
+import { addMumbaiStreetKit } from "./mumbai-street-kit.js";
 
 const $ = (id) => document.getElementById(id);
 const ui = {menu:$("menu"),briefing:$("briefing"),hud:$("hud"),pause:$("pause"),results:$("results"),help:$("help"),countdown:$("countdown"),message:$("raceMessage")};
@@ -31,9 +32,9 @@ ground.rotation.x=-Math.PI/2; ground.position.y=-.65; ground.receiveShadow=true;
 // A closed, authored six-sector centreline. Geometry is scaled to a measured 1,200 m target.
 const rawPoints=[[0,0],[0,-110],[10,-210],[55,-285],[150,-315],[245,-275],[315,-205],[355,-110],[350,0],[320,100],[265,175],[185,225],[95,255],[0,250],[-95,220],[-165,155],[-195,65],[-175,-20],[-115,-95],[-45,-145]].map(([x,z])=>new THREE.Vector3(x,0,z));
 const roughCurve=new THREE.CatmullRomCurve3(rawPoints,true,"catmullrom",.18);
-const scaledPoints=rawPoints.map(p=>p.clone().multiplyScalar(1200/roughCurve.getLength()));
+const CIRCUIT_TARGET_METRES=520;\nconst scaledPoints=rawPoints.map(p=>p.clone().multiplyScalar(CIRCUIT_TARGET_METRES/roughCurve.getLength()));
 const curve=new THREE.CatmullRomCurve3(scaledPoints,true,"catmullrom",.18);
-const TRACK_LENGTH=curve.getLength(), ROAD_WIDTH=10, HALF=ROAD_WIDTH/2, SAMPLES=680;
+const TRACK_LENGTH=curve.getLength(), ROAD_WIDTH=10, HALF=ROAD_WIDTH/2, SAMPLES=420;
 const frameAt=t=>{const u=((t%1)+1)%1,p=curve.getPointAt(u),tangent=curve.getTangentAt(u).normalize(),side=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();return {p,tangent,side};};
 const atDistance=(d,offset=0)=>{const f=frameAt(d/TRACK_LENGTH);return f.p.clone().addScaledVector(f.side,offset);};
 function strip(width,offset,material,y=.025){const v=[],idx=[];for(let i=0;i<=SAMPLES;i++){const f=frameAt(i/SAMPLES),c=f.p.clone().addScaledVector(f.side,offset),a=c.clone().addScaledVector(f.side,-width/2),b=c.clone().addScaledVector(f.side,width/2);v.push(a.x,y,a.z,b.x,y,b.z);if(i<SAMPLES){const n=i*2;idx.push(n,n+1,n+2,n+1,n+3,n+2);}}const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,material);m.receiveShadow=true;scene.add(m);return m;}
