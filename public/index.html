@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kalesh Rider 3D</title>
+    <title>JP Rider 3D</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="game-shell">
-      <canvas id="game" aria-label="Kalesh Rider 3D bike racing game"></canvas>
+      <canvas id="game" aria-label="JP Rider 3D bike racing game"></canvas>
       <canvas id="wind" aria-hidden="true"></canvas>
 
       <header class="hud" id="hud">
         <div class="brand">
-          <span>KALESH</span>
+          <span>JP</span>
           <strong>RIDER</strong>
         </div>
         <div class="hud-right">
@@ -42,9 +42,10 @@
 
       <section class="start-screen" id="startScreen">
         <div class="start-card">
-          <p class="kicker">INDIAN STREET RACE</p>
-          <h1>KALESH<br /><span>RIDER</span></h1>
-          <p class="tagline">गलत वाहन से टकराओ मत!</p>
+          <p class="kicker">MUMBAI STREET RACE</p>
+          <h1>JP<br /><span>RIDER</span></h1>
+          <p class="tagline" id="riderGreeting">Mumbai cha rider ready aahe!</p>
+          <button class="profile-edit" id="editProfileButton" type="button" aria-label="Edit rider profile">✏️</button>
           <p class="best-run" id="bestStart">BEST DISTANCE 0 m · BEST TIPS ₹0</p>
           <button id="startButton" type="button">RACE START</button>
           <p class="controls">Controls: <b>← →</b> or <b>A D</b> &nbsp; <b>↑</b> / <b>W</b> Boost</p>
@@ -54,7 +55,7 @@
       <section class="meme-overlay" id="memeOverlay" aria-live="assertive" hidden>
         <div class="meme-card">
           <div class="meme-face" id="memeFace">🤦</div>
-          <h2 id="memeTitle">KALESH HO GAYA!</h2>
+          <h2 id="memeTitle">JP RIDER - KALESH HO GAYA!</h2>
           <p id="memeText">सही वाहन चुनो भाई!</p>
           <div class="score-summary">
             <div><small>THIS RUN</small><strong id="finalScore">0 m · ₹0</strong></div>
@@ -68,6 +69,26 @@
       <div class="countdown" id="countdown" aria-live="polite" hidden></div>
       <div class="reward-popup" id="rewardPopup" aria-live="polite" hidden></div>
       <div class="toast" id="toast" role="status" hidden></div>
+      <section class="profile-modal" id="profileModal" aria-label="Rider profile" hidden>
+        <form class="profile-card" id="profileForm">
+          <p class="kicker">FIRST RIDE</p>
+          <h2>Apna Rider Banav</h2>
+          <label>
+            Rider Name
+            <input id="riderNameInput" name="riderName" maxlength="10" value="JP" autocomplete="nickname" />
+          </label>
+          <label>
+            Helmet Tag / Vibe
+            <input id="helmetTagInput" name="helmetTag" maxlength="28" value="MUMBAI KING" />
+          </label>
+          <div class="vibe-presets" aria-label="Helmet tag presets">
+            <button type="button" data-vibe="MUMBAI MERI JAAN">MUMBAI MERI JAAN</button>
+            <button type="button" data-vibe="APNA TIME AAYEGA">APNA TIME AAYEGA</button>
+            <button type="button" data-vibe="FAST &amp; FURIOUS">FAST &amp; FURIOUS</button>
+          </div>
+          <button class="profile-save" type="submit">SAVE &amp; RIDE</button>
+        </form>
+      </section>
 
       <nav class="mobile-controls" aria-label="Mobile controls" hidden>
         <button id="leftControl" type="button" aria-label="Move left">←</button>
@@ -79,6 +100,7 @@
         This game needs WebGL. Try enabling hardware acceleration or opening it in a modern browser.
       </p>
     </main>
+    <script src="./cities/mumbai.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

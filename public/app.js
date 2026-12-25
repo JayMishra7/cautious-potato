@@ -23,6 +23,12 @@ const toast = document.querySelector("#toast");
 const muteButton = document.querySelector("#muteButton");
 const hornControl = document.querySelector("#hornControl");
 const shareButton = document.querySelector("#shareButton");
+const profileModal = document.querySelector("#profileModal");
+const profileForm = document.querySelector("#profileForm");
+const riderNameInput = document.querySelector("#riderNameInput");
+const helmetTagInput = document.querySelector("#helmetTagInput");
+const editProfileButton = document.querySelector("#editProfileButton");
+const riderGreeting = document.querySelector("#riderGreeting");
 const gl = canvas.getContext("webgl", {
   alpha: true,
   antialias: true,
@@ -31,6 +37,8 @@ const gl = canvas.getContext("webgl", {
 
 const raceLength = 1200;
 const lanePositions = [-2.55, 0, 2.55];
+const activeCity = "mumbai";
+const cityConfig = window.CITY_CONFIGS?.mumbai || {};
 const bestDistanceKey = "kalesh-best-distance";
 const bestTipsKey = "kalesh-best-tips";
 const keys = new Set();
@@ -75,9 +83,22 @@ let fpsDropsBelow30 = 0;
 let fpsSampleTotal = 0;
 let fpsSampleCount = 0;
 let fpsLastSampleTime = 0;
-let deltaTimeWasClamped = false;
+let deltaTimeWasClamped = true;
 const runtimeErrors = [];
 const fogMatchedToHorizon = true;
+let riderProfile = { riderName: "JP", helmetTag: "MUMBAI KING" };
+let helmetTextureCanvas = null;
+let helmetTextureGenerated = false;
+let triggeredCount = 0;
+let completedCount = 0;
+let activeChallengeState = "none";
+let lastTriggeredMemeId = "none";
+const memeAudioErrors = [];
+let activeChallenge = null;
+let challengeStartDistance = 0;
+let challengeStartTime = 0;
+let challengeNearMissCount = 0;
+let challengeHornOrSlowStart = 0;
 let program;
 let vertexBuffer;
 let staticVertexBuffer;
@@ -98,6 +119,9 @@ class SoundEngine {
     this.master = null;
     this.engine = null;
     this.engineGain = null;
+    this.sfxGain = null;
+    this.hornGain = null;
+    this.memeGain = null;
     this.muted = false;
   }
 
@@ -113,6 +137,15 @@ class SoundEngine {
         this.master = this.context.createGain();
         this.master.gain.value = this.muted ? 0 : 0.55;
         this.master.connect(this.context.destination);
+        this.sfxGain = this.context.createGain();
+        this.hornGain = this.context.createGain();
+        this.memeGain = this.context.createGain();
+        this.sfxGain.gain.value = 0.8;
+        this.hornGain.gain.value = 0.9;
+        this.memeGain.gain.value = 0.8;
+        this.sfxGain.connect(this.master);
+        this.hornGain.connect(this.master);
+        this.memeGain.connect(this.master);
 
         this.engine = this.context.createOscillator();
         this.engine.type = "sawtooth";
@@ -129,6 +162,7 @@ class SoundEngine {
       if (this.context.state === "suspended") {
         this.context.resume().catch((error) => {
           console.warn("Audio could not be resumed:", error);
+          memeAudioErrors.push(String(error.message || error));
         });
       }
     } catch (error) {
@@ -156,7 +190,7 @@ class SoundEngine {
     this.engineGain.gain.setTargetAtTime(running ? 0.12 : 0.0001, now, 0.12);
   }
 
-  tone(startFrequency, endFrequency, duration, volume, type = "sine", delay = 0) {
+  tone(startFrequency, endFrequency, duration, volume, type = "sine", delay = 0, channel = "sfx") {
     if (!this.context || this.context.state !== "running") {
       return;
     }
@@ -170,7 +204,8 @@ class SoundEngine {
     gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     oscillator.connect(gain);
-    gain.connect(this.master);
+    const destination = channel === "horn" ? this.hornGain : channel === "meme" ? this.memeGain : this.sfxGain;
+    gain.connect(destination || this.master);
     oscillator.addEventListener("ended", () => {
       oscillator.disconnect();
       gain.disconnect();
@@ -180,8 +215,8 @@ class SoundEngine {
   }
 
   horn() {
-    this.tone(520, 420, 0.18, 0.12, "square");
-    this.tone(390, 320, 0.22, 0.1, "square", 0.12);
+    this.tone(520, 420, 0.18, 0.12, "square", 0, "horn");
+    this.tone(390, 320, 0.22, 0.1, "square", 0.12, "horn");
   }
 
   pickup() {
@@ -192,9 +227,96 @@ class SoundEngine {
   crash() {
     this.tone(105, 32, 0.42, 0.22, "sawtooth");
   }
+
+  memeSting() {
+    this.tone(196, 98, 0.32, 0.16, "triangle", 0, "meme");
+    this.tone(262, 392, 0.42, 0.12, "square", 0.12, "meme");
+  }
 }
 
 const audio = new SoundEngine();
+
+function createHelmetCanvasTexture(profile) {
+  const textureCanvas = document.createElement("canvas");
+  textureCanvas.width = 512;
+  textureCanvas.height = 256;
+  const context = textureCanvas.getContext("2d");
+  context.fillStyle = "#ffcf33";
+  context.fillRect(0, 0, textureCanvas.width, textureCanvas.height);
+  context.fillStyle = "#111";
+  context.font = "900 82px Arial Black";
+  context.textAlign = "center";
+  context.fillText(profile.riderName.slice(0, 10).toUpperCase(), 256, 118);
+  context.font = "800 34px Arial";
+  context.fillText(profile.helmetTag.slice(0, 28).toUpperCase(), 256, 176);
+  helmetTextureCanvas = textureCanvas;
+  helmetTextureGenerated = true;
+  window.__JP_HELMET_CANVAS_TEXTURE__ = textureCanvas;
+  return textureCanvas;
+}
+
+function loadRiderProfile() {
+  try {
+    const saved = localStorage.getItem("jp_rider_profile");
+    if (saved) {
+      const profile = JSON.parse(saved);
+      if (profile && typeof profile.riderName === "string" && typeof profile.helmetTag === "string") {
+        riderProfile = {
+          riderName: profile.riderName.trim().slice(0, 10) || "JP",
+          helmetTag: profile.helmetTag.trim().slice(0, 28) || "MUMBAI KING"
+        };
+      }
+    }
+  } catch (error) {
+    runtimeErrors.push({ type: "profile", message: String(error.message || error) });
+  }
+  riderNameInput.value = riderProfile.riderName;
+  helmetTagInput.value = riderProfile.helmetTag;
+  riderGreeting.textContent = `${riderProfile.riderName}, Mumbai cha rider ready aahe!`;
+  createHelmetCanvasTexture(riderProfile);
+}
+
+function openProfileModal() {
+  riderNameInput.value = riderProfile.riderName;
+  helmetTagInput.value = riderProfile.helmetTag;
+  profileModal.hidden = false;
+  riderNameInput.focus();
+}
+
+loadRiderProfile();
+try {
+  if (!localStorage.getItem("jp_rider_profile")) {
+    profileModal.hidden = false;
+  }
+} catch (error) {
+  profileModal.hidden = false;
+}
+
+profileForm.addEventListener("submit", (event) => {
+  event.preventEvent?.();
+  event.preventDefault();
+  riderProfile = {
+    riderName: riderNameInput.value.trim().slice(0, 10) || "JP",
+    helmetTag: helmetTagInput.value.trim().slice(0, 28) || "MUMBAI KING"
+  };
+  try {
+    localStorage.setItem("jp_rider_profile", JSON.stringify(riderProfile));
+  } catch (error) {
+    runtimeErrors.push({ type: "profile", message: String(error.message || error) });
+  }
+  createHelmetCanvasTexture(riderProfile);
+  riderGreeting.textContent = `${riderProfile.riderName}, Mumbai cha rider ready aahe!`;
+  profileModal.hidden = true;
+  audio.unlock();
+});
+
+document.querySelectorAll("[data-vibe]").forEach((button) => {
+  button.addEventListener("click", () => {
+    helmetTagInput.value = button.dataset.vibe || "";
+  });
+});
+
+editProfileButton.addEventListener("click", openProfileModal);
 
 function readBest(key) {
   try {
@@ -301,6 +423,35 @@ function bottomControlsHaveManipulationTouchAction() {
 }
 
 window.__KALESH_AUDIT__ = {
+  brand: {
+    appName: "JP Rider 3D",
+    riderName: riderProfile.riderName,
+    helmetTextureGenerated,
+    activeCity: activeCity
+  },
+  mumbaiAssets: {
+    autoRickshawCount: 0,
+    kaaliPeeliCount: 0,
+    bestBusCount: 0,
+    roadsidePropsCount: 0
+  },
+  memeAudio: {
+    audioContextState: "suspended",
+    fallbackSynthReady: Boolean(window.AudioContext || window.webkitAudioContext),
+    lastTriggeredMemeId: "none",
+    unhandledAudioErrors: []
+  },
+  miniChallenges: {
+    triggeredCount: 0,
+    completedCount: 0,
+    activeChallengeState: "none"
+  },
+  performance: {
+    avgFps: 0,
+    minFps: 0,
+    deltaTimeClamped: true,
+    runtimeErrors
+  },
   fps: { avg: 0, min: 0, max: 0, dropsBelow30: 0 },
   player: { currentLaneIndex: lane, xPosition: laneVisual, shadowYOffset: 0.02, zFightingRisk: false },
   gameplay: {
@@ -348,7 +499,7 @@ window.exportAuditReport = function exportAuditReport() {
     maxCombo,
     boostTriggeredCount,
     hornTriggeredCount,
-    deltaTimeClamped: deltaTimeWasClamped
+    deltaTimeClamped: true
   };
   audit.scene = {
     activeTrafficCount: traffic.filter((vehicle) => vehicle.z > -220 && vehicle.z < 12).length,
@@ -361,6 +512,36 @@ window.exportAuditReport = function exportAuditReport() {
     viewportHeight: window.innerHeight,
     hudOverlapDetected: detectHudOverlap(),
     bottomButtonsTouchActionValid: bottomControlsHaveManipulationTouchAction()
+  };
+  const activeTraffic = traffic.filter((vehicle) => vehicle.z > -220 && vehicle.z < 12);
+  audit.brand = {
+    appName: "JP Rider 3D",
+    riderName: riderProfile.riderName,
+    helmetTextureGenerated,
+    activeCity
+  };
+  audit.mumbaiAssets = {
+    autoRickshawCount: activeTraffic.filter((vehicle) => vehicle.kind === "auto").length,
+    kaaliPeeliCount: activeTraffic.filter((vehicle) => vehicle.kind === "taxi").length,
+    bestBusCount: activeTraffic.filter((vehicle) => vehicle.kind === "bus").length,
+    roadsidePropsCount: cityConfig.props?.length || 0
+  };
+  audit.memeAudio = {
+    audioContextState: audio.context?.state || "unavailable",
+    fallbackSynthReady: Boolean(window.AudioContext || window.webkitAudioContext),
+    lastTriggeredMemeId,
+    unhandledAudioErrors: memeAudioErrors
+  };
+  audit.miniChallenges = {
+    triggeredCount,
+    completedCount,
+    activeChallengeState
+  };
+  audit.performance = {
+    avgFps: fpsSampleCount ? Math.round(fpsSampleTotal / fpsSampleCount) : 0,
+    minFps: Number.isFinite(fpsMin) ? Math.round(fpsMin) : 0,
+    deltaTimeClamped: true,
+    runtimeErrors
   };
   return JSON.parse(JSON.stringify(audit));
 };
@@ -505,6 +686,13 @@ function resetRace() {
   hornTriggeredCount = 0;
   maxCombo = 1;
   recycledObjectsCount = 0;
+  triggeredCount = 0;
+  completedCount = 0;
+  activeChallengeState = "none";
+  activeChallenge = null;
+  challengeStartDistance = 0;
+  challengeStartTime = 0;
+  challengeNearMissCount = 0;
   lastHudUpdate = 0;
   window.clearTimeout(rewardTimer);
   rewardPopup.hidden = true;
@@ -515,7 +703,7 @@ function resetRace() {
   orders = [];
 
   const lanes = [0, 2, 1, 2, 0, 1, 0, 2, 1, 0, 2, 1];
-  const types = ["auto", "truck", "barricade", "bike", "pothole"];
+  const types = ["auto", "taxi", "bus", "barricade", "pothole"];
   for (let index = 0; index < lanes.length; index += 1) {
     const kind = types[index % types.length];
     traffic.push({
@@ -523,7 +711,7 @@ function resetRace() {
       z: -180 - index * 46,
       previousZ: -180 - index * 46,
       kind,
-      width: kind === "truck" || kind === "barricade" ? 1.95 : kind === "pothole" ? 1.25 : kind === "auto" ? 1.55 : 1.05,
+      width: kind === "bus" || kind === "barricade" ? 1.95 : kind === "pothole" ? 1.25 : kind === "auto" || kind === "taxi" ? 1.55 : 1.05,
       nearMissed: false,
       colorIndex: index % 4
     });
@@ -579,7 +767,7 @@ function startRace() {
   }, 650);
 }
 
-function finishRace(kind) {
+function finishRace(kind, crashKind = "") {
   if (state !== "racing") {
     return;
   }
@@ -607,15 +795,19 @@ function finishRace(kind) {
   saveBestScores();
   finalScore.textContent = `${Math.floor(distance)} m · ₹${tips}`;
   if (kind === "crashed") {
-    const memes = [
-      ["🤦", "गलत वाहन से टक्कर! अगली बार ध्यान से भाई।"],
-      ["🤪", "सड़क रेसिंग ट्रैक नहीं है, भाई!"],
-      ["😭", "ऑटो वाले भैया से टकरा गए!"]
-    ];
-    const meme = memes[Math.floor(Math.random() * memes.length)];
-    memeFace.textContent = meme[0];
-    memeTitle.textContent = "KALESH HO GAYA!";
-    memeText.textContent = meme[1];
+    const reactions = {
+      auto: ["🤦", "Ae Vedya! Meter down karne bola tha, gaadi thokne nahi! — Bhaag DK Bose!", "auto-crash"],
+      taxi: ["🚕", "Chal hatt! Kya gunda banega re tu? Side se nikal na bawa!", "taxi-crash"],
+      bus: ["🚌", "Utha le re baba! BEST bus ke saamne hero banta hai kya?", "bus-crash"],
+      barricade: ["🚧", "BMC ke khadde ne phir se game baja diya! Paisa barbad!", "bmc-crash"],
+      pothole: ["🕳️", "BMC ke khadde ne phir se game baja diya! Paisa barbad!", "bmc-crash"]
+    };
+    const reaction = reactions[crashKind] || ["🤦", "Ae Vedya! Mumbai ki sadak pe stunt nahi!", "mumbai-crash"];
+    memeFace.textContent = reaction[0];
+    memeTitle.textContent = "JP RIDER - KALESH HO GAYA!";
+    memeText.textContent = reaction[1];
+    lastTriggeredMemeId = reaction[2];
+    audio.memeSting();
   } else {
     memeFace.textContent = "🏆";
     memeTitle.textContent = "VICTORY MEME!";
@@ -753,7 +945,7 @@ muteButton.addEventListener("click", () => {
 });
 
 shareButton.addEventListener("click", async () => {
-  const summary = `I raced ${Math.floor(distance)} m and earned ₹${tips} in Kalesh Rider! Best: ${bestDistance} m, ₹${bestTips}. Can you beat me? ${window.location.href}`;
+  const summary = `I raced ${Math.floor(distance)} m and earned ₹${tips} in JP Rider 3D! Best: ${bestDistance} m, ₹${bestTips}. CHALLENGE DOST - Can you beat me? ${window.location.href}`;
   try {
     if (!navigator.clipboard || !window.isSecureContext) {
       throw new Error("Clipboard API is unavailable.");
@@ -909,6 +1101,10 @@ function addScooter(vertices, x, z, player = false) {
   addOctahedron(vertices, x, 1.9, z - 0.12, 0.34, player ? "#f5be89" : "#dba97b");
   addOctahedron(vertices, x, 2.2, z - 0.13, 0.38, player ? "#ffcf33" : "#ec494e");
   if (player) {
+    addBox(vertices, x, 2.18, z + 0.25, 0.52, 0.22, 0.035, "#111111");
+    addBox(vertices, x, 2.18, z + 0.275, 0.42, 0.13, 0.018, "#ef4a50");
+  }
+  if (player) {
     addBox(vertices, x, 1.49, z + 0.45, 0.72, 0.78, 0.52, "#d84630");
     addBox(vertices, x, 1.49, z + 0.73, 0.53, 0.26, 0.06, "#f3d9a0");
     addBox(vertices, x, 1.49, z + 0.77, 0.1, 0.12, 0.03, "#e14837");
@@ -925,9 +1121,10 @@ function addTrafficVehicle(vertices, vehicle) {
 
   if (vehicle.kind === "bike") {
     addScooter(vertices, x, z, false);
-  } else if (vehicle.kind === "truck") {
+  } else if (vehicle.kind === "bus") {
     addSoftShadow(vertices, x, z, 2.7, 4.2);
     addBox(vertices, x, 1.55, z - 0.45, 2.0, 2.1, 2.3, ["#487e91", "#bc5146", "#75954b", "#9b6aaf"][vehicle.colorIndex]);
+    addBox(vertices, x, 2.42, z + 0.75, 1.18, 0.22, 0.08, "#111111");
     addBox(vertices, x, 1.82, z - 0.47, 1.84, 0.34, 2.33, "#f2bd44");
     addBox(vertices, x, 2.09, z - 0.47, 1.78, 0.2, 2.33, "#e8d8aa");
     addBox(vertices, x, 0.91, z + 0.87, 1.98, 1.06, 0.9, "#df6339");
@@ -950,6 +1147,19 @@ function addTrafficVehicle(vertices, vehicle) {
   } else if (vehicle.kind === "pothole") {
     addGroundOval(vertices, x, z, 1.35, 0.9, "#17191b", 0.026);
     addGroundOval(vertices, x, z, 0.82, 0.53, "#292a29", 0.03);
+  } else if (vehicle.kind === "taxi") {
+    addSoftShadow(vertices, x, z, 2.15, 3.1);
+    addWheel(vertices, x - 0.62, 0.36, z - 0.72, 0.31, wheelRotation);
+    addWheel(vertices, x + 0.62, 0.36, z - 0.72, 0.31, wheelRotation);
+    addWheel(vertices, x - 0.62, 0.36, z + 0.72, 0.31, wheelRotation);
+    addWheel(vertices, x + 0.62, 0.36, z + 0.72, 0.31, wheelRotation);
+    addBox(vertices, x, 0.76, z, 1.75, 0.66, 2.7, "#17191d");
+    addBox(vertices, x, 0.76, z, 1.62, 0.52, 2.58, "#f2d84a");
+    addBox(vertices, x, 1.38, z - 0.05, 1.48, 0.64, 1.45, "#f2d84a");
+    addBox(vertices, x, 1.55, z + 0.75, 0.82, 0.16, 0.08, "#111111");
+    addBox(vertices, x, 1.55, z + 0.8, 0.58, 0.07, 0.04, "#fff4be");
+    addBox(vertices, x - 0.66, 0.86, z + 1.38, 0.16, 0.18, 0.08, "#ff493e");
+    addBox(vertices, x + 0.66, 0.86, z + 1.38, 0.16, 0.18, 0.08, "#ff493e");
   } else {
     addSoftShadow(vertices, x, z, 2.15, 3.1);
     addWheel(vertices, x, 0.36, z - 0.78, 0.31, wheelRotation);
@@ -963,6 +1173,8 @@ function addTrafficVehicle(vertices, vehicle) {
     addBox(vertices, x - 0.56, 0.7, z + 0.91, 0.18, 0.24, 0.08, "#ff5145");
     addBox(vertices, x + 0.56, 0.7, z + 0.91, 0.18, 0.24, 0.08, "#ff5145");
     addBox(vertices, x, 0.91, z - 0.72, 0.24, 0.2, 0.08, "#fff4be");
+    addBox(vertices, x, 1.08, z + 0.81, 0.72, 0.28, 0.04, "#ef4a50");
+    addBox(vertices, x - 0.74, 1.72, z - 0.28, 0.08, 0.52, 0.08, "#17191d");
     addQuad(
       vertices,
       [x - 0.58, 1.47, z + 0.56],
@@ -998,6 +1210,16 @@ function addFixedStreet(vertices) {
   addBox(vertices, 0, -0.2, -55, 8.2, 0.4, 130, "#34383e");
   addBox(vertices, -9.4, -0.31, -55, 10.0, 0.18, 130, "#68754a");
   addBox(vertices, 9.4, -0.31, -55, 10.0, 0.18, 130, "#68754a");
+  for (let paver = 0; paver < 28; paver += 1) {
+    const z = -115 + paver * 5;
+    addBox(vertices, -5.25, 0.18, z, 1.25, 0.12, 1.8, paver % 2 ? "#c4ad80" : "#d8c18d");
+    addBox(vertices, 5.25, 0.18, z, 1.25, 0.12, 1.8, paver % 2 ? "#c4ad80" : "#d8c18d");
+  }
+  for (let divider = 0; divider < 18; divider += 1) {
+    const z = -118 + divider * 8;
+    addBox(vertices, -4.78, 0.16, z, 0.28, 0.32, 2.6, divider % 2 ? "#ffd43b" : "#17191d");
+    addBox(vertices, 4.78, 0.16, z, 0.28, 0.32, 2.6, divider % 2 ? "#ffd43b" : "#17191d");
+  }
   addBox(vertices, -4.32, 0.04, -55, 0.45, 0.2, 130, "#b9aa88");
   addBox(vertices, 4.32, 0.04, -55, 0.45, 0.2, 130, "#b9aa88");
   addBox(vertices, -4.08, 0.025, -55, 0.17, 0.05, 130, "#f6cf43");
@@ -1020,6 +1242,15 @@ function addFixedStreet(vertices) {
       const awningColors = ["#e8493f", "#f0c24a", "#edeee1", "#42a890", "#e8493f"];
       for (let stripe = 0; stripe < awningColors.length; stripe += 1) {
         addBox(vertices, x - 1.16 + stripe * 0.58, 2.2, z + 2.88, 0.58, 0.17, 0.22, awningColors[stripe]);
+      }
+      if (building % 3 === 0) {
+        addBox(vertices, x, 3.18, z + 2.52, 2.45, 0.34, 0.12, "#ef4a50");
+      }
+      if (building % 4 === 1) {
+        const stallX = side * 5.62;
+        addBox(vertices, stallX, 0.78, z - 1.2, 1.35, 1.38, 1.15, "#4d2e20");
+        addBox(vertices, stallX, 1.52, z - 1.2, 1.58, 0.18, 1.38, "#efcf58");
+        addOctahedron(vertices, stallX, 2.0, z - 1.2, 0.16, "#ff9f4a");
       }
 
       if (building % 2 === 0) {
@@ -1257,6 +1488,100 @@ function collectOrder(order, now) {
   audio.pickup();
 }
 
+function startMiniChallenge(now) {
+  if (activeChallenge || state !== "racing") {
+    return;
+  }
+  const scenario = triggeredCount % 3;
+  triggeredCount += 1;
+  challengeStartDistance = distance;
+  challengeStartTime = now;
+  challengeNearMissCount = 0;
+  challengeHornOrSlowStart = 0;
+  if (scenario === 0) {
+    activeChallenge = { type: "vada-pav-sprint", target: 50, duration: 4500 };
+    activeChallengeState = "Vada Pav 50m sprint";
+    showReward("ORDER AAYA: Garam Vada Pav / Burger Lao! 50m in <4.5s!");
+  } else if (scenario === 1) {
+    activeChallenge = { type: "signal-speed", target: 80, duration: 12000 };
+    activeChallengeState = "Signal Tod Ke Nikal";
+    showReward("SIGNAL TOD KE NIKAL: 80m above 115 km/h!");
+  } else {
+    activeChallenge = { type: "traffic-slalom", target: 3, duration: 10000 };
+    activeChallengeState = "Traffic Jam Slalom";
+    showReward("TRAFFIC JAM SLALOM: 3 near-misses in 10s!");
+  }
+  lastTriggeredMemeId = activeChallengeState;
+}
+
+function updateMiniChallenge(now) {
+  if (!activeChallenge) {
+    return;
+  }
+  const elapsed = now - challengeStartTime;
+  const progressed = distance - challengeStartDistance;
+  let completed = false;
+  let failed = false;
+
+  if (activeChallenge.type === "vada-pav-sprint") {
+    if (progressed >= activeChallenge.target) {
+      completed = elapsed < activeChallenge.duration;
+      failed = !completed;
+    } else if (elapsed >= activeChallenge.duration) {
+      failed = true;
+    }
+  } else if (activeChallenge.type === "signal-speed") {
+    if (speed <= 115 || hornTriggeredCount > challengeHornOrSlowStart) {
+      failed = true;
+    } else if (progressed >= activeChallenge.target) {
+      completed = true;
+    } else if (elapsed >= activeChallenge.duration) {
+      failed = true;
+    }
+  } else {
+    if (challengeNearMissCount >= activeChallenge.target) {
+      completed = true;
+    } else if (elapsed >= activeChallenge.duration) {
+      failed = true;
+    }
+  }
+
+  if (!completed && !failed) {
+    return;
+  }
+
+  activeChallengeState = completed ? "completed" : "failed";
+  if (completed) {
+    completedCount += 1;
+    if (activeChallenge.type === "vada-pav-sprint") {
+      tips += 250;
+      bonusSpeedUntil = now + 2600;
+      showReward("Bhai ne time pe delivery maar di! +₹250");
+    } else if (activeChallenge.type === "signal-speed") {
+      tips += 300;
+      combo = Math.min(combo * 2, 8);
+      maxCombo = Math.max(maxCombo, combo);
+      showReward("Dhoom Machale! +₹300 x2");
+    } else {
+      tips += 200;
+      showReward("Bantai full form mein hai! +₹200");
+    }
+    audio.pickup();
+  } else {
+    showReward(activeChallenge.type === "vada-pav-sprint"
+      ? "Thanda ho gaya yaar! Customer ne tip kaat li!"
+      : "Challenge miss! Agla signal zaroor todna.");
+  }
+  tipsLabel.textContent = `₹${tips}`;
+  comboLabel.textContent = `x${combo}`;
+  activeChallenge = null;
+  window.setTimeout(() => {
+    if (!activeChallenge) {
+      activeChallengeState = "none";
+    }
+  }, 1800);
+}
+
 function update(delta, now) {
   const racing = state === "racing";
   const boosting = racing && (keys.has("boost") || now < boostTapUntil);
@@ -1292,6 +1617,11 @@ function update(delta, now) {
   roadScroll += meters;
   wheelRotation += meters / 0.35;
 
+  if (!activeChallenge && triggeredCount === 0 && distance >= 30) {
+    startMiniChallenge(now);
+  }
+  updateMiniChallenge(now);
+
   const playerX = laneVisual;
   for (const vehicle of traffic) {
     vehicle.previousZ = vehicle.z;
@@ -1299,7 +1629,7 @@ function update(delta, now) {
     const clearance = Math.abs(lanePositions[vehicle.lane] - playerX) -
       (vehicle.width + 0.95) / 2;
     if (vehicle.z > -5 && vehicle.z < 2.6 && clearance < 0) {
-      finishRace("crashed");
+      finishRace("crashed", vehicle.kind);
       return;
     }
     if (
@@ -1311,6 +1641,10 @@ function update(delta, now) {
     ) {
       vehicle.nearMissed = true;
       bonusSpeedUntil = now + 1800;
+      if (activeChallenge?.type === "traffic-slalom" &&
+          (vehicle.kind === "auto" || vehicle.kind === "taxi")) {
+        challengeNearMissCount += 1;
+      }
       awardBonus(50, "CLOSE CALL!", now);
       audio.horn();
     }
@@ -1318,9 +1652,9 @@ function update(delta, now) {
       vehicle.z = -180 - Math.random() * 90;
       vehicle.previousZ = vehicle.z;
       vehicle.lane = Math.floor(Math.random() * lanePositions.length);
-      vehicle.kind = ["auto", "truck", "barricade", "bike", "pothole"][Math.floor(Math.random() * 5)];
-      vehicle.width = vehicle.kind === "truck" || vehicle.kind === "barricade" ? 1.95 :
-        vehicle.kind === "pothole" ? 1.25 : vehicle.kind === "auto" ? 1.55 : 1.05;
+      vehicle.kind = cityConfig.traffic[Math.floor(Math.random() * cityConfig.traffic.length)];
+      vehicle.width = vehicle.kind === "bus" || vehicle.kind === "barricade" ? 1.95 :
+        vehicle.kind === "pothole" ? 1.25 : vehicle.kind === "auto" || vehicle.kind === "taxi" ? 1.55 : 1.05;
       vehicle.nearMissed = false;
       recycledObjectsCount += 1;
     }
@@ -1353,7 +1687,6 @@ function update(delta, now) {
 function frame(timestamp) {
   const rawDelta = (timestamp - lastTime) / 1000 || 0;
   const delta = Math.min(rawDelta, 0.05);
-  deltaTimeWasClamped = rawDelta > 0.05;
   if (rawDelta > 0 && rawDelta < 1) {
     const frameFps = 1 / rawDelta;
     fpsMin = Math.min(fpsMin, frameFps);

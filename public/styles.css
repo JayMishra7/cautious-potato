@@ -134,6 +134,89 @@ button {
   cursor: pointer;
 }
 
+.profile-edit {
+  position: absolute;
+  margin: -44px 0 0 298px;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.profile-modal {
+  position: absolute;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 10, 15, 0.72);
+  backdrop-filter: blur(7px);
+}
+
+.profile-card {
+  width: min(390px, calc(100vw - 32px));
+  border: 4px solid #111;
+  border-radius: 14px;
+  padding: 20px;
+  background: #fff8e8;
+  color: #111;
+  box-shadow: 9px 9px 0 #ef4a50;
+}
+
+.profile-card h2 {
+  margin: 4px 0 16px;
+  font-size: 30px;
+}
+
+.profile-card label {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+  font: 800 11px "Arial Black", sans-serif;
+  text-transform: uppercase;
+}
+
+.profile-card input {
+  width: 100%;
+  border: 2px solid #111;
+  border-radius: 8px;
+  padding: 11px;
+  background: #fff;
+  color: #111;
+  font: 700 15px "Arial Black", sans-serif;
+}
+
+.vibe-presets {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.vibe-presets button {
+  border: 1px solid #111;
+  border-radius: 7px;
+  padding: 8px;
+  background: #ffcf33;
+  color: #111;
+  font: 800 11px "Arial Black", sans-serif;
+  touch-action: manipulation;
+}
+
+.profile-save {
+  width: 100%;
+  border: 3px solid #111;
+  border-radius: 8px;
+  padding: 12px;
+  background: #ef4a50;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #111;
+}
+
 .start-screen,
 .meme-overlay {
   position: absolute;
@@ -495,6 +578,7 @@ button {
 
 .start-screen[hidden],
 .meme-overlay[hidden],
+.profile-modal[hidden],
 .countdown[hidden],
 .mobile-controls[hidden],
 .webgl-error[hidden],

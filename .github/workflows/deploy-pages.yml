@@ -28,6 +28,7 @@ jobs:
           test -f public/favicon.svg
           test -f public/styles.css
           test -f public/app.js
+          test -f public/cities/mumbai.js
           grep -Fq 'href="./favicon.svg"' public/index.html
           grep -Fq 'href="./styles.css"' public/index.html
           grep -Fq 'src="./app.js"' public/index.html
