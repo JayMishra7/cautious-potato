@@ -2,12 +2,38 @@
 
 This checklist defines the “nothing important left behind” standard. Items remain open until evidence is recorded.
 
-## Automated browser regression (required on every change)\n- [ ] Chromium desktop: menu, briefing, countdown, race, pause/resume and finish flow pass.\n- [ ] Mobile landscape viewport: HUD and touch controls remain visible and usable.\n- [ ] No uncaught page errors or failed local module requests.\n- [ ] Full race can be completed repeatedly without stale state or duplicate rewards.\n- [ ] Capture trace/screenshots on failure; attach them to the GitHub Actions run.\n\n## Iteration and defect protocol\n1. Run the focused test for the changed feature.\n2. Run the complete browser suite after the fix.\n3. Repeat the affected scenario at least three times (fresh page/context each run).\n4. Record each defect with ID, severity (P0–P3), build SHA, device/browser, exact steps, expected/actual result, evidence and owner.\n5. A fix is not closed until the original reproduction fails no longer and regression tests pass.\n6. P0/P1 defects block deployment; P2/P3 are documented and triaged.\n\n## Product and design
+## Automated browser regression (required on every change)
+- [ ] Chromium desktop: menu, briefing, countdown, race, pause/resume and finish flow pass.
+- [ ] Mobile landscape viewport: HUD and touch controls remain visible and usable.
+- [ ] No uncaught page errors or failed local module requests.
+- [ ] Full race can be completed repeatedly without stale state or duplicate rewards.
+- [ ] Capture trace/screenshots on failure; attach them to the GitHub Actions run.
+
+## Iteration and defect protocol
+1. Run the focused test for the changed feature.
+2. Run the complete browser suite after the fix.
+3. Repeat the affected scenario at least three times (fresh page/context each run).
+4. Record each defect with ID, severity (P0–P3), build SHA, device/browser, exact steps, expected/actual result, evidence and owner.
+5. A fix is not closed until the original reproduction fails no longer and regression tests pass.
+6. P0/P1 defects block deployment; P2/P3 are documented and triaged.
+
+## Product and design
 - [ ] Premium visual direction approved with an in-game screenshot, not only a concept sheet.
 - [ ] First-time user flow is understandable.
 - [ ] Game title, logo, typography and colour system are consistent.
 - [ ] Menu, garage, race briefing, HUD, pause, results and settings are complete.
 - [ ] No placeholder copy, debug labels or missing icons in release build.
+
+## Delivery story mode
+- [ ] Mode board clearly separates Circuit Race from Delivery Stories.
+- [ ] Medicine mission route is measured; approximately two blocks is a design cue, not a real-world address.
+- [ ] Medicine parcel remains sealed; no real medical advice or patient information appears.
+- [ ] Food route measures 5 km and ends at one of several authored fictional homes.
+- [ ] Random destination selection is deterministic in tests and never generates a real residential address.
+- [ ] 518 m essentials/document route has correct start, destination, sealed envelope and handoff confirmation.
+- [ ] Each mission has a distinct persona, short story, objective, route identity and replayable result.
+- [ ] Mission timers and rewards encourage safe, controlled riding; no reward requires reckless driving.
+- [ ] Re-run each mission at least three times on desktop and mobile; log route, delivery, restart and persistence defects.
 
 ## Track and world
 - [ ] Circuit is a continuous closed loop.
