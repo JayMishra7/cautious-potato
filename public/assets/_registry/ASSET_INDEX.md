@@ -232,3 +232,14 @@ Eight original road infrastructure blockouts in one self-contained GLTF; alignme
 - JP-TRAFFIC-001G — Flexible roadside bollard
 
 Seven original traffic identity and roadside civic blockouts in one self-contained GLTF; generic branding only, refinement and mobile QA pending.
+
+
+## BATCH-FX-001 — Mumbai atmosphere effects
+- JP-FX-001A — Wet road and puddle response shader
+- JP-FX-001B — Coastal distance haze shader
+- JP-FX-001C — Golden-hour color grade shader
+- JP-FX-001D — Monsoon rain streak shader
+- JP-FX-001E — Airborne dust speck shader
+- JP-FX-001F — Atmosphere presets and particle helpers
+
+Five procedural GLSL fragments, five weather/time presets and JS helpers; texture-free and dependency-free. Renderer integration and mobile QA pending.
