@@ -1,81 +1,65 @@
-# Mumbai Night Delivery Stories — Mission Catalogue
+# JP RIDER — Story Challenge Catalogue
 
 **Project:** JP RIDER / Mumbai Circuit  
-**Environment:** Mumbai-inspired urban streets at night  
-**Status:** Mission concepts and data configuration committed; not yet playable  
-**Rule:** All people, homes, businesses, addresses and incidents are fictional composites. Never use real patient details or generated real residential addresses.
+**Status:** Narrative concepts and race challenge configuration defined; challenge board and configurable finish system not yet implemented.
 
-## Mode structure
+## Core rule
 
-The game should present two distinct choices:
-1. **Circuit Race** — the existing compact 520 m closed loop.
-2. **Delivery Stories** — a three-mission board with distinct routes and objectives.
+The story is only a short emotional introduction. It gives the player a reason to ride; it does not define a separate gameplay system. Every challenge uses the same Mumbai night circuit, selected motorcycle, third-person camera, riding physics, controls and race HUD. The game system configures target distance, time limit, difficulty, finish condition and reward.
 
-Delivery missions are not race tracks. They use route corridors, navigation points, pickup/drop-off interactions and delivery-condition scoring. Do not fake the 5 km mission by repeatedly looping the short circuit.
+The race director measures distance travelled along the existing circuit. The challenge ends as soon as the target distance is reached, even partway through a lap. Longer targets reuse the same circuit for as many laps/segments as needed; no separate mission map or route geometry is created.
 
-## 1. Medicine — Two Blocks Away
+## Story challenges
 
-- **Persona:** Rohan, a night-shift rider.
-- **Situation:** A neighbour needs a routine pharmacy refill before the chemist closes.
-- **Target distance:** About two city blocks; initial planning value 420 m. Validate against the authored route, because Mumbai block lengths vary.
-- **Pickup:** Fictional chemist counter; sealed parcel.
-- **Drop-off:** Fictional residential society gate / watchman desk.
-- **Street dressing:** Chemist sign, shutters, parked scooters, speed breakers, balconies, warm apartment windows, watchman cabin, streetlights and a narrow residential lane.
-- **Gameplay:** Short route, precise turns, gentle braking, parcel-care meter, correct entrance verification.
-- **Tone:** Helpful, everyday, calm urgency. No real medical advice or patient information.
+| Challenge | Human story | Distance | Beginner time | Base reward |
+|---|---|---:|---:|---:|
+| Medicine — Two Blocks Away | Rohan makes a quick ride to help a neighbour with a routine pharmacy refill. | 420 m | 95 sec | 100 coins + 40 XP |
+| Food — Dinner Before It Gets Cold | Sana is taking dinner to a family waiting at home. | 5,000 m | 720 sec | 250 coins + 100 XP |
+| Essentials — The 518 Metre Handover | Meera has important documents to deliver before a night handover. | 518 m | 115 sec | 125 coins + 50 XP |
 
-## 2. Food — Dinner Before It Gets Cold
+Stories are fictional, relatable and concise. They are not route descriptions or instructions to perform a real delivery.
 
-- **Persona:** Sana, a local food rider.
-- **Situation:** A late dinner order must reach a fictional family at a randomly selected home.
-- **Target distance:** 5,000 m.
-- **Pickup:** Fictional neighbourhood restaurant / takeaway counter.
-- **Drop-off:** One destination selected from a finite pool of authored fictional home nodes.
-- **Street dressing:** Restaurant signage, food counter, junctions, local shops, bus stop, autos, black-yellow taxis, traffic signals, apartment clusters and service roads.
-- **Gameplay:** Longer route corridor, navigation choices, traffic timing, food-condition meter, destination variation.
-- **Tone:** Familiar late-night delivery rhythm; friendly customer handoff.
-- **Important:** Randomise only among authored fictional destination nodes. Never fabricate a real Mumbai home address.
+## Difficulty progression
 
-## 3. Essentials — The 518 Metre Handover
+| Difficulty | Availability | AI pace | Time allowance | Reward multiplier |
+|---|---|---:|---:|---:|
+| Beginner / Rookie | Available from first session | 0.72× | 1.50× | 1.00× |
+| Easy | Available from first session | 0.82× | 1.30× | 1.15× |
+| Standard | Level 2 | 1.00× | 1.12× | 1.40× |
+| Pro | Level 3 | 1.12× | 1.00× | 1.80× |
+| Expert | Level 4 | 1.24× | 0.92× | 2.40× |
 
-- **Persona:** Meera, a junior office runner.
-- **Situation:** A sealed set of original documents must reach a nearby night-shift reception desk before a handover window closes.
-- **Target distance:** Exactly 518 m as the initial design target; measure the final route and adjust geometry to match.
-- **Pickup:** Fictional local office.
-- **Drop-off:** Fictional office reception / security desk.
-- **Street dressing:** Office frontage, shuttered shops, society gate, security cabin, streetlights and parked motorcycles.
-- **Gameplay:** Short precision route, waypoint navigation, document-care meter, destination verification and handoff confirmation.
-- **Tone:** Small but meaningful responsibility; relatable workday-to-night handover.
+Beginner is deliberately forgiving so a first-time player can win, learn the controls and earn an early reward. Challenge should rise gradually; do not make the first mission a punitive test.
 
-## Shared environment language
+## Player flow
 
-- Wet or slightly reflective asphalt in selected zones, not every surface.
-- Warm sodium/LED streetlight pools, cooler building/window fill and readable dark areas.
-- Mumbai road markings, speed breakers, curb/drain edges, utility poles, shop shutters, Marathi/English fictional signboards, society gates, balconies, bus stops, taxi/auto presence and parked two-wheelers.
-- Lived-in but navigable streets: enough props to feel inhabited, clear riding corridor and no clutter blocking the camera or touch controls.
-- Ambient city motion is background dressing; no pedestrians or animals should become unpredictable collision hazards in the first playable version.
+1. Select a story card and read the short introduction.
+2. Select an owned motorcycle.
+3. Select an unlocked difficulty (Beginner is the default).
+4. Start the normal race countdown.
+5. Ride the same circuit with the normal controls.
+6. Finish automatically when measured distance reaches the configured target; time-out is a loss.
+7. Show result, coins, XP, best distance/time and next unlock progress.
+8. Allow replay or return to the challenge board.
 
-## Shared delivery systems to build
+## Race-system configuration
 
-1. Mode selection and three-card mission board.
-2. Mission briefing with persona, purpose, distance, pickup and drop-off.
-3. Route graph / waypoint navigation with measured route distance.
-4. Pickup interaction and package state.
-5. Destination selection from authored fictional nodes.
-6. Delivery-condition scoring, time window and safe-riding bonus.
-7. Correct-address handoff confirmation and results summary.
-8. Replay, deterministic test seed and local best records.
+The mission record supplies targetDistanceMeters, suggestedTimeSeconds, startingDifficulty, baseRewardCoins and baseRewardXp. The race director applies a difficulty preset and computes the effective time limit, AI speed factor and reward. It must not spawn a different map or switch to delivery-specific vehicle controls.
 
-## Acceptance and test matrix
+For a target that is not an exact multiple of the circuit length, finish at the exact target distance partway through the final lap. For example, 420 m and 518 m both finish before a full 520 m circuit; 5,000 m continues over repeated circuit laps and ends exactly at 5,000 m.
 
-Each mission must be tested at least three times per browser/device profile:
-- Correct pickup, route start, waypoint order and destination.
-- Wrong turn / missed waypoint recovery.
-- Package/document condition under braking and collision events.
-- Correct destination identification and handoff.
-- Timeout, pause/resume, restart and replay state.
-- No duplicate completion or rewards.
-- Mobile landscape touch controls and readable night contrast.
-- No real names/addresses/patient data; all destination choices stay inside the fictional pool.
+## Acceptance tests
 
-Record defects with ID, severity P0–P3, build SHA, browser/device, reproduction steps, expected/actual result, evidence and retest result. P0/P1 blocks release.
+- Each story starts with the correct title, persona and concise intro.
+- All three challenges use the same track scene and selected bike.
+- Target distances are exactly 420 m, 518 m and 5,000 m in race-system units.
+- Race ends at the configured distance, including partial laps.
+- Time-out produces a loss and awards no win reward.
+- Beginner is available immediately and is realistically winnable.
+- Difficulty changes AI pace, time allowance and reward only; it does not change the track.
+- Win rewards are granted once only; replay cannot duplicate a prior result.
+- Pause, resume, restart and return-to-board reset race state correctly.
+- Repeat each scenario at least three times per browser profile; test desktop Chromium and mobile landscape Chromium.
+- All personas and situations remain fictional and respectful.
+
+No separate delivery route, pickup/drop-off interaction, package-condition meter, package physics or randomly generated home destination is part of this design.
