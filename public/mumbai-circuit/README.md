@@ -2,7 +2,7 @@
 
 A separate premium motorcycle racing experience inside the JP RIDER repository.
 
-**Status:** Planning and technical foundation  
+**Status:** First playable greybox prototype committed; CI build passed, in-engine visual and device QA pending  
 **Branch:** feature/mumbai-circuit  
 **Hosting:** GitHub Pages, free static hosting  
 **Entry URL after deployment:** /cautious-potato/mumbai-circuit/
@@ -19,6 +19,17 @@ This is a new game, not a reskin of the existing delivery runner. The existing g
 - Five experience levels unlock more laps, opponents, reverse direction and harder AI.
 - Original fictional motorcycle designs unless brand/model rights are documented.
 - In-game coins/XP only; no cash redemption or paid services initially.
+
+## Current prototype scope
+- Three.js scene and locally bundled dependencies.
+- Procedural closed-loop night circuit scaled to approximately 1,200 m.
+- Six sector checkpoint gates and progress HUD.
+- Procedural sportbike and two AI path-following rivals.
+- Third-person chase camera, throttle, brake, steering and mobile touch controls.
+- Countdown, pause, one-lap finish, results and locally saved best time.
+- Premium graphite/metallic-gold menu direction and night-city blockout.
+
+This is a first playable greybox, not the final premium asset pass. Physics are arcade-style and require tuning. The current prototype does not yet include detailed collision/respawn, production motorcycle/rider animation, engine audio, full five-level progression or final mobile visual QA.
 
 ## Planned technical direction
 Use a modular Three.js/WebGL renderer with a locally pinned dependency and a static build suitable for GitHub Pages. Separate rendering, track, vehicle physics, input, AI, race rules, UI, audio, persistence and performance diagnostics. No backend is required for the first local-profile prototype.
