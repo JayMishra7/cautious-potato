@@ -36,7 +36,8 @@ test("a complete race can finish and restart cleanly", async ({ page }) => {
   await page.goto("./?e2e=1", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
-  await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 6000 });
+  await expect(page.locator("#countdown")).toBeHidden({ timeout: 7000 });
+  await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 2000 });
   await page.keyboard.down("w");
   await expect(page.locator("#results")).toBeVisible({ timeout: 30000 });
   await page.keyboard.up("w");
@@ -53,7 +54,8 @@ test("mobile landscape exposes touch controls", async ({ page, isMobile }) => {
   await page.goto("./?e2e=1", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
-  await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 6000 });
+  await expect(page.locator("#countdown")).toBeHidden({ timeout: 7000 });
+  await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 2000 });
   await expect(page.locator(".touch-controls")).toBeVisible();
   await expect(page.locator('[data-control="left"]')).toBeVisible();
   await expect(page.locator('[data-control="throttle"]')).toBeVisible();
