@@ -32,7 +32,8 @@ ground.rotation.x=-Math.PI/2; ground.position.y=-.65; ground.receiveShadow=true;
 // A closed, authored six-sector centreline. Geometry is scaled to a measured 1,200 m target.
 const rawPoints=[[0,0],[0,-110],[10,-210],[55,-285],[150,-315],[245,-275],[315,-205],[355,-110],[350,0],[320,100],[265,175],[185,225],[95,255],[0,250],[-95,220],[-165,155],[-195,65],[-175,-20],[-115,-95],[-45,-145]].map(([x,z])=>new THREE.Vector3(x,0,z));
 const roughCurve=new THREE.CatmullRomCurve3(rawPoints,true,"catmullrom",.18);
-const CIRCUIT_TARGET_METRES=520;\nconst scaledPoints=rawPoints.map(p=>p.clone().multiplyScalar(CIRCUIT_TARGET_METRES/roughCurve.getLength()));
+const CIRCUIT_TARGET_METRES=520;
+const scaledPoints=rawPoints.map(p=>p.clone().multiplyScalar(CIRCUIT_TARGET_METRES/roughCurve.getLength()));
 const curve=new THREE.CatmullRomCurve3(scaledPoints,true,"catmullrom",.18);
 const TRACK_LENGTH=curve.getLength(), ROAD_WIDTH=10, HALF=ROAD_WIDTH/2, SAMPLES=420;
 const frameAt=t=>{const u=((t%1)+1)%1,p=curve.getPointAt(u),tangent=curve.getTangentAt(u).normalize(),side=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();return {p,tangent,side};};
