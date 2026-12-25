@@ -14,19 +14,25 @@ Working branch: `chore/asset-library-foundation`
 
 ## Production batches
 
-| Batch ID | Batch | Status | Notes |
-|---|---|---|---|
-| BATCH-UI-001 | UI and icons | **Exported** | 15/15 v001 SVG exports committed and verified; favicon integrated. Remaining UI integration and mobile QA tracked separately. |
-| BATCH-ENV-001 | Road signs and markings | **Exported** | JP-ENV-001 v001 committed: 12 reusable sign and road-marking components; integration and mobile QA pending. |
-| BATCH-DEL-001 | Delivery props | **Exported** | JP-MISS-002 v001 committed: 8 delivery prop components; integration and mobile QA pending. |
-| BATCH-PROP-001 | Small roadside 3D props | **Exported** | JP-PROP-002 v001 committed: 7 low-poly glTF props; integration, collision tuning and mobile QA pending. |
-| BATCH-AUD-001 | Audio effects | **Exported** | JP-AUD-001 v001 committed: 12 procedural Web Audio sound functions; gameplay wiring and mobile listening QA pending. |
-| BATCH-GEAR-001 | Helmets and rider accessories | **Exported** | JP-GEAR-002 v001 committed: 6 low-poly equipment meshes; rig fit, refinement and mobile QA pending. |
-| BATCH-CHAR-001 | Rider character | **Exported** | JP-RIDER-001 v001 seated rider blockout committed; isometric geometry preview generated; visual acceptance, rigging, animation, motorcycle fit, refinement, integration and mobile QA pending. |
-| BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
-| BATCH-BIKE-001 | Player motorcycle fleet | **Exported** | JP-BIKE-002–006 v001 committed as five named motorcycle blockouts; JP-BIKE-001 starter sportbike remains separately in review; fit, refinement, integration and mobile QA pending. |
-| BATCH-ZONE-001 | Marine Drive starter zone | **Exported** | ZN-MUM-001 v001 includes 8 modular coastal environment components; renderer integration, route tuning and mobile QA pending. |\n| BATCH-LAND-001 | Mumbai landmark architecture | **Exported** | JP-LAND-001A–E v001 committed: five named architectural blockouts; landmark detail, placement, collision, renderer integration and mobile QA pending. |
-| BATCH-VFX-001 | Weather and visual effects | Not started | Rain, smoke, boost, collision and lighting effects. |
+**Inventory checkpoint: 15 production batches recorded.** Exported means the source/runtime package is committed; it does not mean integrated or QA approved.
+
+| # | Batch ID | Batch | Status | Pack link | Remaining gate |
+|---:|---|---|---|---|---|
+| 01 | BATCH-UI-001 | UI and icons | **Exported** | [Open pack](../ui) | UI integration and mobile QA pending |
+| 02 | BATCH-ENV-001 | Road signs and markings | **Exported** | [Open pack](../environment/road-signs/JP-ENV-001-mumbai-road-signs-markings) | Sprite integration and mobile QA pending |
+| 03 | BATCH-DEL-001 | Delivery props | **Exported** | [Open pack](../missions/food-delivery/JP-MISS-002-delivery-props-kit) | Sprite integration and mobile QA pending |
+| 04 | BATCH-PROP-001 | Small roadside 3D props | **Exported** | [Open pack](../environment/street-props/JP-PROP-002-mumbai-street-props-kit) | Visual refinement, renderer integration and mobile QA pending |
+| 05 | BATCH-AUD-001 | Audio effects | **Exported** | [Open pack](../audio/JP-AUD-001-procedural-sfx) | Gameplay event wiring and listening QA pending |
+| 06 | BATCH-GEAR-001 | Helmets and rider accessories | **Exported** | [Open pack](../characters/gear/JP-GEAR-002-rider-equipment-kit) | Visual refinement, renderer integration and mobile QA pending |
+| 07 | BATCH-CHAR-001 | Main rider character | **Exported** | [Open pack](../characters/riders/JP-RIDER-001-main-rider) | Visual review, rigging and animation pending |
+| 08 | BATCH-VEH-001 | Mumbai traffic vehicles | **Exported** | [Open pack](../vehicles/traffic/JP-VEH-003-012-mumbai-traffic-vehicle-pack) | Visual refinement, renderer integration and mobile QA pending |
+| 09 | BATCH-BIKE-001 | Player motorcycle fleet | **Exported** | [Open pack](../vehicles/motorcycles/fleet/JP-BIKE-002-006-motorcycle-fleet-pack) | Starter bike review; fleet fit and mobile QA pending |
+| 10 | BATCH-ZONE-001 | Marine Drive starter zone | **Exported** | [Open pack](../world/india/mumbai/zones/ZN-MUM-001-marine-drive) | Zone integration, route/collision tuning and mobile QA pending |
+| 11 | BATCH-LAND-001 | Mumbai landmark architecture | **Exported** | [Open pack](../world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks) | Visual refinement, renderer integration and mobile QA pending |
+| 12 | BATCH-STREET-001 | Mumbai street-life kit | **Exported** | [Open pack](../world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit) | Visual refinement, renderer integration and mobile QA pending |
+| 13 | BATCH-ROAD-001 | Mumbai road infrastructure | **Exported** | [Open pack](../environment/road-infrastructure/JP-ROAD-001-mumbai-road-kit) | Visual refinement, renderer integration and mobile QA pending |
+| 14 | BATCH-TRAFFIC-001 | Mumbai traffic identity | **Exported** | [Open pack](../vehicles/traffic/JP-TRAFFIC-001-mumbai-traffic-identity-kit) | Visual refinement, renderer integration and mobile QA pending |
+| 15 | BATCH-FX-001 | Mumbai atmosphere effects | **Exported** | [Open pack](../effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit) | Visual refinement, renderer integration and mobile QA pending |
 
 ## BATCH-UI-001 — UI and icons
 
