@@ -16,7 +16,7 @@ Working branch: `chore/asset-library-foundation`
 
 | Batch ID | Batch | Status | Notes |
 |---|---|---|---|
-| BATCH-UI-001 | UI and icons | **In progress** | JP-UI-001 primary wordmark source created; remaining UI assets pending. |
+| BATCH-UI-001 | UI and icons | **In progress** | All 15 UI assets have v001 SVG exports; favicon integrated. Remaining UI integration and mobile QA pending. |
 | BATCH-ENV-001 | Road signs and markings | Not started | Signs, lane arrows, zebra crossings and road decals. |
 | BATCH-DEL-001 | Delivery props | Not started | Bag, parcels, pickup/drop-off and reward markers. |
 | BATCH-PROP-001 | Small roadside 3D props | Not started | Cones, barriers, bins, lights, benches and poles. |
@@ -30,27 +30,27 @@ Working branch: `chore/asset-library-foundation`
 
 ## BATCH-UI-001 — UI and icons
 
-**Status: In progress**
+**Status: In progress — asset exports complete; integration/QA pending**
 
 Planned asset list:
 
 | Asset ID | Asset | Target format | Status |
 |---|---|---|---|
-| JP-UI-001 | JP RIDER logo and app icon | SVG, PNG/WebP | Source created — wordmark SVG done; app icon pending |
-| JP-UI-002 | Game favicon | PNG/ICO | Not started |
-| JP-UI-003 | Main menu background | WebP | Not started |
-| JP-UI-004 | Settings icon | SVG | Not started |
-| JP-UI-005 | Garage icon | SVG | Not started |
-| JP-UI-006 | Delivery mission icon | SVG | Not started |
-| JP-UI-007 | Racing mission icon | SVG | Not started |
-| JP-UI-008 | Coins icon | SVG | Not started |
-| JP-UI-009 | Reward points icon | SVG | Not started |
-| JP-UI-010 | Map/navigation icons | SVG | Not started |
-| JP-UI-011 | Pause/play icons | SVG | Not started |
-| JP-UI-012 | Speedometer graphics | SVG | Not started |
-| JP-UI-013 | Fuel/boost indicators | SVG | Not started |
-| JP-UI-014 | Achievement badges | SVG | Not started |
-| JP-UI-015 | Loading screen graphics | SVG/WebP | Not started |
+| JP-UI-001 | JP RIDER logo and app icon | Exported | Source created — wordmark SVG done; app icon pending |
+| JP-UI-002 | Game favicon | Integrated | Not started |
+| JP-UI-003 | Main menu background | Exported | Not started |
+| JP-UI-004 | Settings icon | Exported | Not started |
+| JP-UI-005 | Garage icon | Exported | Not started |
+| JP-UI-006 | Delivery mission icon | Exported | Not started |
+| JP-UI-007 | Racing mission icon | Exported | Not started |
+| JP-UI-008 | Coins icon | Exported | Not started |
+| JP-UI-009 | Reward points icon | Exported | Not started |
+| JP-UI-010 | Map/navigation icons | Exported | Not started |
+| JP-UI-011 | Pause/play icons | Exported | Not started |
+| JP-UI-012 | Speedometer graphics | Exported | Not started |
+| JP-UI-013 | Fuel/boost indicators | Exported | Not started |
+| JP-UI-014 | Achievement badges | Exported | Not started |
+| JP-UI-015 | Loading screen graphics | Exported | Not started |
 
 ## Asset completion rules
 
