@@ -431,3 +431,14 @@ Pack manifest: `public/assets/environment/racing-barriers/JP-RACE-002-racing-saf
 | JP-RACE-003D | Starting grid floor markings | glTF 2.0 | Exported |
 
 Pack manifest: `public/assets/environment/racing-start-finish/JP-RACE-003-race-start-finish-kit/asset.json`. Four named meshes are packaged in one embedded glTF 2.0 file. Reuse JP-MISS-003A and JP-MISS-003B for existing 2D checkpoint/finish billboards. Grid markings may need a final decal/road-overlay treatment.
+## Mumbai Circuit runtime integration evidence
+
+The following reusable v001 packs are referenced by the Mumbai Circuit runtime loader in `public/mumbai-circuit/src/main.js`. Their export paths were checked in the repository tree. This confirms code wiring and file presence, not successful visual rendering on every browser/device.
+
+| Asset ID | Runtime file | Runtime status | Remaining QA |
+|---|---|---|---|
+| JP-STREET-001 | `world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit/exports/v001/mumbai-street-life-v001.gltf` | **Integrated — loader reference verified** | Placement, visual review and mobile QA |
+| JP-PROP-002 | `environment/street-props/JP-PROP-002-mumbai-street-props-kit/exports/v001/mumbai-street-props-v001.gltf` | **Integrated — loader reference verified** | Placement, visual refinement and mobile QA |
+| JP-LAND-001 | `world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks/exports/v001/mumbai-iconic-landmarks-v001.gltf` | **Integrated — loader reference verified** | Scale, placement, visual review and mobile QA |
+
+The CSV master inventory includes one pack-level row for each of these IDs in addition to any component-level rows. Do not upgrade these entries to `QA approved` until rendered in the game and checked on target mobile browsers.
