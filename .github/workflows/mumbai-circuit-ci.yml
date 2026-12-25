@@ -6,7 +6,9 @@ on:
     paths:
       - "public/mumbai-circuit/**"
       - "vite.mumbai.config.js"
-      - "package.json"\n      - "playwright.config.js"\n      - "tests/**"
+      - "package.json"
+      - "playwright.config.js"
+      - "tests/**"
       - ".github/workflows/mumbai-circuit-ci.yml"
   pull_request:
     branches: [main]
@@ -14,22 +16,29 @@ on:
       - "public/mumbai-circuit/**"
       - "vite.mumbai.config.js"
       - "package.json"
+      - "playwright.config.js"
+      - "tests/**"
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install dependencies
         run: npm install
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
       - name: Build Mumbai Circuit
         run: npm run build:mumbai
+      - name: Run browser regression suite
+        run: npm run test:mumbai
       - name: Verify built entry point and bundle
         run: |
           test -f dist/mumbai-circuit/index.html
