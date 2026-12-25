@@ -10,7 +10,7 @@
   "target_platform": "mobile-web",
   "quality_target": "balanced",
   "formats_planned": [
-    "blend (not yet available)",
+    "blend",
     "glb",
     "python source"
   ],
@@ -35,14 +35,16 @@
     "review_status": "original work"
   },
   "technical": {
-    "polygon_count": 2624,
-    "mesh_count": 52,
+    "polygon_count": 732,
+    "mesh_count": 21,
     "dimensions_m": [
-      0.9,
+      0.75,
       2.63,
-      1.395
+      1.266
     ],
-    "file_size_bytes": 53852,
+    "glb_file": "exports/v001/JP-BIKE-001_street-sportbike_v001.glb.gz",
+    "compressed_file_size_bytes": 5065,
+    "uncompressed_glb_file_size_bytes": 17616,
     "texture_resolution": null,
     "texture_format": null,
     "animations": [],
@@ -50,13 +52,13 @@
       "trimesh",
       "numpy"
     ],
-    "notes": "Procedural blockout model; untextured geometry with material colours. Needs visual review, UV/PBR texture work, and in-game scale/camera validation."
+    "notes": "Low-poly untextured geometry blockout with material colours. Compressed GLB must be decompressed before loading. Requires visual review, UV/PBR texture work, and in-game scale/camera validation."
   },
-  "design_notes": "Original fictional sportbike with JP red fairings, dark frame, metal components, windsreen, mirrors, exhaust and wheel details. Realistic-proportion blockout targeting balanced mobile-web performance. Not a branded replica.",
+  "design_notes": "Original fictional red sportbike with dark frame, metal engine and wheel details, windscreen, mirrors and exhaust. Realistic-proportion blockout targeting balanced mobile-web performance. Not a branded replica.",
   "previous_versions": [],
   "created_date": "2026-12-25",
   "formats_created": [
-    "glb",
+    "glb (gzip-compressed for repository storage)",
     "python source"
   ]
 }
