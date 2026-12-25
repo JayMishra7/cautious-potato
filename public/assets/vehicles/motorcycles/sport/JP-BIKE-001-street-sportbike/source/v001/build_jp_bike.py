@@ -8,7 +8,9 @@ import trimesh
 import numpy as np
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[2]
+ASSET_DIR = Path(__file__).resolve().parents[2]
+OUT = ASSET_DIR / "exports" / "v001"
+OUT.mkdir(parents=True, exist_ok=True)
 scene = trimesh.Scene()
 MAT = {
     "body": [190, 28, 34, 255], "dark": [24, 29, 35, 255],
