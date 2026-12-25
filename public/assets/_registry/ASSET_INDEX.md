@@ -242,3 +242,16 @@ Seven original traffic identity and roadside civic blockouts in one self-contain
 - JP-FX-001F — Atmosphere presets and particle helpers
 
 Five procedural GLSL fragments, five weather/time presets and JS helpers; texture-free and dependency-free. Renderer integration and mobile QA pending.
+
+
+## BATCH-MISS-001 — Mission gameplay props
+- JP-MISS-003A — Racing checkpoint gate
+- JP-MISS-003B — Race finish gate
+- JP-MISS-003C — Coin pickup token
+- JP-MISS-003D — Reward star token
+- JP-MISS-003E — Delivery timer marker
+- JP-MISS-003F — Combo streak emblem
+- JP-MISS-003G — Mission rank badge
+- JP-MISS-003H — Delivery streak marker
+
+Eight standalone SVG graphics for race checkpoints/finish, pickups and mission progression. Gates are 2D billboard concepts, not 3D meshes. Integration and mobile QA pending.
