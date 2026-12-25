@@ -1,6 +1,6 @@
 # JP RIDER — Master Asset Inventory
 
-Status values used across the library: `Planned`, `Review`, `Exported`, `Integrated`, `QA approved`, and `Deprecated`. Exported records have committed source/runtime files; integration and QA are tracked separately. The inventory includes 15 exported production batches plus pre-existing and planned records.
+Status values used across the library: `Planned`, `Review`, `Exported`, `Integrated`, `QA approved`, and `Deprecated`. Exported records have committed source/runtime files; integration and QA are tracked separately. The inventory includes 17 exported production batches plus pre-existing and planned records.
 
 ## Priority 0 — first playable asset batch
 
@@ -255,3 +255,13 @@ Five procedural GLSL fragments, five weather/time presets and JS helpers; textur
 - JP-MISS-003H — Delivery streak marker
 
 Eight standalone SVG graphics for race checkpoints/finish, pickups and mission progression. Gates are 2D billboard concepts, not 3D meshes. Integration and mobile QA pending.
+
+
+## BATCH-RACE-001 — Modular racing road kit
+- JP-RACE-001A — Left 90-degree road curve
+- JP-RACE-001B — Right 90-degree road curve
+- JP-RACE-001C — Chicane S-curve connector
+- JP-RACE-001D — 180-degree hairpin curve
+- JP-RACE-001E — Straight road transition connector
+
+Five original, texture-free road-surface blockout meshes in one self-contained glTF 2.0 package. Nominal road width 10 m; provisional dimensions only. Visual review, route assembly, alignment, collision setup, renderer integration and mobile QA pending.
