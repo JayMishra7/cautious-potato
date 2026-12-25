@@ -293,3 +293,25 @@ Pack: `public/assets/world/india/mumbai/street-details/JP-STREET-001-mumbai-stre
 The self-contained glTF contains seven named roots, 49 scene nodes, shared box geometry and 11 material variants. Generic signage only; no real business logos. Visual refinement, placement, collision, renderer integration and mobile QA remain pending.
 
 Preview: [Mumbai street-life kit v001](../world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit/preview/mumbai-street-life-v001.svg).
+
+
+## BATCH-ROAD-001 — Mumbai road infrastructure kit
+
+**Status: Exported — 8/8 road infrastructure blockouts complete; refinement/integration/QA pending**
+
+| Asset ID | Road component | Target format | Status |
+|---|---|---|---|
+| JP-ROAD-001A | Two-lane asphalt road segment | glTF 2.0 | Exported |
+| JP-ROAD-001B | Painted lane divider markings | glTF 2.0 | Exported |
+| JP-ROAD-001C | Zebra pedestrian crossing | glTF 2.0 | Exported |
+| JP-ROAD-001D | Raised speed breaker | glTF 2.0 | Exported |
+| JP-ROAD-001E | Traffic signal assembly | glTF 2.0 | Exported |
+| JP-ROAD-001F | Street lamp pole | glTF 2.0 | Exported |
+| JP-ROAD-001G | Roadside curb and drain module | glTF 2.0 | Exported |
+| JP-ROAD-001H | Concrete median divider | glTF 2.0 | Exported |
+
+Pack: `public/assets/environment/road-infrastructure/JP-ROAD-001-mumbai-road-kit/`.
+
+The self-contained glTF contains eight named roots, 65 scene nodes, shared box geometry and 10 material variants. Road dimensions are provisional game geometry, not engineering specifications. Road alignment, collision, visual refinement, renderer integration and mobile QA remain pending.
+
+Preview: [Mumbai road kit v001](../environment/road-infrastructure/JP-ROAD-001-mumbai-road-kit/preview/mumbai-road-kit-v001.svg).
