@@ -315,3 +315,24 @@ Pack: `public/assets/environment/road-infrastructure/JP-ROAD-001-mumbai-road-kit
 The self-contained glTF contains eight named roots, 65 scene nodes, shared box geometry and 10 material variants. Road dimensions are provisional game geometry, not engineering specifications. Road alignment, collision, visual refinement, renderer integration and mobile QA remain pending.
 
 Preview: [Mumbai road kit v001](../environment/road-infrastructure/JP-ROAD-001-mumbai-road-kit/preview/mumbai-road-kit-v001.svg).
+
+
+## BATCH-TRAFFIC-001 — Mumbai traffic identity kit
+
+**Status: Exported — 7/7 traffic identity blockouts complete; refinement/integration/QA pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| JP-TRAFFIC-001A | Mumbai black-and-yellow taxi | glTF 2.0 | Exported |
+| JP-TRAFFIC-001B | Mumbai auto-rickshaw | glTF 2.0 | Exported |
+| JP-TRAFFIC-001C | Red-band city bus identity variant | glTF 2.0 | Exported |
+| JP-TRAFFIC-001D | Traffic police roadside booth | glTF 2.0 | Exported |
+| JP-TRAFFIC-001E | Taxi stand signpost | glTF 2.0 | Exported |
+| JP-TRAFFIC-001F | Public parking signpost | glTF 2.0 | Exported |
+| JP-TRAFFIC-001G | Flexible roadside bollard | glTF 2.0 | Exported |
+
+Pack: `public/assets/vehicles/traffic/JP-TRAFFIC-001-mumbai-traffic-identity-kit/`.
+
+The self-contained glTF contains seven named roots, 55 scene nodes, shared box geometry and 10 material variants. Vehicle liveries and signage are generic original treatments; no official BEST, police, government or taxi-union marks are used. Vehicle proportions, wheel pivots, collisions, visual refinement, renderer integration and mobile QA remain pending.
+
+Preview: [Mumbai traffic identity v001](../vehicles/traffic/JP-TRAFFIC-001-mumbai-traffic-identity-kit/preview/mumbai-traffic-identity-v001.svg).
