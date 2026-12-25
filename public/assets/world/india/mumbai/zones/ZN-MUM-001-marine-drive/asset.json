@@ -1,0 +1,81 @@
+{
+  "batch_id": "BATCH-ZONE-001",
+  "asset_pack_id": "ZN-MUM-001",
+  "name": "Marine Drive Starter Zone Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "world/india/mumbai/zones",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "visual_direction": "realistic-inspired stylized low-poly coastal environment blockout",
+  "formats": [
+    "glTF 2.0",
+    "JSON zone layout"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false,
+    "real_world_reconstruction": false,
+    "review_status": "original generic geometry"
+  },
+  "technical": {
+    "components": 8,
+    "scene_nodes": 47,
+    "mesh_variants": 13,
+    "materials": 12,
+    "external_textures": 0,
+    "embedded_geometry": true,
+    "geometry_buffer_bytes": 456,
+    "animations": [],
+    "dependencies": []
+  },
+  "components": [
+    {
+      "asset_id": "ZN-MUM-001A",
+      "name": "Coastal road segment",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "ZN-MUM-001B",
+      "name": "Promenade paving module",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "ZN-MUM-001C",
+      "name": "Marine sea wall module",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "ZN-MUM-001D",
+      "name": "Promenade railing module",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "ZN-MUM-001E",
+      "name": "Coastal palm tree",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "ZN-MUM-001F",
+      "name": "Coastal planter and shrubs",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "ZN-MUM-001G",
+      "name": "Mumbai skyline block cluster",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "ZN-MUM-001H",
+      "name": "Arabian Sea water plane",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "Marine Drive-inspired fictional gameplay blockout; not an exact map or surveyed reconstruction.",
+    "Landmark-specific models are not included; generic skyline masses are placeholders.",
+    "Road dimensions, route bounds, spawn points, streaming cells, collision and mobile visibility budget need in-game tuning.",
+    "No external textures or licensed third-party assets are included."
+  ]
+}
