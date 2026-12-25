@@ -27,6 +27,8 @@ jobs:
           test -f public/index.html
           test -f public/styles.css
           test -f public/app.js
+          grep -Fq 'href="./styles.css"' public/index.html
+          grep -Fq 'src="./app.js"' public/index.html
           node --check public/app.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
