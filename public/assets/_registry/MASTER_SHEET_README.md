@@ -2,22 +2,22 @@
 
 Inventory snapshot: 25 December 2026  
 Repository: https://github.com/JayMishra7/cautious-potato  
-Branch: chore/asset-library-foundation (public branch; not yet merged into main)  
-Rows: 125 unique component records across 15 production batches, plus 78 file-register entries. Status snapshot: 117 Exported, 1 Review and 7 Planned. The JP-UI-001 wordmark and app icon are separate output files under one component ID; the app icon is listed in File Register, not as a duplicate component row.
+Canonical asset branch: chore/asset-library-foundation (public branch; not yet merged into main). The same registry snapshot is copied to feature/mumbai-circuit for the game feature review.  
+Inventory: 153 CSV records (150 existing records plus 3 runtime-pack records added on 25 December 2026), spanning 21 production/design batches. Status snapshot after reconciliation: 119 Exported, 22 Integrated, 2 Review and 10 Planned.
 
 ## How to use
 - Use the Direct public asset URL for loading assets from the public GitHub branch.
 - Use the GitHub file page to inspect source, history and file details.
 - SVG sprite/contact sheets are shared by multiple component rows. The sheet does not claim those symbols are separate standalone SVG files.
-- Auto-rickshaw, taxi, road kit, street furniture, delivery backpack and Marine Drive zone have manifests only; they are not exported game-ready models.
+- Some planned starter packs (including the auto-rickshaw, taxi, street furniture and delivery backpack) remain manifest-only; check each CSV status and manifest before treating it as a runtime export.
 - Exported means a runtime file exists, not that it is integrated or mobile QA-approved.
 - Branch raw URLs are publicly accessible because the repository is public. GitHub Pages still deploys from main, so these files are not yet part of the live game deployment.
 
 ## Batch register
-The downloadable Excel workbook includes a dedicated **Batch Register** sheet with links to all 15 batch folders, preview/representative files where available, and outstanding integration/QA gates. The repository [Asset Tracker](./ASSET_TRACKER.md) also lists all 15 batch folders.
+The repository [Asset Tracker](./ASSET_TRACKER.md) lists all 21 production/design batches, their current gates and runtime integration evidence. The CSV is the committed master inventory; no .xlsx workbook is currently present in this repository.
 
 ## Inventory CSV
-See [JP-RIDER Asset Inventory CSV](./JP_RIDER_ASSET_MASTER.csv).
+See [JP RIDER Asset Inventory CSV](./JP_RIDER_ASSET_MASTER.csv). It includes pack-level rows for the three Mumbai Circuit runtime-loaded assets.
 
 ## Registry references
 - [Asset tracker](./ASSET_TRACKER.md)
