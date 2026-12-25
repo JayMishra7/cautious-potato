@@ -71,7 +71,7 @@ function loadTracksideAsset(path,dist,side,scale=1){assetLoader.load(assetBase+p
 if(!E2E_MODE){
   loadTracksideAsset("world/india/mumbai/street-details/JP-STREET-001-mumbai-street-life-kit/exports/v001/mumbai-street-life-v001.gltf",42,-1,.55);
   loadTracksideAsset("environment/street-props/JP-PROP-002-mumbai-street-props-kit/exports/v001/mumbai-street-props-v001.gltf",TRACK_LENGTH*.28,1,.85);
-  loadTracksideAsset("world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks-v001.gltf",TRACK_LENGTH*.62,-1,.42);
+  loadTracksideAsset("world/india/mumbai/landmarks/JP-LAND-001-mumbai-iconic-landmarks/exports/v001/mumbai-iconic-landmarks-v001.gltf",TRACK_LENGTH*.62,-1,.42);
 }
 const sectors=["MAIN STRAIGHT","SWEEPING TURN","BACK STRAIGHT","CHICANE","HAIRPIN","FINAL APPROACH"],checkpoints=[0,.2083,.3333,.5417,.6667,.7917];
 const gate=new THREE.Group(),gateMat=mat("#b6a17d",.4,.65);for(const x of [-6,6]){const post=new THREE.Mesh(new THREE.BoxGeometry(.4,6,.4),gateMat);post.position.set(x,3,0);gate.add(post);}const beam=new THREE.Mesh(new THREE.BoxGeometry(12,.5,.5),gateMat);beam.position.y=6;gate.add(beam);const board=new THREE.Mesh(new THREE.BoxGeometry(4,1.2,.25),mat("#171e2a",.4,.5));board.position.set(0,5.5,.3);gate.add(board);const boardLine=new THREE.Mesh(new THREE.BoxGeometry(2.8,.08,.04),gold);boardLine.position.set(0,5.5,.46);gate.add(boardLine);const start=frameAt(0);gate.position.copy(start.p);gate.rotation.y=Math.atan2(start.tangent.x,start.tangent.z);scene.add(gate);
