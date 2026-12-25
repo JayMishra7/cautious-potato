@@ -1,0 +1,18 @@
+{
+  "id": "JP-UI-009",
+  "name": "Reward points icon",
+  "version": "v001",
+  "status": "Exported",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/rewards.svg",
+    "exports/v001/rewards.svg"
+  ],
+  "source": "Original JP RIDER vector artwork",
+  "license": "Original project asset; no third-party assets used",
+  "attribution": "None required",
+  "integration": "Pending",
+  "mobileQA": "Pending"
+}
