@@ -8,7 +8,7 @@ Working branch: `chore/asset-library-foundation`
 - `Not started` — listed and planned; no production work has begun.
 - `Concept created` — visual direction or concept approved.
 - `Source created` — editable source file exists in the asset folder.
-- `Exported` — optimized game-ready export exists.
+- `Exported` — the source/runtime package or export is committed and recorded. It may still be a blockout or shader snippet; integration, visual review and mobile QA are separate gates.
 - `Integrated` — loaded and used by the game.
 - `QA approved` — tested on target mobile browsers and approved.
 
