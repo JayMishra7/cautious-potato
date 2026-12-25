@@ -195,3 +195,15 @@ Eight original modular components exported in one self-contained low-poly glTF, 
 - JP-LAND-001E — Nariman Point skyline cluster
 
 Five original landmark-inspired architectural blockouts exported in one self-contained glTF. These are simplified interpretations, not exact replicas; detail refinement, placement and mobile QA pending.
+
+
+## BATCH-STREET-001 — Mumbai street life kit
+- JP-STREET-001A — Mumbai neighbourhood shopfront
+- JP-STREET-001B — City bus shelter
+- JP-STREET-001C — Local bus stop pole and sign
+- JP-STREET-001D — Street vendor handcart
+- JP-STREET-001E — Compact roadside chai stall
+- JP-STREET-001F — Street utility cabinet
+- JP-STREET-001G — Residential building entrance
+
+Seven original generic street-detail blockouts exported in one self-contained GLTF; placement, refinement and mobile QA pending.
