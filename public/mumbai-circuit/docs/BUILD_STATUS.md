@@ -2,7 +2,7 @@
 
 **Branch:** feature/mumbai-circuit  
 **Prototype version:** 0.2 short-circuit iteration
-**Automated QA:** Playwright desktop/mobile regression suite wired into GitHub Actions\n**Track target:** approximately 520 m, 10 m road width\n**Street dressing:** procedural Mumbai-inspired shopfronts, chai stalls, auto-rickshaws, black-yellow taxis, bus stop, streetlights, utility poles and cones  
+**Automated QA:** Playwright desktop/mobile regression suite wired into GitHub Actions (Ubuntu 24.04 runner)\n**Track target:** approximately 520 m, 10 m road width\n**Street dressing:** procedural Mumbai-inspired shopfronts, chai stalls, auto-rickshaws, black-yellow taxis, bus stop, streetlights, utility poles and cones  
 **Visual direction:** realistic motorcycle/environment, night lighting  
 **Latest build validation:** GitHub Actions CI passed on 2026-12-25.
 
