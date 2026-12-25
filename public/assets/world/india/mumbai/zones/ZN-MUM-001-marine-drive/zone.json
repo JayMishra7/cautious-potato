@@ -131,6 +131,58 @@
     "Keep shared vehicles and props in their global category folders; reference them here rather than duplicating them.",
     "Batch 010 exports a Marine Drive-inspired modular coastal blockout; route dimensions and camera tuning remain provisional.",
     "No exact landmark model or surveyed geography is included.",
-    "Batch 011 adds five original landmark-inspired architectural blockouts; these require visual refinement and placement review."
+    "Batch 011 adds five original landmark-inspired architectural blockouts; these require visual refinement and placement review.",
+    "Batch 012 adds seven original Mumbai street-life blockouts; sidewalk clearance, placement and mobile QA remain pending."
+  ],
+  "street_details": [
+    {
+      "asset_id": "JP-STREET-001A",
+      "name": "Mumbai neighbourhood shopfront",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001B",
+      "name": "City bus shelter",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001C",
+      "name": "Local bus stop pole and sign",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001D",
+      "name": "Street vendor handcart",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001E",
+      "name": "Compact roadside chai stall",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001F",
+      "name": "Street utility cabinet",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001G",
+      "name": "Residential building entrance",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    }
   ]
 }
