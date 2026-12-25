@@ -4,18 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kalesh Rider 3D</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="game-shell">
       <canvas id="game" aria-label="Kalesh Rider 3D bike racing game"></canvas>
+      <canvas id="wind" aria-hidden="true"></canvas>
 
       <header class="hud" id="hud">
         <div class="brand">
           <span>KALESH</span>
           <strong>RIDER</strong>
         </div>
-        <div class="race-stats">
+        <div class="hud-right">
+          <div class="race-stats">
           <div>
             <small>RACE</small>
             <strong id="distance">0 / 1200 m</strong>
@@ -24,6 +27,16 @@
             <small>SPEED</small>
             <strong><span id="speed">0</span> km/h</strong>
           </div>
+          <div>
+            <small>TIPS</small>
+            <strong id="tips">₹0</strong>
+          </div>
+          <div>
+            <small>COMBO</small>
+            <strong id="combo">x1</strong>
+          </div>
+          </div>
+          <button class="icon-button" id="muteButton" type="button" aria-label="Mute sound" title="Mute sound">🔊</button>
         </div>
       </header>
 
@@ -32,6 +45,7 @@
           <p class="kicker">INDIAN STREET RACE</p>
           <h1>KALESH<br /><span>RIDER</span></h1>
           <p class="tagline">गलत वाहन से टकराओ मत!</p>
+          <p class="best-run" id="bestStart">BEST DISTANCE 0 m · BEST TIPS ₹0</p>
           <button id="startButton" type="button">RACE START</button>
           <p class="controls">Controls: <b>← →</b> or <b>A D</b> &nbsp; <b>↑</b> / <b>W</b> Boost</p>
         </div>
@@ -42,15 +56,23 @@
           <div class="meme-face" id="memeFace">🤦</div>
           <h2 id="memeTitle">KALESH HO GAYA!</h2>
           <p id="memeText">सही वाहन चुनो भाई!</p>
+          <div class="score-summary">
+            <div><small>THIS RUN</small><strong id="finalScore">0 m · ₹0</strong></div>
+            <div><small>PERSONAL BEST</small><strong id="bestEnd">0 m · ₹0</strong></div>
+          </div>
           <button id="restartButton" type="button">PHIR SE TRY</button>
+          <button class="share-button" id="shareButton" type="button">CHALLENGE DOST</button>
         </div>
       </section>
 
       <div class="countdown" id="countdown" aria-live="polite" hidden></div>
+      <div class="reward-popup" id="rewardPopup" aria-live="polite" hidden></div>
+      <div class="toast" id="toast" role="status" hidden></div>
 
       <nav class="mobile-controls" aria-label="Mobile controls" hidden>
         <button id="leftControl" type="button" aria-label="Move left">←</button>
         <button id="boostControl" type="button" aria-label="Boost">BOOST</button>
+        <button id="hornControl" type="button" aria-label="Sound horn">HORN</button>
         <button id="rightControl" type="button" aria-label="Move right">→</button>
       </nav>
       <p class="webgl-error" id="webglError" role="alert" hidden>

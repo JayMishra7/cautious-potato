@@ -1,4 +1,6 @@
 const canvas = document.querySelector("#game");
+const windCanvas = document.querySelector("#wind");
+const windContext = windCanvas.getContext("2d");
 const startScreen = document.querySelector("#startScreen");
 const startButton = document.querySelector("#startButton");
 const restartButton = document.querySelector("#restartButton");
@@ -11,33 +13,226 @@ const mobileControls = document.querySelector(".mobile-controls");
 const webglError = document.querySelector("#webglError");
 const speedLabel = document.querySelector("#speed");
 const distanceLabel = document.querySelector("#distance");
+const tipsLabel = document.querySelector("#tips");
+const comboLabel = document.querySelector("#combo");
+const bestStart = document.querySelector("#bestStart");
+const finalScore = document.querySelector("#finalScore");
+const bestEnd = document.querySelector("#bestEnd");
+const rewardPopup = document.querySelector("#rewardPopup");
+const toast = document.querySelector("#toast");
+const muteButton = document.querySelector("#muteButton");
+const hornControl = document.querySelector("#hornControl");
+const shareButton = document.querySelector("#shareButton");
 const gl = canvas.getContext("webgl", {
-  alpha: false,
+  alpha: true,
   antialias: true,
   powerPreference: "high-performance"
 });
 
 const raceLength = 1200;
 const lanePositions = [-2.55, 0, 2.55];
+const bestDistanceKey = "kalesh-best-distance";
+const bestTipsKey = "kalesh-best-tips";
 const keys = new Set();
 const colors = new Map();
 let width = 0;
 let height = 0;
+let sceneDirty = true;
 let state = "menu";
 let lane = 1;
 let laneVisual = 0;
 let speed = 0;
 let distance = 0;
+let tips = 0;
+let combo = 1;
+let bestDistance = 0;
+let bestTips = 0;
 let roadScroll = 0;
 let boostTapUntil = 0;
+let bonusSpeedUntil = 0;
+let lastRewardAt = 0;
+let cameraFov = 65;
+let cameraLean = 0;
+let cameraPitch = 0;
+let wheelRotation = 0;
+let boostActive = false;
+let rewardTimer = 0;
+let toastTimer = 0;
+let countdownTimer = 0;
+let swipeGesture = null;
 let lastTime = 0;
 let lastHudUpdate = 0;
 let traffic = [];
+let orders = [];
 let program;
 let vertexBuffer;
+let staticVertexBuffer;
+let dynamicVertices = [];
+let dynamicVertexData = new Float32Array(0);
+let staticVertexCount = 0;
 let viewProjectionLocation;
 let positionLocation;
 let colorLocation;
+let cameraPositionLocation;
+let fogEnabledLocation;
+let fogColorLocation;
+let fogDensityLocation;
+
+class SoundEngine {
+  constructor() {
+    this.context = null;
+    this.master = null;
+    this.engine = null;
+    this.engineGain = null;
+    this.muted = false;
+  }
+
+  unlock() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) {
+      return;
+    }
+
+    try {
+      if (!this.context) {
+        this.context = new AudioContextClass();
+        this.master = this.context.createGain();
+        this.master.gain.value = this.muted ? 0 : 0.55;
+        this.master.connect(this.context.destination);
+
+        this.engine = this.context.createOscillator();
+        this.engine.type = "sawtooth";
+        this.engineGain = this.context.createGain();
+        this.engineGain.gain.value = 0.0001;
+        const filter = this.context.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 420;
+        this.engine.connect(filter);
+        filter.connect(this.engineGain);
+        this.engineGain.connect(this.master);
+        this.engine.start();
+      }
+      if (this.context.state === "suspended") {
+        this.context.resume().catch((error) => {
+          console.warn("Audio could not be resumed:", error);
+        });
+      }
+    } catch (error) {
+      console.warn("Web Audio is unavailable:", error);
+    }
+  }
+
+  setMuted(muted) {
+    this.muted = muted;
+    if (this.master && this.context) {
+      this.master.gain.setTargetAtTime(
+        muted ? 0 : 0.55,
+        this.context.currentTime,
+        0.03
+      );
+    }
+  }
+
+  update(engineSpeed, running) {
+    if (!this.context || !this.engine) {
+      return;
+    }
+    const now = this.context.currentTime;
+    this.engine.frequency.setTargetAtTime(54 + engineSpeed * 1.12, now, 0.08);
+    this.engineGain.gain.setTargetAtTime(running ? 0.12 : 0.0001, now, 0.12);
+  }
+
+  tone(startFrequency, endFrequency, duration, volume, type = "sine", delay = 0) {
+    if (!this.context || this.context.state !== "running") {
+      return;
+    }
+    const now = this.context.currentTime + delay;
+    const oscillator = this.context.createOscillator();
+    const gain = this.context.createGain();
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(startFrequency, now);
+    oscillator.frequency.exponentialRampToValueAtTime(Math.max(20, endFrequency), now + duration);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    oscillator.connect(gain);
+    gain.connect(this.master);
+    oscillator.addEventListener("ended", () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    }, { once: true });
+    oscillator.start(now);
+    oscillator.stop(now + duration + 0.02);
+  }
+
+  horn() {
+    this.tone(520, 420, 0.18, 0.12, "square");
+    this.tone(390, 320, 0.22, 0.1, "square", 0.12);
+  }
+
+  pickup() {
+    this.tone(700, 1100, 0.12, 0.12, "sine");
+    this.tone(1050, 1500, 0.2, 0.09, "sine", 0.09);
+  }
+
+  crash() {
+    this.tone(105, 32, 0.42, 0.22, "sawtooth");
+  }
+}
+
+const audio = new SoundEngine();
+
+function readBest(key) {
+  try {
+    return Math.max(0, Number.parseInt(localStorage.getItem(key) || "0", 10) || 0);
+  } catch (error) {
+    console.warn("Local score storage is unavailable:", error);
+    return 0;
+  }
+}
+
+function updateBestLabels() {
+  bestStart.textContent = `BEST DISTANCE ${bestDistance} m · BEST TIPS ₹${bestTips}`;
+  bestEnd.textContent = `${bestDistance} m · ₹${bestTips}`;
+}
+
+function saveBestScores() {
+  bestDistance = Math.max(bestDistance, Math.floor(distance));
+  bestTips = Math.max(bestTips, tips);
+  try {
+    localStorage.setItem(bestDistanceKey, String(bestDistance));
+    localStorage.setItem(bestTipsKey, String(bestTips));
+  } catch (error) {
+    console.warn("Could not save the local score:", error);
+  }
+  updateBestLabels();
+}
+
+bestDistance = readBest(bestDistanceKey);
+bestTips = readBest(bestTipsKey);
+updateBestLabels();
+
+function showToast(message) {
+  window.clearTimeout(toastTimer);
+  toast.textContent = message;
+  toast.hidden = false;
+  toastTimer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, 1700);
+}
+
+function showReward(message) {
+  window.clearTimeout(rewardTimer);
+  rewardPopup.textContent = message;
+  rewardPopup.hidden = false;
+  rewardPopup.classList.remove("show");
+  void rewardPopup.offsetWidth;
+  rewardPopup.classList.add("show");
+  rewardTimer = window.setTimeout(() => {
+    rewardPopup.classList.remove("show");
+    rewardPopup.hidden = true;
+  }, 1300);
+}
 
 function compileShader(type, source) {
   const shader = gl.createShader(type);
@@ -58,10 +253,20 @@ function initializeRenderer() {
       attribute vec3 aPosition;
       attribute vec3 aColor;
       uniform mat4 uViewProjection;
+      uniform vec3 uCameraPosition;
+      uniform float uFogDensity;
+      uniform float uFogEnabled;
       varying vec3 vColor;
+      varying float vFog;
       void main() {
         gl_Position = uViewProjection * vec4(aPosition, 1.0);
         vColor = aColor;
+        if (uFogEnabled > 0.5) {
+          float fogDepth = distance(aPosition, uCameraPosition);
+          vFog = 1.0 - exp(-uFogDensity * uFogDensity * fogDepth * fogDepth);
+        } else {
+          vFog = 0.0;
+        }
       }
     `
   );
@@ -70,8 +275,10 @@ function initializeRenderer() {
     `
       precision mediump float;
       varying vec3 vColor;
+      varying float vFog;
+      uniform vec3 uFogColor;
       void main() {
-        gl_FragColor = vec4(vColor, 1.0);
+        gl_FragColor = vec4(mix(vColor, uFogColor, clamp(vFog, 0.0, 1.0)), 1.0);
       }
     `
   );
@@ -87,11 +294,16 @@ function initializeRenderer() {
   positionLocation = gl.getAttribLocation(program, "aPosition");
   colorLocation = gl.getAttribLocation(program, "aColor");
   viewProjectionLocation = gl.getUniformLocation(program, "uViewProjection");
+  cameraPositionLocation = gl.getUniformLocation(program, "uCameraPosition");
+  fogEnabledLocation = gl.getUniformLocation(program, "uFogEnabled");
+  fogColorLocation = gl.getUniformLocation(program, "uFogColor");
+  fogDensityLocation = gl.getUniformLocation(program, "uFogDensity");
   vertexBuffer = gl.createBuffer();
+  staticVertexBuffer = gl.createBuffer();
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
   gl.disable(gl.CULL_FACE);
-  gl.clearColor(0.44, 0.72, 0.9, 1);
+  gl.clearColor(0, 0, 0, 0);
 }
 
 let rendererReady = false;
@@ -115,14 +327,18 @@ function resize() {
     return;
   }
 
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
   const drawingWidth = Math.floor(width * pixelRatio);
   const drawingHeight = Math.floor(height * pixelRatio);
   if (canvas.width !== drawingWidth || canvas.height !== drawingHeight) {
     canvas.width = drawingWidth;
     canvas.height = drawingHeight;
+    sceneDirty = true;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    windCanvas.width = drawingWidth;
+    windCanvas.height = drawingHeight;
+    windContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   }
-  gl.viewport(0, 0, canvas.width, canvas.height);
 }
 
 window.addEventListener("resize", resize);
@@ -133,28 +349,63 @@ function mod(value, divisor) {
 }
 
 function resetRace() {
+  if (swipeGesture) {
+    window.clearTimeout(swipeGesture.boostTimer);
+    swipeGesture = null;
+  }
   keys.clear();
   lane = 1;
   laneVisual = 0;
   speed = 0;
   distance = 0;
+  tips = 0;
+  combo = 1;
   roadScroll = 0;
   boostTapUntil = 0;
+  bonusSpeedUntil = 0;
+  lastRewardAt = 0;
+  cameraFov = 65;
+  cameraLean = 0;
+  cameraPitch = 0;
+  wheelRotation = 0;
+  boostActive = false;
   lastHudUpdate = 0;
+  window.clearTimeout(rewardTimer);
+  rewardPopup.hidden = true;
+  rewardPopup.classList.remove("show");
+  window.clearTimeout(toastTimer);
+  toast.hidden = true;
   traffic = [];
+  orders = [];
 
   const lanes = [0, 2, 1, 2, 0, 1, 0, 2, 1, 0, 2, 1];
-  const types = ["auto", "truck", "barricade", "bike"];
+  const types = ["auto", "truck", "barricade", "bike", "pothole"];
   for (let index = 0; index < lanes.length; index += 1) {
+    const kind = types[index % types.length];
     traffic.push({
       lane: lanes[index],
       z: -82 - index * 58,
-      kind: types[index % types.length],
+      previousZ: -82 - index * 58,
+      kind,
+      width: kind === "truck" || kind === "barricade" ? 1.95 : kind === "pothole" ? 1.25 : kind === "auto" ? 1.55 : 1.05,
+      nearMissed: false,
       colorIndex: index % 4
     });
   }
+
+  const orderLanes = [1, 0, 2, 1, 2, 0];
+  for (let index = 0; index < orderLanes.length; index += 1) {
+    orders.push({
+      lane: orderLanes[index],
+      z: -125 - index * 185,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+
   speedLabel.textContent = "0";
   distanceLabel.textContent = `0 / ${raceLength} m`;
+  tipsLabel.textContent = "₹0";
+  comboLabel.textContent = "x1";
 }
 
 function startRace() {
@@ -163,6 +414,8 @@ function startRace() {
   }
 
   resetRace();
+  window.clearInterval(countdownTimer);
+  sceneDirty = true;
   state = "countdown";
   startScreen.hidden = true;
   memeOverlay.hidden = true;
@@ -174,10 +427,10 @@ function startRace() {
   let index = 0;
   countdown.textContent = sequence[index];
   countdown.classList.add("show");
-  const timer = window.setInterval(() => {
+  countdownTimer = window.setInterval(() => {
     index += 1;
     if (index === sequence.length) {
-      window.clearInterval(timer);
+      window.clearInterval(countdownTimer);
       countdown.classList.remove("show");
       countdown.hidden = true;
       state = "racing";
@@ -196,18 +449,36 @@ function finishRace(kind) {
   }
 
   state = kind;
+  sceneDirty = true;
+  boostActive = false;
+  windContext.clearRect(0, 0, width, height);
+  window.clearInterval(countdownTimer);
+  if (swipeGesture) {
+    window.clearTimeout(swipeGesture.boostTimer);
+    swipeGesture = null;
+  }
+  keys.clear();
   mobileControls.hidden = true;
   countdown.hidden = true;
+  window.clearTimeout(rewardTimer);
+  rewardPopup.hidden = true;
+  rewardPopup.classList.remove("show");
+  audio.update(speed, false);
+  if (kind === "crashed") {
+    audio.crash();
+  }
+  saveBestScores();
+  finalScore.textContent = `${Math.floor(distance)} m · ₹${tips}`;
   if (kind === "crashed") {
     const memes = [
-      ["🤦", "KALESH HO GAYA!", "गलत वाहन से टक्कर! अगली बार ध्यान से भाई।"],
-      ["🤪", "BEZZATI CONFIRMED!", "सड़क रेसिंग ट्रैक नहीं है, भाई!"],
-      ["😭", "DELIVERY CANCEL!", "ऑटो वाले भैया से टकरा गए!"]
+      ["🤦", "गलत वाहन से टक्कर! अगली बार ध्यान से भाई।"],
+      ["🤪", "सड़क रेसिंग ट्रैक नहीं है, भाई!"],
+      ["😭", "ऑटो वाले भैया से टकरा गए!"]
     ];
     const meme = memes[Math.floor(Math.random() * memes.length)];
     memeFace.textContent = meme[0];
-    memeTitle.textContent = meme[1];
-    memeText.textContent = meme[2];
+    memeTitle.textContent = "KALESH HO GAYA!";
+    memeText.textContent = meme[1];
   } else {
     memeFace.textContent = "🏆";
     memeTitle.textContent = "VICTORY MEME!";
@@ -225,12 +496,66 @@ function changeLane(direction) {
   lane = Math.max(0, Math.min(2, lane + direction));
 }
 
-startButton.addEventListener("click", startRace);
-restartButton.addEventListener("click", startRace);
+function horn() {
+  if (state === "racing") {
+    audio.horn();
+  }
+}
+
+function onLaneButton(button, direction) {
+  button.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    changeLane(direction);
+  });
+  button.addEventListener("click", (event) => {
+    if (event.detail === 0) {
+      changeLane(direction);
+    }
+  });
+}
+
+function onCanvasPointerDown(event) {
+  if (state !== "racing" || event.isPrimary === false) {
+    return;
+  }
+  event.preventDefault();
+  swipeGesture = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    boostTimer: window.setTimeout(() => keys.add("boost"), 320)
+  };
+}
+
+function onCanvasPointerUp(event) {
+  if (!swipeGesture || swipeGesture.id !== event.pointerId) {
+    return;
+  }
+  event.preventDefault();
+  window.clearTimeout(swipeGesture.boostTimer);
+  const deltaX = event.clientX - swipeGesture.x;
+  const deltaY = event.clientY - swipeGesture.y;
+  if (Math.abs(deltaX) > 44 && Math.abs(deltaX) > Math.abs(deltaY)) {
+    changeLane(deltaX < 0 ? -1 : 1);
+  }
+  if (deltaY < -44 || keys.has("boost")) {
+    boostTapUntil = performance.now() + 800;
+  }
+  keys.delete("boost");
+  swipeGesture = null;
+}
+
+function unlockAndStartRace() {
+  audio.unlock();
+  startRace();
+}
+
+startButton.addEventListener("click", unlockAndStartRace);
+restartButton.addEventListener("click", unlockAndStartRace);
 
 window.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
-  if (["arrowleft", "arrowright", "arrowup", "a", "d", "w"].includes(key)) {
+  if (["arrowleft", "arrowright", "arrowup", "a", "d", "w", "h"].includes(key)) {
     event.preventDefault();
   }
   if ((key === "arrowleft" || key === "a") && !event.repeat) {
@@ -239,6 +564,8 @@ window.addEventListener("keydown", (event) => {
     changeLane(1);
   } else if (key === "arrowup" || key === "w") {
     keys.add("boost");
+  } else if (key === "h" && !event.repeat) {
+    horn();
   }
 });
 
@@ -248,8 +575,11 @@ window.addEventListener("keyup", (event) => {
   }
 });
 
-document.querySelector("#leftControl").addEventListener("click", () => changeLane(-1));
-document.querySelector("#rightControl").addEventListener("click", () => changeLane(1));
+onLaneButton(document.querySelector("#leftControl"), -1);
+onLaneButton(document.querySelector("#rightControl"), 1);
+canvas.addEventListener("pointerdown", onCanvasPointerDown);
+window.addEventListener("pointerup", onCanvasPointerUp);
+window.addEventListener("pointercancel", onCanvasPointerUp);
 
 const boostControl = document.querySelector("#boostControl");
 boostControl.addEventListener("pointerdown", (event) => {
@@ -257,10 +587,52 @@ boostControl.addEventListener("pointerdown", (event) => {
   keys.add("boost");
 });
 for (const eventName of ["pointerup", "pointercancel", "pointerleave"]) {
-  boostControl.addEventListener(eventName, () => keys.delete("boost"));
+  boostControl.addEventListener(eventName, (event) => {
+    event.preventDefault();
+    keys.delete("boost");
+  });
 }
 boostControl.addEventListener("click", () => {
   boostTapUntil = performance.now() + 700;
+});
+
+hornControl.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  horn();
+});
+hornControl.addEventListener("click", (event) => {
+  if (event.detail === 0) {
+    horn();
+  }
+});
+
+muteButton.addEventListener("click", () => {
+  audio.setMuted(!audio.muted);
+  muteButton.textContent = audio.muted ? "🔇" : "🔊";
+  muteButton.setAttribute("aria-label", audio.muted ? "Unmute sound" : "Mute sound");
+  muteButton.title = audio.muted ? "Unmute sound" : "Mute sound";
+});
+
+shareButton.addEventListener("click", async () => {
+  const summary = `I raced ${Math.floor(distance)} m and earned ₹${tips} in Kalesh Rider! Best: ${bestDistance} m, ₹${bestTips}. Can you beat me? ${window.location.href}`;
+  try {
+    if (!navigator.clipboard || !window.isSecureContext) {
+      throw new Error("Clipboard API is unavailable.");
+    }
+    await navigator.clipboard.writeText(summary);
+    showToast("Copied!");
+  } catch (error) {
+    const field = document.createElement("textarea");
+    field.value = summary;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    field.remove();
+    showToast(copied ? "Copied!" : "Copy not available in this browser");
+  }
 });
 
 function colorFor(hex, shade = 1) {
@@ -329,6 +701,47 @@ function addDisc(vertices, x, y, z, radius, color) {
   }
 }
 
+function addGroundOval(vertices, x, z, width, depth, color, y = 0.018) {
+  const center = [x, y, z];
+  const slices = 18;
+  for (let index = 0; index < slices; index += 1) {
+    const first = index * Math.PI * 2 / slices;
+    const second = (index + 1) * Math.PI * 2 / slices;
+    addTriangle(
+      vertices,
+      center,
+      [x + Math.cos(first) * width / 2, y, z + Math.sin(first) * depth / 2],
+      [x + Math.cos(second) * width / 2, y, z + Math.sin(second) * depth / 2],
+      color,
+      index % 2 === 0 ? 1 : 0.9
+    );
+  }
+}
+
+function addSoftShadow(vertices, x, z, width, depth) {
+  addGroundOval(vertices, x + 0.28, z + 0.22, width * 1.12, depth * 1.1, "#59534a", 0.008);
+  addGroundOval(vertices, x + 0.16, z + 0.13, width * 0.78, depth * 0.82, "#353333", 0.014);
+}
+
+function addWheel(vertices, x, y, z, radius, angle) {
+  addDisc(vertices, x, y, z, radius, "#171a20");
+  addDisc(vertices, x, y, z + 0.012, radius * 0.22, "#aeb0a9");
+  for (let spoke = 0; spoke < 4; spoke += 1) {
+    const direction = angle + spoke * Math.PI / 2;
+    const perpendicular = direction + Math.PI / 2;
+    const inner = radius * 0.2;
+    const outer = radius * 0.77;
+    const halfWidth = radius * 0.035;
+    const points = [
+      [x + Math.cos(direction) * inner + Math.cos(perpendicular) * halfWidth, y + Math.sin(direction) * inner + Math.sin(perpendicular) * halfWidth, z + 0.02],
+      [x + Math.cos(direction) * outer + Math.cos(perpendicular) * halfWidth, y + Math.sin(direction) * outer + Math.sin(perpendicular) * halfWidth, z + 0.02],
+      [x + Math.cos(direction) * outer - Math.cos(perpendicular) * halfWidth, y + Math.sin(direction) * outer - Math.sin(perpendicular) * halfWidth, z + 0.02],
+      [x + Math.cos(direction) * inner - Math.cos(perpendicular) * halfWidth, y + Math.sin(direction) * inner - Math.sin(perpendicular) * halfWidth, z + 0.02]
+    ];
+    addQuad(vertices, points[0], points[1], points[2], points[3], "#c7c8c1", 0.9);
+  }
+}
+
 function addOctahedron(vertices, x, y, z, radius, color) {
   const top = [x, y + radius, z];
   const bottom = [x, y - radius, z];
@@ -345,16 +758,24 @@ function addOctahedron(vertices, x, y, z, radius, color) {
 
 function addScooter(vertices, x, z, player = false) {
   const bodyColor = player ? "#e63e43" : "#f0b72c";
-  addDisc(vertices, x, 0.38, z + 0.72, 0.37, "#171a20");
-  addDisc(vertices, x, 0.38, z + 0.72, 0.15, "#68717a");
-  addDisc(vertices, x, 0.38, z - 0.74, 0.34, "#171a20");
-  addDisc(vertices, x, 0.38, z - 0.74, 0.13, "#68717a");
+  if (!player) {
+    addSoftShadow(vertices, x, z, 1.25, 2.5);
+  }
+  addWheel(vertices, x, 0.38, z + 0.72, 0.37, wheelRotation);
+  addWheel(vertices, x, 0.38, z - 0.74, 0.34, wheelRotation);
   addBox(vertices, x, 0.78, z + 0.05, 0.72, 0.48, 1.38, bodyColor);
   addBox(vertices, x, 0.52, z - 0.05, 0.94, 0.13, 1.3, "#252a31");
   addBox(vertices, x, 1.27, z - 0.06, 0.56, 0.72, 0.48, "#22374d");
   addBox(vertices, x, 1.72, z - 0.1, 0.76, 0.12, 0.48, "#191d24");
   addOctahedron(vertices, x, 1.9, z - 0.12, 0.34, player ? "#f5be89" : "#dba97b");
   addOctahedron(vertices, x, 2.2, z - 0.13, 0.38, player ? "#ffcf33" : "#ec494e");
+  if (player) {
+    addBox(vertices, x, 1.49, z + 0.45, 0.72, 0.78, 0.52, "#d84630");
+    addBox(vertices, x, 1.49, z + 0.73, 0.53, 0.26, 0.06, "#f3d9a0");
+    addBox(vertices, x, 1.49, z + 0.77, 0.1, 0.12, 0.03, "#e14837");
+    addBox(vertices, x, 0.92, z + 1.44, 0.42, 0.18, 0.08, "#ff372f");
+    addBox(vertices, x, 0.92, z + 1.49, 0.62, 0.3, 0.04, "#ff6247");
+  }
   addBox(vertices, x - 0.43, 0.93, z + 0.02, 0.12, 0.12, 0.12, "#f8f0ce");
   addBox(vertices, x + 0.43, 0.93, z + 0.02, 0.12, 0.12, 0.12, "#f8f0ce");
 }
@@ -366,45 +787,85 @@ function addTrafficVehicle(vertices, vehicle) {
   if (vehicle.kind === "bike") {
     addScooter(vertices, x, z, false);
   } else if (vehicle.kind === "truck") {
-    addBox(vertices, x, 1.1, z, 1.9, 1.9, 3.15, "#567d62");
-    addBox(vertices, x, 2.15, z - 0.5, 1.72, 1.0, 1.25, "#8eb3ac");
-    addBox(vertices, x, 1.55, z + 1.59, 1.55, 0.62, 0.08, "#60727a");
-    addBox(vertices, x - 0.65, 0.4, z + 1.35, 0.38, 0.56, 0.2, "#1b2027");
-    addBox(vertices, x + 0.65, 0.4, z + 1.35, 0.38, 0.56, 0.2, "#1b2027");
-    addBox(vertices, x - 0.65, 0.94, z + 1.66, 0.2, 0.17, 0.08, "#ef5550");
-    addBox(vertices, x + 0.65, 0.94, z + 1.66, 0.2, 0.17, 0.08, "#ef5550");
+    addSoftShadow(vertices, x, z, 2.7, 4.2);
+    addBox(vertices, x, 1.55, z - 0.45, 2.0, 2.1, 2.3, ["#487e91", "#bc5146", "#75954b", "#9b6aaf"][vehicle.colorIndex]);
+    addBox(vertices, x, 1.82, z - 0.47, 1.84, 0.34, 2.33, "#f2bd44");
+    addBox(vertices, x, 2.09, z - 0.47, 1.78, 0.2, 2.33, "#e8d8aa");
+    addBox(vertices, x, 0.91, z + 0.87, 1.98, 1.06, 0.9, "#df6339");
+    addBox(vertices, x, 1.22, z + 1.34, 1.7, 0.36, 0.08, "#86bdc6");
+    addBox(vertices, x, 0.48, z + 1.38, 1.88, 0.16, 0.1, "#f4d74a");
+    for (const axle of [-1.15, 0, 1.15]) {
+      addWheel(vertices, x - 0.92, 0.42, z + axle, 0.34, wheelRotation);
+      addWheel(vertices, x + 0.92, 0.42, z + axle, 0.34, wheelRotation);
+    }
+    addBox(vertices, x - 0.7, 0.93, z + 1.86, 0.19, 0.22, 0.08, "#ff493e");
+    addBox(vertices, x + 0.7, 0.93, z + 1.86, 0.19, 0.22, 0.08, "#ff493e");
   } else if (vehicle.kind === "barricade") {
-    addBox(vertices, x, 0.42, z, 1.95, 0.76, 0.5, "#f6bd35");
-    for (let stripe = -1; stripe <= 1; stripe += 1) {
-      addBox(vertices, x + stripe * 0.61, 0.43, z + 0.27, 0.21, 0.78, 0.08, "#252a31");
+    addSoftShadow(vertices, x, z, 2.4, 1.25);
+    addBox(vertices, x, 0.45, z, 1.95, 0.78, 0.5, "#f5efe1");
+    for (let stripe = -2; stripe <= 2; stripe += 1) {
+      addBox(vertices, x + stripe * 0.38, 0.45, z + 0.27, 0.19, 0.78, 0.08, "#df443d");
     }
     addBox(vertices, x - 0.68, 0.09, z, 0.18, 0.18, 0.76, "#252a31");
     addBox(vertices, x + 0.68, 0.09, z, 0.18, 0.18, 0.76, "#252a31");
+  } else if (vehicle.kind === "pothole") {
+    addGroundOval(vertices, x, z, 1.35, 0.9, "#17191b", 0.026);
+    addGroundOval(vertices, x, z, 0.82, 0.53, "#292a29", 0.03);
   } else {
-    addBox(vertices, x, 0.76, z, 1.52, 1.13, 2.12, "#e5a92e");
-    addBox(vertices, x, 1.35, z - 0.16, 1.08, 0.62, 1.04, "#354c5b");
-    addBox(vertices, x - 0.53, 0.36, z + 0.75, 0.32, 0.42, 0.2, "#1b2027");
-    addBox(vertices, x + 0.53, 0.36, z + 0.75, 0.32, 0.42, 0.2, "#1b2027");
-    addBox(vertices, x - 0.53, 0.72, z + 1.09, 0.16, 0.15, 0.08, "#ef5550");
-    addBox(vertices, x + 0.53, 0.72, z + 1.09, 0.16, 0.15, 0.08, "#ef5550");
+    addSoftShadow(vertices, x, z, 2.15, 3.1);
+    addWheel(vertices, x, 0.36, z - 0.78, 0.31, wheelRotation);
+    addWheel(vertices, x - 0.63, 0.36, z + 0.65, 0.29, wheelRotation);
+    addWheel(vertices, x + 0.63, 0.36, z + 0.65, 0.29, wheelRotation);
+    addBox(vertices, x, 0.71, z + 0.15, 1.65, 0.68, 1.5, "#161a1d");
+    addBox(vertices, x, 1.25, z + 0.1, 1.18, 0.86, 1.06, "#f2bf37");
+    addBox(vertices, x - 0.48, 1.34, z - 0.34, 0.19, 0.62, 0.7, "#17191b");
+    addBox(vertices, x + 0.48, 1.34, z - 0.34, 0.19, 0.62, 0.7, "#17191b");
+    addBox(vertices, x, 1.78, z - 0.38, 1.48, 0.2, 1.42, "#17191b");
+    addBox(vertices, x - 0.56, 0.7, z + 0.91, 0.18, 0.24, 0.08, "#ff5145");
+    addBox(vertices, x + 0.56, 0.7, z + 0.91, 0.18, 0.24, 0.08, "#ff5145");
+    addBox(vertices, x, 0.91, z - 0.72, 0.24, 0.2, 0.08, "#fff4be");
+    addQuad(
+      vertices,
+      [x - 0.58, 1.47, z + 0.56],
+      [x - 0.53, 1.98, z + 0.06],
+      [x - 0.53, 1.98, z - 0.46],
+      [x - 0.58, 1.47, z - 0.45],
+      "#292b2c"
+    );
+    addQuad(
+      vertices,
+      [x + 0.58, 1.47, z + 0.56],
+      [x + 0.53, 1.98, z + 0.06],
+      [x + 0.53, 1.98, z - 0.46],
+      [x + 0.58, 1.47, z - 0.45],
+      "#292b2c"
+    );
   }
 }
 
-function addStreet(vertices) {
+function addOrderPickup(vertices, order, now) {
+  const x = lanePositions[order.lane];
+  const bob = Math.sin(now * 0.004 + order.phase) * 0.12;
+  const y = 0.83 + bob;
+  addGroundOval(vertices, x, order.z, 1.25, 1.4, "#b78229", 0.024);
+  addDisc(vertices, x, y + 0.16, order.z - 0.4, 0.74, "#f7cd50");
+  addBox(vertices, x, y, order.z, 0.88, 0.76, 0.88, "#f4b829");
+  addBox(vertices, x, y, order.z + 0.46, 0.17, 0.78, 0.04, "#fff1b5");
+  addBox(vertices, x, y + 0.39, order.z, 0.94, 0.11, 0.94, "#ffe47c");
+  addOctahedron(vertices, x, y + 0.76, order.z, 0.2, "#fff3b2");
+}
+
+function addFixedStreet(vertices) {
   addBox(vertices, 0, -0.2, -55, 8.2, 0.4, 130, "#34383e");
   addBox(vertices, -9.4, -0.31, -55, 10.0, 0.18, 130, "#68754a");
   addBox(vertices, 9.4, -0.31, -55, 10.0, 0.18, 130, "#68754a");
+  addBox(vertices, -4.32, 0.04, -55, 0.45, 0.2, 130, "#b9aa88");
+  addBox(vertices, 4.32, 0.04, -55, 0.45, 0.2, 130, "#b9aa88");
   addBox(vertices, -4.08, 0.025, -55, 0.17, 0.05, 130, "#f6cf43");
   addBox(vertices, 4.08, 0.025, -55, 0.17, 0.05, 130, "#f6cf43");
 
-  for (let dash = 0; dash < 10; dash += 1) {
-    const z = -108 + mod(dash * 12 + roadScroll, 120);
-    addBox(vertices, -1.36, 0.018, z, 0.08, 0.035, 5.2, "#e8e6d9");
-    addBox(vertices, 1.36, 0.018, z, 0.08, 0.035, 5.2, "#e8e6d9");
-  }
-
   for (let building = 0; building < 9; building += 1) {
-    const z = -105 + mod(building * 18 + roadScroll * 0.46, 115);
+    const z = -105 + building * 14;
     const buildingHeight = 3.8 + building % 3 * 0.65;
     for (const side of [-1, 1]) {
       const x = side * (6.25 + building % 2 * 0.65);
@@ -416,11 +877,45 @@ function addStreet(vertices) {
         addBox(vertices, x + 0.63, 1.25 + floor * 1.65, z + 2.43, 0.55, 0.68, 0.08, "#526a71");
       }
       addBox(vertices, x, 0.38, z + 2.47, 1.5, 0.38, 0.12, "#dd493e");
+      addBox(vertices, x, 2.34, z + 2.49, 2.9, 0.27, 0.72, "#292a2c");
+      const awningColors = ["#e8493f", "#f0c24a", "#edeee1", "#42a890", "#e8493f"];
+      for (let stripe = 0; stripe < awningColors.length; stripe += 1) {
+        addBox(vertices, x - 1.16 + stripe * 0.58, 2.2, z + 2.88, 0.58, 0.17, 0.22, awningColors[stripe]);
+      }
+
+      if (building % 2 === 0) {
+        const lampX = side * 5.15;
+        addSoftShadow(vertices, lampX, z, 0.8, 1.4);
+        addBox(vertices, lampX, 1.9, z, 0.1, 3.8, 0.1, "#3b3b39");
+        addBox(vertices, lampX - side * 0.36, 3.75, z, 0.75, 0.1, 0.1, "#3b3b39");
+        addBox(vertices, lampX - side * 0.66, 3.68, z, 0.25, 0.18, 0.28, "#ffd174");
+        const treeX = side * 8.15;
+        addSoftShadow(vertices, treeX, z - 5, 2.4, 3.2);
+        addBox(vertices, treeX, 1.15, z - 5, 0.34, 2.3, 0.38, "#745039");
+        addOctahedron(vertices, treeX, 3.0, z - 5, 1.05, "#527b49");
+        addOctahedron(vertices, treeX - 0.5, 2.72, z - 5.08, 0.62, "#648d50");
+        addOctahedron(vertices, treeX + 0.48, 2.8, z - 4.93, 0.66, "#63874c");
+      }
     }
   }
+}
 
+function addMovingStreet(vertices, now) {
+  for (let dash = 0; dash < 10; dash += 1) {
+    const z = -108 + mod(dash * 12 + roadScroll, 120);
+    addBox(vertices, -1.36, 0.018, z, 0.08, 0.035, 5.2, "#e8e6d9");
+    addBox(vertices, 1.36, 0.018, z, 0.08, 0.035, 5.2, "#e8e6d9");
+  }
+
+  for (const order of orders) {
+    if (order.z > -140 && order.z < 12) {
+      addOrderPickup(vertices, order, now);
+    }
+  }
   for (const vehicle of traffic) {
-    addTrafficVehicle(vertices, vehicle);
+    if (vehicle.z > -145 && vehicle.z < 12) {
+      addTrafficVehicle(vertices, vehicle);
+    }
   }
 }
 
@@ -481,56 +976,211 @@ function multiplyMatrices(a, b) {
   return result;
 }
 
-function render() {
+function buildStaticStreet() {
+  const vertices = [];
+  addFixedStreet(vertices);
+  const fogDensity = 0.022;
+  const fogColor = [0.96, 0.59, 0.4];
+  for (let index = 0; index < vertices.length; index += 6) {
+    const dx = vertices[index] - 0;
+    const dy = vertices[index + 1] - 5.2;
+    const dz = vertices[index + 2] - 10;
+    const fog = 1 - Math.exp(-fogDensity * fogDensity * (dx * dx + dy * dy + dz * dz));
+    for (let channel = 0; channel < 3; channel += 1) {
+      vertices[index + 3 + channel] += (fogColor[channel] - vertices[index + 3 + channel]) * fog;
+    }
+  }
+  staticVertexCount = vertices.length / 6;
+  gl.bindBuffer(gl.ARRAY_BUFFER, staticVertexBuffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+}
+
+function addPlayerScooter(vertices, x, z) {
+  addSoftShadow(vertices, x, z, 1.45, 3.0);
+  const start = vertices.length;
+  addScooter(vertices, 0, z, true);
+
+  const cosLean = Math.cos(cameraLean);
+  const sinLean = Math.sin(cameraLean);
+  const cosPitch = Math.cos(cameraPitch);
+  const sinPitch = Math.sin(cameraPitch);
+  const pivotY = 1.05;
+  for (let index = start; index < vertices.length; index += 6) {
+    const localX = vertices[index];
+    const localY = vertices[index + 1] - pivotY;
+    const localZ = vertices[index + 2] - z;
+    const pitchedY = localY * cosPitch - localZ * sinPitch;
+    const pitchedZ = localY * sinPitch + localZ * cosPitch;
+    vertices[index] = x + localX * cosLean - pitchedY * sinLean;
+    vertices[index + 1] = pivotY + localX * sinLean + pitchedY * cosLean;
+    vertices[index + 2] = z + pitchedZ;
+  }
+}
+
+function drawWind(now) {
+  windContext.clearRect(0, 0, width, height);
+  if (!boostActive) {
+    return;
+  }
+
+  windContext.lineCap = "round";
+  for (let index = 0; index < 24; index += 1) {
+    const phase = mod(now * (0.00055 + index % 4 * 0.00006) + index * 0.173, 1);
+    const y = phase * height;
+    const length = 20 + phase * 95;
+    const inset = 4 + index % 5 * 5;
+    windContext.strokeStyle = `rgba(255,255,255,${0.18 + phase * 0.46})`;
+    windContext.lineWidth = 1 + phase * 2;
+    windContext.beginPath();
+    if (index % 2 === 0) {
+      windContext.moveTo(inset, y);
+      windContext.lineTo(inset + length * 0.42, y - length);
+    } else {
+      windContext.moveTo(width - inset, y);
+      windContext.lineTo(width - inset - length * 0.42, y - length);
+    }
+    windContext.stroke();
+  }
+}
+
+function render(now) {
   if (!rendererReady || !gl) {
     return;
   }
 
-  const vertices = [];
-  addStreet(vertices);
+  const vertices = dynamicVertices;
+  vertices.length = 0;
+  addMovingStreet(vertices, now);
   const playerX = laneVisual * 2.55;
-  addScooter(vertices, playerX, 1.6, true);
+  addPlayerScooter(vertices, playerX, 1.6);
 
-  const projection = perspective(Math.PI / 3.1, width / height, 0.1, 180);
-  const view = lookAt([0, 5.2, 10], [0, 0.8, -21], [0, 1, 0]);
+  const shake = boostActive ? Math.sin(now * 0.037) * 0.035 : 0;
+  const eye = [shake, 5.2 + cameraPitch, 10 + Math.cos(now * 0.029) * Math.abs(shake)];
+  const projection = perspective(cameraFov * Math.PI / 180, width / height, 0.1, 180);
+  const view = lookAt(eye, [shake, 0.8 + cameraPitch * 0.35, -21], [0, 1, 0]);
   const viewProjection = multiplyMatrices(projection, view);
 
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.DYNAMIC_DRAW);
+  gl.uniformMatrix4fv(viewProjectionLocation, false, viewProjection);
+  gl.uniform3fv(cameraPositionLocation, eye);
+  gl.uniform1f(fogEnabledLocation, 0);
+  gl.uniform3f(fogColorLocation, 0.96, 0.59, 0.4);
+  gl.uniform1f(fogDensityLocation, 0.022);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, staticVertexBuffer);
   gl.enableVertexAttribArray(positionLocation);
   gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 24, 0);
   gl.enableVertexAttribArray(colorLocation);
   gl.vertexAttribPointer(colorLocation, 3, gl.FLOAT, false, 24, 12);
-  gl.uniformMatrix4fv(viewProjectionLocation, false, viewProjection);
+  gl.drawArrays(gl.TRIANGLES, 0, staticVertexCount);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+  gl.uniform1f(fogEnabledLocation, 1);
+  if (dynamicVertexData.length < vertices.length) {
+    const capacity = Math.max(vertices.length, dynamicVertexData.length * 2, 1024);
+    dynamicVertexData = new Float32Array(capacity);
+    gl.bufferData(gl.ARRAY_BUFFER, dynamicVertexData.byteLength, gl.DYNAMIC_DRAW);
+  }
+  dynamicVertexData.set(vertices);
+  gl.bufferSubData(gl.ARRAY_BUFFER, 0, dynamicVertexData.subarray(0, vertices.length));
+  gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 24, 0);
+  gl.vertexAttribPointer(colorLocation, 3, gl.FLOAT, false, 24, 12);
   gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 6);
+  drawWind(now);
+}
+
+function awardBonus(baseAmount, label, now) {
+  const multiplier = combo;
+  const earned = baseAmount * multiplier;
+  tips += earned;
+  combo = Math.min(combo + 1, 8);
+  lastRewardAt = now;
+  tipsLabel.textContent = `₹${tips}`;
+  comboLabel.textContent = `x${combo}`;
+  saveBestScores();
+  showReward(`${label} +₹${earned}${multiplier > 1 ? ` ×${multiplier}` : ""}`);
+}
+
+function collectOrder(order, now) {
+  order.z = -150 - Math.random() * 210;
+  order.lane = Math.floor(Math.random() * lanePositions.length);
+  order.phase = Math.random() * Math.PI * 2;
+  awardBonus(100, "HOT ORDER!", now);
+  audio.pickup();
 }
 
 function update(delta, now) {
-  if (state !== "racing") {
+  const racing = state === "racing";
+  const boosting = racing && (keys.has("boost") || now < boostTapUntil);
+  boostActive = boosting;
+
+  cameraFov += ((boosting ? 78 : 65) - cameraFov) * Math.min(1, delta * 4.5);
+  cameraPitch += ((boosting ? 0.08 : 0) - cameraPitch) * Math.min(1, delta * 7);
+  audio.update(speed, racing);
+  if (!racing) {
+    cameraLean += (0 - cameraLean) * Math.min(1, delta * 8);
     return;
   }
 
-  const boosting = keys.has("boost") || now < boostTapUntil;
-  const targetSpeed = boosting ? 188 : 126;
-  speed += (targetSpeed - speed) * Math.min(1, delta * 2.4);
-  laneVisual += (lane - 1 - laneVisual) * Math.min(1, delta * 9);
+  if (combo > 1 && now - lastRewardAt > 5000) {
+    combo = 1;
+    comboLabel.textContent = "x1";
+  }
 
+  const previousLaneVisual = laneVisual;
+  laneVisual += (lane - 1 - laneVisual) * Math.min(1, delta * 9);
+  const laneVelocity = (laneVisual - previousLaneVisual) / Math.max(delta, 0.001);
+  const leanTarget = Math.max(-0.26, Math.min(0.26, -laneVelocity * 0.034));
+  cameraLean += (leanTarget - cameraLean) * Math.min(1, delta * 12);
+
+  const targetSpeed = (boosting ? 188 : 126) + (now < bonusSpeedUntil ? 20 : 0);
+  speed += (targetSpeed - speed) * Math.min(1, delta * 2.4);
   const meters = speed * delta / 3.6;
   distance += meters;
   roadScroll += meters;
+  wheelRotation += meters / 0.35;
 
+  const playerX = laneVisual * 2.55;
   for (const vehicle of traffic) {
+    vehicle.previousZ = vehicle.z;
     vehicle.z += meters;
-    if (vehicle.z > -5 && vehicle.z < 2.6 && vehicle.lane === lane) {
+    const clearance = Math.abs(lanePositions[vehicle.lane] - playerX) -
+      (vehicle.width + 0.95) / 2;
+    if (vehicle.z > -5 && vehicle.z < 2.6 && clearance < 0) {
       finishRace("crashed");
       return;
     }
+    if (
+      !vehicle.nearMissed &&
+      vehicle.previousZ < 0 &&
+      vehicle.z >= 0 &&
+      clearance >= 0 &&
+      clearance <= 0.45
+    ) {
+      vehicle.nearMissed = true;
+      bonusSpeedUntil = now + 1800;
+      awardBonus(50, "CLOSE CALL!", now);
+      audio.horn();
+    }
     if (vehicle.z > 7) {
-      vehicle.z = -120 - Math.random() * 48;
+      vehicle.z = -135 - Math.random() * 85;
+      vehicle.previousZ = vehicle.z;
       vehicle.lane = Math.floor(Math.random() * lanePositions.length);
-      vehicle.kind = ["auto", "truck", "barricade", "bike"][Math.floor(Math.random() * 4)];
+      vehicle.kind = ["auto", "truck", "barricade", "bike", "pothole"][Math.floor(Math.random() * 5)];
+      vehicle.width = vehicle.kind === "truck" || vehicle.kind === "barricade" ? 1.95 :
+        vehicle.kind === "pothole" ? 1.25 : vehicle.kind === "auto" ? 1.55 : 1.05;
+      vehicle.nearMissed = false;
+    }
+  }
+
+  for (const order of orders) {
+    order.z += meters;
+    if (order.z > -1 && order.z < 2.2 && order.lane === lane) {
+      collectOrder(order, now);
+    } else if (order.z > 7) {
+      order.z = -145 - Math.random() * 230;
+      order.lane = Math.floor(Math.random() * lanePositions.length);
     }
   }
 
@@ -550,12 +1200,17 @@ function update(delta, now) {
 function frame(timestamp) {
   const delta = Math.min((timestamp - lastTime) / 1000 || 0, 0.05);
   lastTime = timestamp;
-  resize();
   update(delta, timestamp);
-  render();
+  if (state === "racing" || sceneDirty) {
+    render(timestamp);
+    sceneDirty = false;
+  }
   requestAnimationFrame(frame);
 }
 
+if (rendererReady) {
+  buildStaticStreet();
+}
 resetRace();
 if (rendererReady) {
   requestAnimationFrame(frame);

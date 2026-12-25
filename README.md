@@ -1,15 +1,20 @@
-# cautious-potato
-Jay Gaming Experience 
+# Kalesh Rider 3D
 
-## Kalesh Rider 3D
+A dependency-free WebGL delivery runner set on an Indian street. Dodge traffic,
+collect hot orders, build combo tips, and race 1,200 m without crashing.
 
-A browser-based WebGL bike race with Indian street traffic, collisions, Hindi
-meme reactions, mobile controls, and a victory screen.
+Play on mobile or desktop: <https://JayMishra7.github.io/cautious-potato/>
 
-Play on mobile or desktop: https://JayMishra7.github.io/cautious-potato/
+### Controls
 
-The site is deployed automatically to GitHub Pages when changes are pushed to
-`main`.
+- **Desktop:** `←` / `→` or `A` / `D` to steer, `↑` / `W` to boost, and `H` to honk.
+- **Mobile:** use the on-screen buttons or swipe left/right to steer and swipe up
+  or hold to boost.
+- Collect glowing orders for tips; close calls also reward tips and increase the
+  combo multiplier.
+
+Best distance and tips are saved in the browser. Sound starts after tapping
+**RACE START** and can be muted from the HUD.
 
 ### Run locally
 
@@ -17,7 +22,7 @@ The site is deployed automatically to GitHub Pages when changes are pushed to
 npm start
 ```
 
-Open `http://localhost:3000`.
-
-Use the arrow keys or `A/D/W` to steer and boost. Mobile touch controls are
-included automatically on smaller screens.
+Open <http://localhost:3000>. The static game files are served from `public/`;
+all asset URLs are relative so the site also works under GitHub Pages'
+`/cautious-potato/` subpath. Pushes to `main` deploy `public/` through the
+GitHub Pages workflow.
