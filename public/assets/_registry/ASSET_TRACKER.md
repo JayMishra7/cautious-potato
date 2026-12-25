@@ -336,3 +336,23 @@ Pack: `public/assets/vehicles/traffic/JP-TRAFFIC-001-mumbai-traffic-identity-kit
 The self-contained glTF contains seven named roots, 55 scene nodes, shared box geometry and 10 material variants. Vehicle liveries and signage are generic original treatments; no official BEST, police, government or taxi-union marks are used. Vehicle proportions, wheel pivots, collisions, visual refinement, renderer integration and mobile QA remain pending.
 
 Preview: [Mumbai traffic identity v001](../vehicles/traffic/JP-TRAFFIC-001-mumbai-traffic-identity-kit/preview/mumbai-traffic-identity-v001.svg).
+
+
+## BATCH-FX-001 — Mumbai atmosphere effects
+
+**Status: Exported — 5 shader fragments and 5 presets complete; renderer integration and visual/mobile QA pending**
+
+| Asset ID | Effect | Target format | Status |
+|---|---|---|---|
+| JP-FX-001A | Wet road and puddle response shader | GLSL / JS / JSON | Exported |
+| JP-FX-001B | Coastal distance haze shader | GLSL / JS / JSON | Exported |
+| JP-FX-001C | Golden-hour color grade shader | GLSL / JS / JSON | Exported |
+| JP-FX-001D | Monsoon rain streak shader | GLSL / JS / JSON | Exported |
+| JP-FX-001E | Airborne dust speck shader | GLSL / JS / JSON | Exported |
+| JP-FX-001F | Atmosphere presets and particle helpers | GLSL / JS / JSON | Exported |
+
+Pack: `public/assets/effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit/`.
+
+Texture-free procedural source pack: wet-road response, coastal haze, sunset grade, rain streaks, dust specks and five atmosphere presets. Shader snippets require integration into the raw WebGL renderer; performance and mobile QA pending.
+
+Preview: [Mumbai atmosphere v001](../effects/atmosphere/JP-FX-001-mumbai-atmosphere-kit/preview/mumbai-atmosphere-v001.svg).
