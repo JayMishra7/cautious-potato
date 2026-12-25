@@ -24,16 +24,16 @@ This checklist defines the “nothing important left behind” standard. Items r
 - [ ] Menu, garage, race briefing, HUD, pause, results and settings are complete.
 - [ ] No placeholder copy, debug labels or missing icons in release build.
 
-## Delivery story mode
-- [ ] Mode board clearly separates Circuit Race from Delivery Stories.
-- [ ] Medicine mission route is measured; approximately two blocks is a design cue, not a real-world address.
+## First story challenge mode
+- [ ] First medicine challenge uses the shared race system and the short story is briefing-only.
+- [ ] Medicine challenge ends at exactly 420 m, including a partial circuit lap.
 - [ ] Medicine parcel remains sealed; no real medical advice or patient information appears.
-- [ ] Food route measures 5 km and ends at one of several authored fictional homes.
-- [ ] Random destination selection is deterministic in tests and never generates a real residential address.
-- [ ] 518 m essentials/document route has correct start, destination, sealed envelope and handoff confirmation.
-- [ ] Each mission has a distinct persona, short story, objective, route identity and replayable result.
+- [ ] Food story (future) reuses the same circuit until 5,000 m.
+- [ ] Rider name is saved locally and displayed on the results screen.
+- [ ] Essentials story (future) reuses the same circuit until 518 m.
+- [ ] Medicine result displays win, distance, coins and XP; first completion reward is not duplicated.
 - [ ] Mission timers and rewards encourage safe, controlled riding; no reward requires reckless driving.
-- [ ] Re-run each mission at least three times on desktop and mobile; log route, delivery, restart and persistence defects.
+- [ ] Re-run the medicine challenge at least three times on desktop and mobile; log race, restart and persistence defects.
 
 ## Track and world
 - [ ] Circuit is a continuous closed loop.
