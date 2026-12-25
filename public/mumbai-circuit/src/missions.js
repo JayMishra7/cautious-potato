@@ -1,46 +1,22 @@
-// Fictional Mumbai night-delivery mission catalogue.
-// Distances are game-design targets. Route geometry and playability are not implemented yet.
+// Mission themes are short narrative introductions. Gameplay is configured by the shared race system.
+// Every mission uses the same Mumbai Circuit, selected bike and normal race controls.
+// The race director reads targetDistanceMeters, suggestedTimeSeconds and difficulty.
+export const DIFFICULTY_PRESETS = Object.freeze({
+  beginner: { label: "ROOKIE", aiSpeedFactor: 0.72, timeAllowanceFactor: 1.5, rewardMultiplier: 1, unlockLevel: 1 },
+  easy: { label: "EASY", aiSpeedFactor: 0.82, timeAllowanceFactor: 1.3, rewardMultiplier: 1.15, unlockLevel: 1 },
+  normal: { label: "STANDARD", aiSpeedFactor: 1, timeAllowanceFactor: 1.12, rewardMultiplier: 1.4, unlockLevel: 2 },
+  hard: { label: "PRO", aiSpeedFactor: 1.12, timeAllowanceFactor: 1, rewardMultiplier: 1.8, unlockLevel: 3 },
+  expert: { label: "EXPERT", aiSpeedFactor: 1.24, timeAllowanceFactor: 0.92, rewardMultiplier: 2.4, unlockLevel: 4 }
+});
+
 export const DELIVERY_MISSIONS = Object.freeze([
-  {
-    id: "medicine-two-blocks",
-    title: "Two Blocks Away",
-    category: "MEDICINE",
-    distanceMeters: 420,
-    distanceLabel: "ABOUT 2 BLOCKS",
-    persona: "Rohan, a night-shift rider",
-    story: "A neighbour needs a routine pharmacy refill collected before the chemist closes. The parcel is sealed and the handoff is at the society entrance.",
-    objective: "Collect the sealed pharmacy parcel and hand it to the correct society desk.",
-    environment: ["late-night chemist frontage", "residential lane", "parked scooters", "speed breakers", "watchman cabin", "balconies with warm windows"],
-    gameplay: ["short route", "tight turns", "gentle braking", "package-care score", "clear apartment entrance marker"],
-    destinationPool: ["fictional-society-gate-a", "fictional-society-gate-b"],
-    status: "design"
-  },
-  {
-    id: "food-five-km",
-    title: "Dinner Before It Gets Cold",
-    category: "FOOD",
-    distanceMeters: 5000,
-    distanceLabel: "5 KM",
-    persona: "Sana, a local food rider",
-    story: "A late dinner order is ready. The customer is a fictional family in a randomly selected home along the route corridor.",
-    objective: "Deliver the food bag to the selected fictional building entrance while keeping the order upright and on time.",
-    environment: ["busy junctions", "local shops", "bus stop", "auto-rickshaws", "black-yellow taxis", "apartment clusters", "service road"],
-    gameplay: ["long mixed-neighbourhood route", "traffic-light decisions", "route navigation", "food-condition meter", "random authored destination"],
-    destinationPool: ["fictional-home-01", "fictional-home-02", "fictional-home-03", "fictional-home-04"],
-    status: "design"
-  },
-  {
-    id: "essentials-documents-518m",
-    title: "The 518 Metre Handover",
-    category: "ESSENTIALS",
-    distanceMeters: 518,
-    distanceLabel: "518 M",
-    persona: "Meera, a junior office runner",
-    story: "A sealed set of original documents must reach a nearby night-shift reception desk before the handover window closes.",
-    objective: "Carry the sealed document envelope from the local office to the correct reception/security desk and confirm delivery.",
-    environment: ["office frontage", "shuttered shops", "society gate", "security cabin", "streetlights", "parked motorcycles"],
-    gameplay: ["short precision route", "waypoint navigation", "document-care meter", "destination verification", "handoff confirmation"],
-    destinationPool: ["fictional-office-reception-a", "fictional-office-reception-b"],
-    status: "design"
-  }
+  { id: "medicine-two-blocks", title: "Two Blocks Away", category: "MEDICINE", persona: "Rohan, a night-shift rider", story: "A neighbour is waiting for a routine pharmacy refill. Rohan has one quick ride to make their evening a little easier.", targetDistanceMeters: 420, suggestedTimeSeconds: 95, startingDifficulty: "beginner", recommendedLevel: 1, baseRewardCoins: 100, baseRewardXp: 40, status: "story-and-race-config" },
+  { id: "food-five-km", title: "Dinner Before It Gets Cold", category: "FOOD", persona: "Sana, a local food rider", story: "A family is waiting for dinner after a long day. Sana is ready to get the order there on time.", targetDistanceMeters: 5000, suggestedTimeSeconds: 720, startingDifficulty: "beginner", recommendedLevel: 1, baseRewardCoins: 250, baseRewardXp: 100, status: "story-and-race-config" },
+  { id: "essentials-documents-518m", title: "The 518 Metre Handover", category: "ESSENTIALS", persona: "Meera, a junior office runner", story: "Meera has an important set of documents to get across town before the night handover. A short ride can make a real difference.", targetDistanceMeters: 518, suggestedTimeSeconds: 115, startingDifficulty: "beginner", recommendedLevel: 1, baseRewardCoins: 125, baseRewardXp: 50, status: "story-and-race-config" }
 ]);
+
+// Distance is measured along the existing circuit. The last segment ends exactly at targetDistanceMeters.
+export function getRaceChallenge(mission, difficulty = mission.startingDifficulty) {
+  const preset = DIFFICULTY_PRESETS[difficulty] || DIFFICULTY_PRESETS.beginner;
+  return Object.freeze({ missionId: mission.id, targetDistanceMeters: mission.targetDistanceMeters, timeLimitSeconds: Math.round(mission.suggestedTimeSeconds * preset.timeAllowanceFactor), difficulty, aiSpeedFactor: preset.aiSpeedFactor, rewardCoins: Math.round(mission.baseRewardCoins * preset.rewardMultiplier), rewardXp: Math.round(mission.baseRewardXp * preset.rewardMultiplier) });
+}
