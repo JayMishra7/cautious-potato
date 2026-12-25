@@ -1,8 +1,11 @@
 {
-  "name": "cautious-potato",
-  "version": "1.0.0",
+  "name": "jp-rider-mumbai-circuit",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
-    "start": "node server.js"
-  }
+    "start": "node server.js",
+    "build:mumbai": "vite build --config vite.mumbai.config.js"
+  },
+  "devDependencies": { "vite": "7.1.12" },
+  "dependencies": { "three": "0.180.0" }
 }
