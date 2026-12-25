@@ -6,7 +6,7 @@ on:
     paths:
       - "public/mumbai-circuit/**"
       - "vite.mumbai.config.js"
-      - "package.json"
+      - "package.json"\n      - "playwright.config.js"\n      - "tests/**"
       - ".github/workflows/mumbai-circuit-ci.yml"
   pull_request:
     branches: [main]
