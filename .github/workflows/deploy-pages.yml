@@ -22,21 +22,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify static game assets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install and build Mumbai Circuit
+        run: |
+          npm install
+          npm run build:mumbai
+      - name: Assemble static site
         run: |
           test -f public/index.html
-          test -f public/favicon.svg
-          test -f public/styles.css
           test -f public/app.js
+          test -f public/styles.css
           test -f public/cities/mumbai.js
-          grep -Fq 'href="./favicon.svg"' public/index.html
-          grep -Fq 'href="./styles.css"' public/index.html
-          grep -Fq 'src="./app.js"' public/index.html
-          node --check public/app.js
+          test -f dist/mumbai-circuit/index.html
+          mkdir -p site
+          cp -R public/. site/
+          rm -rf site/mumbai-circuit
+          cp -R dist/mumbai-circuit site/mumbai-circuit
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,70 @@
+{
+  "batch_id": "BATCH-BIKE-001",
+  "asset_pack_id": "JP-BIKE-002-006",
+  "name": "JP RIDER Motorcycle Fleet Pack",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "vehicles/motorcycles",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "visual_direction": "realistic-proportion low-poly blockouts; original fictional designs",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false,
+    "branding": "No manufacturer marks or branded replica styling",
+    "review_status": "original geometry"
+  },
+  "technical": {
+    "models": 5,
+    "mesh_primitives": 11,
+    "scene_nodes": 52,
+    "external_textures": 0,
+    "embedded_geometry": true,
+    "estimated_geometry_bytes": 600,
+    "animations": [],
+    "dependencies": [],
+    "materials": 10
+  },
+  "components": [
+    {
+      "asset_id": "JP-BIKE-002",
+      "name": "Performance superbike",
+      "category": "sport",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-BIKE-003",
+      "name": "Naked street motorcycle",
+      "category": "naked",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-BIKE-004",
+      "name": "Adventure motorcycle",
+      "category": "adventure",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-BIKE-005",
+      "name": "Commuter motorcycle",
+      "category": "commuter",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-BIKE-006",
+      "name": "Urban scooter",
+      "category": "scooter",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "JP-BIKE-001 starter sportbike is a separate existing asset and remains in review; it is not overwritten by this pack.",
+    "These five models are first-pass low-poly geometry blockouts, not photorealistic finished motorcycles.",
+    "Needs silhouette review, wheel alignment, steering/fork pivots, rider fit, scale checks, PBR refinement, game integration and mobile QA.",
+    "glTF node rotation metadata and wheel-axis orientation were corrected during structural review."
+  ]
+}

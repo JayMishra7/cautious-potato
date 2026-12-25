@@ -1,0 +1,82 @@
+{
+  "asset_id": "JP-MISS-002",
+  "name": "JP RIDER Delivery Props Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "missions",
+  "subcategory": "food-delivery-props",
+  "target_platform": "mobile-web",
+  "visual_direction": "clean realistic game-ready vector illustrations",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/delivery-props-kit-v001.svg",
+    "exports/v001/delivery-props-kit-v001.svg"
+  ],
+  "components": [
+    {
+      "id": "JP-MISS-002A",
+      "name": "Insulated delivery backpack"
+    },
+    {
+      "id": "JP-MISS-002B",
+      "name": "Food delivery bag"
+    },
+    {
+      "id": "JP-MISS-002C",
+      "name": "Small parcel"
+    },
+    {
+      "id": "JP-MISS-002D",
+      "name": "Courier box"
+    },
+    {
+      "id": "JP-MISS-002E",
+      "name": "Fragile package"
+    },
+    {
+      "id": "JP-MISS-002F",
+      "name": "Pickup marker"
+    },
+    {
+      "id": "JP-MISS-002G",
+      "name": "Drop-off marker"
+    },
+    {
+      "id": "JP-MISS-002H",
+      "name": "VIP parcel"
+    }
+  ],
+  "source": {
+    "creator": "Original JP RIDER project artwork",
+    "source_url": null
+  },
+  "license": {
+    "type": "original",
+    "commercial_use": "Project use permitted",
+    "attribution_required": false,
+    "review_status": "original artwork; no third-party assets used"
+  },
+  "technical": {
+    "vector": true,
+    "file_size_bytes": 4650,
+    "dependencies": [],
+    "animations": []
+  },
+  "game_uses": [
+    "delivery_missions",
+    "pickup_dropoff_navigation",
+    "reward_missions",
+    "rider_equipment"
+  ],
+  "design_notes": "Eight reusable vector props are presented in one contact sheet with SVG symbol definitions. Split into individual runtime files if separate loading or animation is needed.",
+  "history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Created eight original delivery prop symbols in source and runtime SVG exports."
+    }
+  ]
+}

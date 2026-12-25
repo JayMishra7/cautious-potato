@@ -1,0 +1,64 @@
+{
+  "asset_id": "JP-BIKE-001",
+  "name": "JP Street Sportbike",
+  "category": "vehicle",
+  "subcategory": "motorcycle/sport",
+  "working_version": "v001",
+  "release_version": null,
+  "status": "review",
+  "visual_direction": "realistic",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced",
+  "formats_planned": [
+    "blend",
+    "glb",
+    "python source"
+  ],
+  "game_uses": [
+    "player_vehicle",
+    "garage",
+    "delivery",
+    "racing"
+  ],
+  "zones": [
+    "global"
+  ],
+  "source": {
+    "creator": "JP RIDER asset pipeline",
+    "source_file": "source/v001/build_jp_bike.py",
+    "source_url": null
+  },
+  "license": {
+    "type": "original-procedural",
+    "commercial_use": true,
+    "attribution_required": false,
+    "review_status": "original work"
+  },
+  "technical": {
+    "polygon_count": 732,
+    "mesh_count": 21,
+    "dimensions_m": [
+      0.75,
+      2.63,
+      1.266
+    ],
+    "glb_file": "exports/v001/JP-BIKE-001_street-sportbike_v001.glb.gz",
+    "compressed_file_size_bytes": 5065,
+    "uncompressed_glb_file_size_bytes": 17616,
+    "texture_resolution": null,
+    "texture_format": null,
+    "animations": [],
+    "dependencies": [
+      "trimesh",
+      "numpy"
+    ],
+    "notes": "Low-poly untextured geometry blockout with material colours. Compressed GLB must be decompressed before loading. Requires visual review, UV/PBR texture work, and in-game scale/camera validation."
+  },
+  "design_notes": "Original fictional red sportbike with dark frame, metal engine and wheel details, windscreen, mirrors and exhaust. Realistic-proportion blockout targeting balanced mobile-web performance. Not a branded replica.",
+  "previous_versions": [],
+  "created_date": "2026-12-25",
+  "formats_created": [
+    "glb (gzip-compressed for repository storage)",
+    "python source"
+  ]
+}

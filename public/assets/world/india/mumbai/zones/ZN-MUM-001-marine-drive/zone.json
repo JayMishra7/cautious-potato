@@ -1,0 +1,312 @@
+{
+  "zone_id": "ZN-MUM-001",
+  "name": "Marine Drive",
+  "city": "Mumbai",
+  "country": "India",
+  "working_version": "v001",
+  "status": "blockout_exported",
+  "target_platform": "mobile-web",
+  "visual_direction": "realistic",
+  "quality_target": "balanced",
+  "gameplay_role": "first_playable_zone",
+  "boundaries": {
+    "type": "provisional_gameplay_blockout",
+    "reference_notes": "240 m provisional coastal route segment; not a geographic survey or exact map."
+  },
+  "asset_references": [
+    {
+      "asset_id": "JP-ROAD-001",
+      "version": "v001",
+      "role": "urban_road_kit"
+    },
+    {
+      "asset_id": "JP-PROP-001",
+      "version": "v001",
+      "role": "street_furniture"
+    },
+    {
+      "asset_id": "JP-VEH-001",
+      "version": "v001",
+      "role": "traffic"
+    },
+    {
+      "asset_id": "JP-VEH-002",
+      "version": "v001",
+      "role": "traffic"
+    }
+  ],
+  "local_assets": [
+    {
+      "asset_id": "ZN-MUM-001A",
+      "name": "Coastal road segment",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001B",
+      "name": "Promenade paving module",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001C",
+      "name": "Marine sea wall module",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001D",
+      "name": "Promenade railing module",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001E",
+      "name": "Coastal palm tree",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001F",
+      "name": "Coastal planter and shrubs",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001G",
+      "name": "Mumbai skyline block cluster",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    },
+    {
+      "asset_id": "ZN-MUM-001H",
+      "name": "Arabian Sea water plane",
+      "version": "v001",
+      "pack": "ZN-MUM-001-marine-drive"
+    }
+  ],
+  "landmarks": [
+    {
+      "asset_id": "JP-LAND-001A",
+      "name": "Gateway of India inspired arch",
+      "version": "v001",
+      "pack": "JP-LAND-001-mumbai-iconic-landmarks",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-LAND-001B",
+      "name": "Rajabai Clock Tower inspired landmark",
+      "version": "v001",
+      "pack": "JP-LAND-001-mumbai-iconic-landmarks",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-LAND-001C",
+      "name": "Mumbai Art Deco facade module",
+      "version": "v001",
+      "pack": "JP-LAND-001-mumbai-iconic-landmarks",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-LAND-001D",
+      "name": "Marine Drive apartment frontage",
+      "version": "v001",
+      "pack": "JP-LAND-001-mumbai-iconic-landmarks",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-LAND-001E",
+      "name": "Nariman Point skyline cluster",
+      "version": "v001",
+      "pack": "JP-LAND-001-mumbai-iconic-landmarks",
+      "status": "blockout_exported"
+    }
+  ],
+  "performance": {
+    "streaming_cells": 1,
+    "visible_asset_budget": "Profile draw calls in runtime; provisional target only."
+  },
+  "notes": [
+    "Create a playable blockout before detailed landmark modelling.",
+    "Keep shared vehicles and props in their global category folders; reference them here rather than duplicating them.",
+    "Batch 010 exports a Marine Drive-inspired modular coastal blockout; route dimensions and camera tuning remain provisional.",
+    "No exact landmark model or surveyed geography is included.",
+    "Batch 011 adds five original landmark-inspired architectural blockouts; these require visual refinement and placement review.",
+    "Batch 012 adds seven original Mumbai street-life blockouts; sidewalk clearance, placement and mobile QA remain pending.",
+    "Batch 013 adds eight original road infrastructure blockouts; dimensions are provisional game geometry and require route alignment/collision review.",
+    "Batch 014 adds generic Mumbai traffic identity blockouts; no official transport or government marks are included. Vehicle scale, wheel pivots, collision and mobile QA pending.",
+    "Batch 015 adds texture-free atmosphere shader fragments and presets; renderer integration and device profiling are pending."
+  ],
+  "street_details": [
+    {
+      "asset_id": "JP-STREET-001A",
+      "name": "Mumbai neighbourhood shopfront",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001B",
+      "name": "City bus shelter",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001C",
+      "name": "Local bus stop pole and sign",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001D",
+      "name": "Street vendor handcart",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001E",
+      "name": "Compact roadside chai stall",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001F",
+      "name": "Street utility cabinet",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-STREET-001G",
+      "name": "Residential building entrance",
+      "version": "v001",
+      "pack": "JP-STREET-001-mumbai-street-life-kit",
+      "status": "blockout_exported"
+    }
+  ],
+  "road_infrastructure": [
+    {
+      "asset_id": "JP-ROAD-001A",
+      "name": "Two-lane asphalt road segment",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001B",
+      "name": "Painted lane divider markings",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001C",
+      "name": "Zebra pedestrian crossing",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001D",
+      "name": "Raised speed breaker",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001E",
+      "name": "Traffic signal assembly",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001F",
+      "name": "Street lamp pole",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001G",
+      "name": "Roadside curb and drain module",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001H",
+      "name": "Concrete median divider",
+      "version": "v001",
+      "pack": "JP-ROAD-001-mumbai-road-kit",
+      "status": "blockout_exported"
+    }
+  ],
+  "traffic_identity": [
+    {
+      "asset_id": "JP-TRAFFIC-001A",
+      "name": "Mumbai black-and-yellow taxi",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001B",
+      "name": "Mumbai auto-rickshaw",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001C",
+      "name": "Red-band city bus identity variant",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001D",
+      "name": "Traffic police roadside booth",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001E",
+      "name": "Taxi stand signpost",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001F",
+      "name": "Public parking signpost",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    },
+    {
+      "asset_id": "JP-TRAFFIC-001G",
+      "name": "Flexible roadside bollard",
+      "version": "v001",
+      "pack": "JP-TRAFFIC-001-mumbai-traffic-identity-kit",
+      "status": "blockout_exported"
+    }
+  ],
+  "atmosphere_pack": {
+    "pack": "JP-FX-001-mumbai-atmosphere-kit",
+    "version": "v001",
+    "presets": [
+      "clear",
+      "coastalHaze",
+      "monsoonLight",
+      "monsoonHeavy",
+      "goldenHour"
+    ],
+    "status": "source_exported_renderer_integration_pending"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "batch_id": "BATCH-FX-001",
+  "asset_pack_id": "JP-FX-001",
+  "name": "Mumbai Atmosphere Effects Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "effects/atmosphere",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "formats": [
+    "GLSL ES 1.00 snippets",
+    "JavaScript ES module",
+    "JSON presets"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false
+  },
+  "technical": {
+    "shader_snippets": 5,
+    "preset_profiles": 5,
+    "external_dependencies": 0,
+    "texture_assets": 0,
+    "estimated_source_bytes": 3800
+  },
+  "components": [
+    {
+      "id": "JP-FX-001A",
+      "name": "Wet road and puddle response shader",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-FX-001B",
+      "name": "Coastal distance haze shader",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-FX-001C",
+      "name": "Golden-hour color grade shader",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-FX-001D",
+      "name": "Monsoon rain streak shader",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-FX-001E",
+      "name": "Airborne dust speck shader",
+      "status": "Exported"
+    },
+    {
+      "id": "JP-FX-001F",
+      "name": "Atmosphere presets and particle helpers",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "Shader snippets are integration-ready source fragments, not standalone shader programs; uniforms and functions must be connected to the game's WebGL renderer.",
+    "No image textures, external libraries or network assets are required.",
+    "The JS particle helper uses Math.random when recycling a rain particle; use a seeded game RNG if deterministic replay is needed.",
+    "Visual appearance, performance and device compatibility have not been tested in-game."
+  ]
+}

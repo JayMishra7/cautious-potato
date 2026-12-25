@@ -1,0 +1,81 @@
+{
+  "asset_id": "JP-PROP-002",
+  "name": "Mumbai Street Props Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "environment",
+  "subcategory": "street-props",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced-mobile",
+  "visual_direction": "simple low-poly realistic utility props",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "files": [
+    "exports/v001/mumbai-street-props-v001.gltf",
+    "source/v001/README.md"
+  ],
+  "components": [
+    {
+      "id": "JP-PROP-002A",
+      "name": "Traffic cone"
+    },
+    {
+      "id": "JP-PROP-002B",
+      "name": "Road barricade"
+    },
+    {
+      "id": "JP-PROP-002C",
+      "name": "Street dustbin"
+    },
+    {
+      "id": "JP-PROP-002D",
+      "name": "Streetlight"
+    },
+    {
+      "id": "JP-PROP-002E",
+      "name": "Road divider"
+    },
+    {
+      "id": "JP-PROP-002F",
+      "name": "Public bench"
+    },
+    {
+      "id": "JP-PROP-002G",
+      "name": "Roadside stall"
+    }
+  ],
+  "source": {
+    "creator": "Original JP RIDER procedural geometry",
+    "source_url": null
+  },
+  "license": {
+    "type": "original",
+    "commercial_use": "Project use permitted",
+    "attribution_required": false,
+    "review_status": "original procedural geometry; no third-party assets used"
+  },
+  "technical": {
+    "mesh_count": 7,
+    "embedded_geometry_bytes": 5496,
+    "texture_count": 0,
+    "external_dependencies": [],
+    "animations": [],
+    "materials": 7
+  },
+  "game_uses": [
+    "Mumbai street environment",
+    "roadside dressing",
+    "race route props",
+    "delivery route props"
+  ],
+  "design_notes": "Seven named low-poly mesh objects in one self-contained glTF 2.0 scene. Geometry is embedded as a base64 data URI; no external textures or binary files required. Review scale and pivot placement in the target renderer before integration.",
+  "history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Created seven low-poly roadside meshes and a self-contained glTF 2.0 export."
+    }
+  ]
+}

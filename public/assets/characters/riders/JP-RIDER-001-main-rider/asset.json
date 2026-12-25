@@ -1,0 +1,42 @@
+{
+  "asset_id": "JP-RIDER-001",
+  "name": "Main Rider Character",
+  "category": "character",
+  "subcategory": "rider",
+  "working_version": "v001",
+  "release_version": null,
+  "status": "exported",
+  "visual_direction": "realistic-inspired low-poly blockout",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "files": {
+    "runtime_export": "exports/v001/JP-RIDER-001_main-rider_v001.gltf",
+    "source": "source/v001/build_rider.mjs"
+  },
+  "game_uses": [
+    "player_avatar",
+    "riding_pose_prototype",
+    "garage_prototype"
+  ],
+  "license": {
+    "type": "original",
+    "commercial_use": true,
+    "attribution_required": false,
+    "review_status": "original_asset"
+  },
+  "technical": {
+    "mesh_count": 13,
+    "scene_nodes": 13,
+    "texture_count": 0,
+    "file_size_bytes": 3691,
+    "animations": [],
+    "dependencies": [],
+    "notes": "Self-contained glTF with embedded shared cube geometry and per-part nodes; no textures, skeleton, or external files."
+  },
+  "design_notes": "First-pass seated riding-pose character blockout in dark graphite riding gear. Helmet, jacket, trousers, arms, legs and boots are separate named nodes. Lightweight proportion/placement prototype, not a photorealistic or rigged final rider. Fit and proportions must be checked against JP-BIKE-001 before integration.",
+  "created_date": "2026-12-25",
+  "previous_versions": []
+}

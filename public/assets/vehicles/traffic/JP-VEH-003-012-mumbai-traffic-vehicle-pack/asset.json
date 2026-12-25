@@ -1,0 +1,112 @@
+{
+  "batch_id": "BATCH-VEH-001",
+  "asset_pack_id": "JP-VEH-003-012",
+  "name": "Mumbai Traffic Vehicle Pack",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "vehicles/traffic",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "visual_direction": "realistic-inspired low-poly blockout; original generic designs",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false,
+    "branding": "No manufacturer, operator or emergency-service logos; generic livery only",
+    "review_status": "original geometry; legal review not required for third-party branding"
+  },
+  "technical": {
+    "models": 10,
+    "meshes": 74,
+    "materials": 13,
+    "external_textures": 0,
+    "embedded_geometry": true,
+    "shared_primitive": true,
+    "estimated_geometry_bytes": 168,
+    "animations": [],
+    "dependencies": [],
+    "nodes": 83,
+    "triangle_count": 888,
+    "file_size_bytes": 18845
+  },
+  "components": [
+    {
+      "asset_id": "JP-VEH-003",
+      "name": "Mumbai city bus",
+      "category": "bus",
+      "status": "Exported",
+      "description": "BEST-inspired unbranded city bus silhouette"
+    },
+    {
+      "asset_id": "JP-VEH-004",
+      "name": "Compact hatchback",
+      "category": "cars",
+      "status": "Exported",
+      "description": "compact five-door hatchback"
+    },
+    {
+      "asset_id": "JP-VEH-005",
+      "name": "Mumbai sedan",
+      "category": "cars",
+      "status": "Exported",
+      "description": "mid-size sedan"
+    },
+    {
+      "asset_id": "JP-VEH-006",
+      "name": "Urban SUV",
+      "category": "cars",
+      "status": "Exported",
+      "description": "compact urban SUV"
+    },
+    {
+      "asset_id": "JP-VEH-007",
+      "name": "Delivery van",
+      "category": "commercial",
+      "status": "Exported",
+      "description": "unbranded last-mile delivery van"
+    },
+    {
+      "asset_id": "JP-VEH-008",
+      "name": "Light goods truck",
+      "category": "commercial",
+      "status": "Exported",
+      "description": "small open-bed goods carrier"
+    },
+    {
+      "asset_id": "JP-VEH-009",
+      "name": "Heavy goods truck",
+      "category": "commercial",
+      "status": "Exported",
+      "description": "medium-heavy box truck"
+    },
+    {
+      "asset_id": "JP-VEH-010",
+      "name": "Mumbai police vehicle",
+      "category": "emergency",
+      "status": "Exported",
+      "description": "generic unbranded police patrol vehicle"
+    },
+    {
+      "asset_id": "JP-VEH-011",
+      "name": "City ambulance",
+      "category": "emergency",
+      "status": "Exported",
+      "description": "generic unbranded city ambulance"
+    },
+    {
+      "asset_id": "JP-VEH-012",
+      "name": "City scooter",
+      "category": "two-wheelers",
+      "status": "Exported",
+      "description": "generic urban commuter scooter"
+    }
+  ],
+  "notes": [
+    "These are lightweight first-pass low-poly traffic blockouts, not photorealistic production vehicles.",
+    "Vehicle scale, wheel placement, silhouette refinement, traffic collision tuning, in-game integration and mobile QA remain pending.",
+    "BEST-inspired city bus uses generic unbranded styling; police and ambulance are generic, unbranded fictional traffic assets."
+  ]
+}

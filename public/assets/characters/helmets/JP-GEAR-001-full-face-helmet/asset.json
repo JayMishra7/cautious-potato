@@ -1,0 +1,45 @@
+{
+  "asset_id": "JP-GEAR-001",
+  "name": "Full-Face Rider Helmet",
+  "category": "character",
+  "subcategory": "helmet",
+  "working_version": "v001",
+  "release_version": null,
+  "status": "planned",
+  "visual_direction": "realistic",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced",
+  "formats_planned": [
+    "blend",
+    "glb"
+  ],
+  "game_uses": [
+    "player_avatar",
+    "garage",
+    "riding"
+  ],
+  "zones": [
+    "global"
+  ],
+  "source": {
+    "creator": "TBD",
+    "source_url": null
+  },
+  "license": {
+    "type": "original-planned",
+    "commercial_use": null,
+    "attribution_required": null,
+    "review_status": "pending"
+  },
+  "technical": {
+    "polygon_count": null,
+    "texture_resolution": null,
+    "texture_format": null,
+    "file_size_bytes": null,
+    "animations": [],
+    "dependencies": []
+  },
+  "design_notes": "Standalone helmet accessory compatible with the main rider rig.",
+  "previous_versions": [],
+  "created_date": "2026-12-25"
+}

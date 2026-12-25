@@ -1,0 +1,75 @@
+{
+  "asset_id": "JP-GEAR-002",
+  "name": "JP RIDER Rider Equipment Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "characters",
+  "subcategory": "rider-gear",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced-mobile",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "files": [
+    "exports/v001/rider-equipment-v001.gltf",
+    "source/v001/README.md"
+  ],
+  "components": [
+    {
+      "id": "JP-GEAR-002A",
+      "name": "Full-face helmet"
+    },
+    {
+      "id": "JP-GEAR-002B",
+      "name": "Open-face helmet"
+    },
+    {
+      "id": "JP-GEAR-002C",
+      "name": "Riding gloves pair"
+    },
+    {
+      "id": "JP-GEAR-002D",
+      "name": "Riding boots pair"
+    },
+    {
+      "id": "JP-GEAR-002E",
+      "name": "Riding jacket"
+    },
+    {
+      "id": "JP-GEAR-002F",
+      "name": "Riding trousers"
+    }
+  ],
+  "source": {
+    "creator": "Original JP RIDER procedural geometry",
+    "source_url": null
+  },
+  "license": {
+    "type": "original",
+    "commercial_use": "Project use permitted",
+    "attribution_required": false,
+    "review_status": "original procedural geometry; no third-party designs or marks"
+  },
+  "technical": {
+    "mesh_count": 6,
+    "geometry_bytes": 9288,
+    "texture_count": 0,
+    "external_dependencies": [],
+    "materials": 6,
+    "animations": []
+  },
+  "game_uses": [
+    "player_rider_equipment",
+    "garage_customization",
+    "rider_character_reference"
+  ],
+  "design_notes": "Six named low-poly meshes in a self-contained glTF scene. These are starter geometry/blockout assets, not final photorealistic product models. Review fit, pivots, scale and topology on the rider rig before integration.",
+  "history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Created six low-poly equipment meshes with embedded geometry."
+    }
+  ]
+}

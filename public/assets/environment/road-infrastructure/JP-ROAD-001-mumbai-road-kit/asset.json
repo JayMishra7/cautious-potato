@@ -1,0 +1,76 @@
+{
+  "batch_id": "BATCH-ROAD-001",
+  "asset_pack_id": "JP-ROAD-001",
+  "name": "Mumbai Road Infrastructure Kit",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "environment/road-infrastructure",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false,
+    "branding": "Generic road furniture and signals"
+  },
+  "technical": {
+    "models": 8,
+    "scene_nodes": 65,
+    "mesh_variants": 10,
+    "materials": 10,
+    "external_textures": 0,
+    "embedded_geometry": true,
+    "geometry_buffer_bytes": 168
+  },
+  "components": [
+    {
+      "asset_id": "JP-ROAD-001A",
+      "name": "Two-lane asphalt road segment",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001B",
+      "name": "Painted lane divider markings",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001C",
+      "name": "Zebra pedestrian crossing",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001D",
+      "name": "Raised speed breaker",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001E",
+      "name": "Traffic signal assembly",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001F",
+      "name": "Street lamp pole",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001G",
+      "name": "Roadside curb and drain module",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-ROAD-001H",
+      "name": "Concrete median divider",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "Original low-poly road infrastructure blockouts for a Mumbai-inspired game environment.",
+    "Road widths and markings are provisional game dimensions, not surveyed engineering specifications or legal traffic-control designs.",
+    "Check traffic-side orientation, scale, road alignment, collision and signal placement before gameplay integration.",
+    "Visual refinement, renderer integration and mobile QA pending."
+  ]
+}

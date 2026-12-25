@@ -1,0 +1,18 @@
+{
+  "id": "JP-UI-013",
+  "name": "Fuel and boost indicators",
+  "version": "v001",
+  "status": "Exported",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/fuel-boost.svg",
+    "exports/v001/fuel-boost.svg"
+  ],
+  "source": "Original JP RIDER vector artwork",
+  "license": "Original project asset; no third-party assets used",
+  "attribution": "None required",
+  "integration": "Pending",
+  "mobileQA": "Pending"
+}

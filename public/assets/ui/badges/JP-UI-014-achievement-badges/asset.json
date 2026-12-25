@@ -1,0 +1,18 @@
+{
+  "id": "JP-UI-014",
+  "name": "Achievement badges",
+  "version": "v001",
+  "status": "Exported",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/achievement-badges.svg",
+    "exports/v001/achievement-badges.svg"
+  ],
+  "source": "Original JP RIDER vector artwork",
+  "license": "Original project asset; no third-party assets used",
+  "attribution": "None required",
+  "integration": "Pending",
+  "mobileQA": "Pending"
+}
