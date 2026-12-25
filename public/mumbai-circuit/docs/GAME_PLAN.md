@@ -9,7 +9,7 @@ A premium-feeling, browser-based motorcycle circuit racer set in a stylized but 
 | Game identity | JP RIDER — Mumbai Circuit |
 | Environment | Urban Mumbai |
 | Track | Mumbai Urban Circuit — compact 520 m night loop prototype |
-| Game modes | Circuit Race + Mumbai Night Delivery Stories (planned) |
+| Game modes | Circuit Race + Story Challenges (same race system, planned) |
 | Layout | Compact closed loop |
 | Target distance | Approximately 520 m; design target, not surveyed geography |
 | Road width | Approximately 10 m |
@@ -20,18 +20,23 @@ A premium-feeling, browser-based motorcycle circuit racer set in a stylized but 
 | Hosting | GitHub Pages; no paid service initially |
 | Rewards | In-game coins/XP only; no cash redemption |
 
-## 3. Game modes and Mumbai delivery stories
-The compact circuit remains the first race venue. Delivery is a separate mode with route-specific objectives, distance, traffic density and destination interactions; do not simply relabel laps as deliveries. All stories are fictional composites inspired by everyday Mumbai routines. No real addresses, real patient data or actual medical instructions are used.
+## 3. Story challenges and shared race system
 
-| Mission | Persona / relatable situation | Route target | Delivery objective | Environment and gameplay | Status |
-|---|---|---:|---|---|---|
-| Medicine — Two Blocks Away | A night-shift rider collects a sealed pharmacy parcel for a neighbour whose family member needs a routine refill. | About 2 blocks / 420 m (approximate; route designer validates) | Reach the correct apartment entrance and hand over the sealed parcel; avoid rough braking and protect the package. | Tight residential lane, chemist sign, parked scooters, watchman desk, balconies, warm windows, speed breakers and late-night quiet. | Design / not playable yet |
-| Food — Across the Suburbs | A food rider takes a late dinner order to a randomly selected fictional home. | 5 km | Follow a longer mixed-neighbourhood route and deliver to the correct building/door; maintain food condition and meet a sensible time window. | Main-road junctions, local shops, bus stop, auto/taxi traffic, signals, flyover or service road, apartment clusters and destination variation. | Design / not playable yet |
-| Essentials — The 518 m Document Run | A junior office runner must get signed original documents from one local office to another before a night handover deadline. | 518 m | Deliver a sealed document envelope to the named reception/security desk and confirm handoff. | Office frontage, shuttered shops, society gate, street dogs at a distance, parked bikes, security cabin, streetlights and a clear destination marker. | Design / not playable yet |
+Stories are emotional context, not a separate delivery simulator. A short intro introduces a relatable fictional Mumbai rider and gives the challenge a human reason. After the intro, the player rides the same existing circuit, with the same selected motorcycle, camera, controls, physics and race HUD used by Circuit Race.
 
-**Persona principles:** believable ordinary people, respectful and non-stereotyped portrayals, short dialogue, small stakes with human meaning, fictional names/addresses, no unsafe riding incentives, no real medicine advice, and no requirement to break traffic rules. Random homes must be selected from authored fictional destination nodes, not generated real addresses.
+The mission configuration system—not the story—sets target distance in metres, time limit, difficulty preset and AI pace, finish condition, base coins/XP and unlock level. The race director measures travelled distance along the existing circuit centreline and stops the challenge exactly at the configured target, including a partial final lap. The same track hosts a 420 m quick challenge, a 518 m challenge or a 5,000 m endurance challenge; no separate route corridor or new map is created.
 
-**Mode selection:** the start screen will offer Circuit Race and Delivery Stories. Delivery Stories opens a three-card mission board; each card shows purpose, distance, route character, difficulty and reward. The 5 km mission uses a longer route corridor, not a 520 m loop repeated without narrative reason.
+| Story challenge | Narrative introduction | Target distance | Starter time limit | Starting difficulty | Base reward |
+|---|---|---:|---:|---|---:|
+| Medicine — Two Blocks Away | Rohan makes a quick ride to help a neighbour with a routine pharmacy refill. | 420 m | 95 sec | Beginner | 100 coins / 40 XP |
+| Food — Dinner Before It Gets Cold | Sana is taking dinner to a family waiting at home. | 5,000 m | 720 sec | Beginner | 250 coins / 100 XP |
+| Essentials — The 518 Metre Handover | Meera has important documents to deliver before a night handover. | 518 m | 115 sec | Beginner | 125 coins / 50 XP |
+
+**Difficulty design:** Every story challenge starts on Beginner so a new player can win early. Beginner uses slower AI and a generous time allowance. Easy, Standard, Pro and Expert progressively raise AI pace and tighten the time allowance while increasing rewards. Difficulty selection and unlocks are system settings, not story branches.
+
+**Mission flow:** story card → choose owned bike → choose available difficulty → countdown → shared race → finish at target distance or time out → results/reward → replay or next challenge.
+
+All personas and incidents are fictional composites. Stories contain no real addresses, patient data or medical advice. No pickup/drop-off interaction, package physics, destination routing or story-specific environment is required for the first version.
 
 ## 4. Circuit section plan
 The six section lengths below are provisional proportions for the compact approximately 520 m prototype. The final route must be measured from assembled geometry.
@@ -134,7 +139,7 @@ Use TypeScript if it does not slow the first playable milestone; keep built outp
 
 ## 10. Milestones and exit criteria
 1. Foundation: isolated folder, build pipeline, loading screen, renderer and quality settings. Exit: loads on Pages path and mobile without touching old game.
-2. Greybox circuit: closed 1.2 km route, road, checkpoints, collision and respawn. Exit: one full lap with no gaps or missed checkpoints.
+2. Greybox circuit: closed 520 m route, road, checkpoints, collision and respawn. Exit: one full lap with no gaps or missed checkpoints.
 3. Player ride: bike/rider, camera, steering, throttle, brake and lean. Exit: stable controllable lap on touch and keyboard.
 4. Race loop: countdown, two AI, positions, lap/finish/results. Exit: race can be completed and replayed.
 5. Visual production: environment dressing, lighting, materials, effects, UI and audio. Exit: art direction reviewed at target device sizes.
