@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 test("menu and briefing load without browser errors", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./");
+  await page.goto("./", { waitUntil: "domcontentloaded" });
   await expect(page.locator("h1")).toContainText("MUMBAI");
   await expect(page.locator("#world")).toBeVisible();
   await page.locator("#riderName").fill("Test Rider");
@@ -16,7 +16,7 @@ test("menu and briefing load without browser errors", async ({ page }) => {
 test("countdown, race HUD, pause and resume work", async ({ page }) => {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./");
+  await page.goto("./", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
   await expect(page.locator("#countdown")).toBeVisible();
@@ -33,12 +33,13 @@ test("a complete race can finish and restart cleanly", async ({ page }) => {
   test.setTimeout(45000);
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("./");
+  await page.goto("./", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
   await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 6000 });
-  await page.locator('[data-control="throttle"]').dispatchEvent("pointerdown", { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0 });
+  await page.keyboard.down("w");
   await expect(page.locator("#results")).toBeVisible({ timeout: 30000 });
+  await page.keyboard.up("w");
   await expect(page.locator("#resultTitle")).toContainText("VICTORY");
   await expect(page.locator("#resultLap")).toHaveText("420 M");
   await expect(page.locator("#resultTime")).not.toHaveText("00:00.00");
@@ -49,7 +50,7 @@ test("a complete race can finish and restart cleanly", async ({ page }) => {
 
 test("mobile landscape exposes touch controls", async ({ page, isMobile }) => {
   await page.setViewportSize({ width: 844, height: 390 });
-  await page.goto("./");
+  await page.goto("./", { waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: /START RACE/i }).click();
   await page.getByRole("button", { name: /ENTER GRID/i }).click();
   await expect(page.locator("#pauseRace")).toBeVisible({ timeout: 6000 });
