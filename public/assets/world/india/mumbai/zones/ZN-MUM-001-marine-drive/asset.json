@@ -21,7 +21,7 @@
   },
   "technical": {
     "components": 8,
-    "scene_nodes": 47,
+    "scene_nodes": 46,
     "mesh_variants": 13,
     "materials": 12,
     "external_textures": 0,
@@ -73,9 +73,8 @@
     }
   ],
   "notes": [
-    "Marine Drive-inspired fictional gameplay blockout; not an exact map or surveyed reconstruction.",
-    "Landmark-specific models are not included; generic skyline masses are placeholders.",
-    "Road dimensions, route bounds, spawn points, streaming cells, collision and mobile visibility budget need in-game tuning.",
-    "No external textures or licensed third-party assets are included."
+    "Fictional Marine Drive-inspired gameplay blockout, not an exact map.",
+    "Generic skyline placeholders; no landmark-specific model included.",
+    "Dimensions and route bounds are provisional and require game tuning."
   ]
 }
