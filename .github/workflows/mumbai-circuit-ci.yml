@@ -1,0 +1,36 @@
+name: Mumbai Circuit CI
+
+on:
+  push:
+    branches: [feature/mumbai-circuit]
+    paths:
+      - "public/mumbai-circuit/**"
+      - "vite.mumbai.config.js"
+      - "package.json"
+      - ".github/workflows/mumbai-circuit-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "public/mumbai-circuit/**"
+      - "vite.mumbai.config.js"
+      - "package.json"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install
+      - name: Build Mumbai Circuit
+        run: npm run build:mumbai
+      - name: Verify built entry point and bundle
+        run: |
+          test -f dist/mumbai-circuit/index.html
+          find dist/mumbai-circuit/assets -type f | grep -q .
