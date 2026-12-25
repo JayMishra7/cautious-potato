@@ -162,3 +162,13 @@ The production tracker distinguishes `Exported` from `Integrated` and `QA approv
 - JP-VEH-012 — City scooter
 
 All ten are exported as named roots in one self-contained low-poly glTF pack. They are blockouts pending silhouette review, scale/pivot and collision checks, integration and mobile QA. No real-world branding is included.
+
+
+## BATCH-BIKE-001 — Player motorcycle fleet
+- JP-BIKE-002 — Performance superbike
+- JP-BIKE-003 — Naked street motorcycle
+- JP-BIKE-004 — Adventure motorcycle
+- JP-BIKE-005 — Commuter motorcycle
+- JP-BIKE-006 — Urban scooter
+
+Five additional motorcycle classes exported in one self-contained low-poly glTF pack. JP-BIKE-001 remains separate and in review. New models require silhouette, rider-fit, scale/pivot, integration and mobile QA review.
