@@ -140,3 +140,10 @@ Each asset must have an `asset.json` manifest containing: stable ID, name, categ
 - [Master sheet guide and link rules](./_registry/MASTER_SHEET_README.md)
 
 The catalogue records component IDs, batches, versions, statuses, direct public raw-file URLs and GitHub file pages. The working asset links currently point to the public `chore/asset-library-foundation` branch, not the deployed `main` branch.
+
+
+## Catalogue accuracy checkpoint — 2026-12-25
+
+The canonical JP-UI-001 logo folder is `ui/logo/JP-UI-001-jp-rider-logo`. The former duplicate `ui/logos/JP-UI-001-jp-rider-logo` folder was removed to prevent duplicate asset IDs. The asset master CSV and link register are the source of truth for exported file URLs and per-component references.
+
+The production tracker distinguishes `Exported` from `Integrated` and `QA approved`. A runtime export existing does not imply that it has been visually inspected or used by the game. See [Asset QA checkpoint](./ASSET_QA_CHECKPOINT.md) before starting the next batch.
