@@ -56,6 +56,7 @@ let cameraLean = 0;
 let cameraPitch = 0;
 let wheelRotation = 0;
 let boostActive = false;
+let windVisible = false;
 let rewardTimer = 0;
 let toastTimer = 0;
 let countdownTimer = 0;
@@ -369,6 +370,7 @@ function resetRace() {
   cameraPitch = 0;
   wheelRotation = 0;
   boostActive = false;
+  windVisible = false;
   lastHudUpdate = 0;
   window.clearTimeout(rewardTimer);
   rewardPopup.hidden = true;
@@ -452,6 +454,7 @@ function finishRace(kind) {
   sceneDirty = true;
   boostActive = false;
   windContext.clearRect(0, 0, width, height);
+  windVisible = false;
   window.clearInterval(countdownTimer);
   if (swipeGesture) {
     window.clearTimeout(swipeGesture.boostTimer);
@@ -1018,11 +1021,16 @@ function addPlayerScooter(vertices, x, z) {
 }
 
 function drawWind(now) {
-  windContext.clearRect(0, 0, width, height);
   if (!boostActive) {
+    if (windVisible) {
+      windContext.clearRect(0, 0, width, height);
+      windVisible = false;
+    }
     return;
   }
 
+  windVisible = true;
+  windContext.clearRect(0, 0, width, height);
   windContext.lineCap = "round";
   for (let index = 0; index < 24; index += 1) {
     const phase = mod(now * (0.00055 + index % 4 * 0.00006) + index * 0.173, 1);
