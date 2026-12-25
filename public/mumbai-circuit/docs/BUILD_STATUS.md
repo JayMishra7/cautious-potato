@@ -1,0 +1,52 @@
+# Mumbai Circuit — Build Status
+
+**Branch:** feature/mumbai-circuit  
+**Prototype version:** 0.1  
+**Visual direction:** realistic motorcycle/environment, night lighting  
+**Latest build validation:** GitHub Actions CI passed on 2026-12-25.
+
+## CI evidence
+
+- Workflow: [Mumbai Circuit CI](https://github.com/JayMishra7/cautious-potato/actions/runs/51746217166)
+- Result: success
+- Completed steps: dependency install, Vite build, built entry point check and bundle check.
+- The built site output is generated at `dist/mumbai-circuit/`.
+- GitHub Pages deploy assembles the old root game plus the built Mumbai Circuit folder. The deploy workflow only runs from `main`.
+
+## Implemented in prototype 0.1
+
+- Separate project folder: `public/mumbai-circuit/`.
+- Three.js + Vite with pinned dependencies.
+- Night-time urban scene, fog, city blockout, streetlights and trackside barriers.
+- Closed-loop track geometry scaled to an approximately 1,200 m target.
+- Six visible checkpoint arches and six-sector progress HUD.
+- Procedural sportbike and two AI rivals following the circuit path.
+- Third-person chase camera.
+- Keyboard and mobile touch controls for steering, throttle and brake.
+- Countdown, pause, one-lap finish, race results and local best-time save.
+- Responsive premium-styled menu and briefing screens.
+
+## Not yet complete / not yet accepted
+
+- The first CI pass validates compilation and output files; it is not a browser runtime test.
+- No live public preview has been deployed from this branch.
+- Track dimensions, joins, checkpoint positions and road-edge behaviour need visual playtesting.
+- Bike and rider are procedural greybox geometry, not production models.
+- AI currently follows a simple path at fixed target speeds; no sophisticated overtaking or collision avoidance.
+- Physics are arcade-style; no full tyre grip, suspension or gear simulation yet.
+- Track collision, off-track recovery and respawn are not implemented.
+- Audio is not implemented; the UI labels it as in development.
+- Five-level progression, coins/XP rewards and unlock garage are not implemented yet.
+- Shared asset-library GLBs and SVGs are not yet loaded by this prototype.
+- iOS Safari, Android Chrome, low-end device and landscape QA remain open.
+
+## Next development priorities
+
+1. Browser preview and inspect the track from race camera and menu camera.
+2. Tune track route shape, measured distance, road surface and six section boundaries.
+3. Add track-edge collision, off-track recovery and respawn.
+4. Improve bike model, rider fit, steering/lean animation and handling.
+5. Add AI braking points and race position/finish consistency.
+6. Integrate selected shared asset models only after scale, pivot and visual validation.
+7. Add audio, progression, garage and graphics settings.
+8. Test mobile performance and accessibility before merging/deploying.
