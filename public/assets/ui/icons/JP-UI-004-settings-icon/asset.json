@@ -1,0 +1,36 @@
+{
+  "id": "JP-UI-004",
+  "name": "Settings icon",
+  "version": "v001",
+  "status": "Exported",
+  "created": "2026-12-25",
+  "formats": [
+    "SVG"
+  ],
+  "files": [
+    "source/v001/settings-icon-v001.svg",
+    "exports/v001/settings-icon-v001.svg"
+  ],
+  "target": "Scalable lightweight browser UI asset; integration and QA pending",
+  "uses": [
+    "game UI",
+    "mobile browser interface"
+  ],
+  "zone": "global",
+  "source": "Original JP RIDER project vector artwork",
+  "license": "Original project asset; no third-party logos or trademarks intentionally used",
+  "attribution": "No external attribution required",
+  "dependencies": [],
+  "technical": {
+    "format": "SVG",
+    "viewBox": "0 0 128 128",
+    "scalable": true
+  },
+  "history": [
+    {
+      "version": "v001",
+      "date": "2026-12-25",
+      "change": "Created SVG source and standalone runtime export."
+    }
+  ]
+}
