@@ -43,7 +43,7 @@ const roadG=new THREE.BufferGeometry();roadG.setAttribute("position",new THREE.F
 strip(.16,-4.55,lineMat);strip(.16,4.55,lineMat);strip(.11,0,mat("#a9a49a",.7));
 for(let d=0;d<TRACK_LENGTH;d+=12){const f=frameAt(d/TRACK_LENGTH);for(const side of [-1,1]){const p=f.p.clone().addScaledVector(f.side,side*HALF),dash=new THREE.Mesh(new THREE.BoxGeometry(.16,.025,4.5),gold);dash.position.set(p.x,.045,p.z);dash.rotation.y=Math.atan2(f.tangent.x,f.tangent.z);scene.add(dash);}}
 const barriers=new THREE.Group();scene.add(barriers);
-for(let d=0;d<TRACK_LENGTH;d+=8){const f=frameAt(d/TRACK_LENGTH);for(const side of [-1,1]){const p=f.p.clone().addScaledVector(f.side,side*7.1),rot=Math.atan2(f.tangent.x,f.tangent.z),b=new THREE.Mesh(new THREE.BoxGeometry(1.1,.9,.5),barrierMat);b.position.set(p.x,.45,p.z);b.rotation.y=rot;b.castShadow=true;b.receiveShadow=true;barriers.add(b);if(Math.round(d/8)%3===0){const stripe=new THREE.Mesh(new THREE.BoxGeometry(1.12,.12,.51),gold);stripe.position.set(p.x,.74,p.z);stripe.rotation.y=rot;barriers.add(stripe);}}}
+for(let d=0;d<TRACK_LENGTH;d+=8){const f=frameAt(d/TRACK_LENGTH);for(const side of [-1,1]){const p=f.p.clone().addScaledVector(f.side,side*7.1),rot=Math.atan2(f.tangent.x,f.tangent.z),b=new THREE.Mesh(new THREE.BoxGeometry(.5,.9,8.1),barrierMat);b.position.set(p.x,.45,p.z);b.rotation.y=rot;b.castShadow=true;b.receiveShadow=true;barriers.add(b);if(Math.round(d/8)%3===0){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.52,.12,8.1),gold);stripe.position.set(p.x,.74,p.z);stripe.rotation.y=rot;barriers.add(stripe);}}}
 
 // Repeated urban blocks, street lighting and restrained warm pools of light establish the night scene.
 const city=new THREE.Group();scene.add(city);
