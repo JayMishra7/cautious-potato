@@ -8,9 +8,10 @@ A premium-feeling, browser-based motorcycle circuit racer set in a stylized but 
 |---|---|
 | Game identity | JP RIDER — Mumbai Circuit |
 | Environment | Urban Mumbai |
-| Track | Mumbai Urban Circuit |
+| Track | Mumbai Urban Circuit — compact 520 m night loop prototype |
+| Game modes | Circuit Race + Mumbai Night Delivery Stories (planned) |
 | Layout | Compact closed loop |
-| Target distance | Approximately 1,200 m; design target, not surveyed geography |
+| Target distance | Approximately 520 m; design target, not surveyed geography |
 | Road width | Approximately 10 m |
 | Camera | Third-person chase |
 | First race | 1 lap, player + 2 AI |
@@ -19,7 +20,20 @@ A premium-feeling, browser-based motorcycle circuit racer set in a stylized but 
 | Hosting | GitHub Pages; no paid service initially |
 | Rewards | In-game coins/XP only; no cash redemption |
 
-## 3. Circuit section plan
+## 3. Game modes and Mumbai delivery stories
+The compact circuit remains the first race venue. Delivery is a separate mode with route-specific objectives, distance, traffic density and destination interactions; do not simply relabel laps as deliveries. All stories are fictional composites inspired by everyday Mumbai routines. No real addresses, real patient data or actual medical instructions are used.
+
+| Mission | Persona / relatable situation | Route target | Delivery objective | Environment and gameplay | Status |
+|---|---|---:|---|---|---|
+| Medicine — Two Blocks Away | A night-shift rider collects a sealed pharmacy parcel for a neighbour whose family member needs a routine refill. | About 2 blocks / 420 m (approximate; route designer validates) | Reach the correct apartment entrance and hand over the sealed parcel; avoid rough braking and protect the package. | Tight residential lane, chemist sign, parked scooters, watchman desk, balconies, warm windows, speed breakers and late-night quiet. | Design / not playable yet |
+| Food — Across the Suburbs | A food rider takes a late dinner order to a randomly selected fictional home. | 5 km | Follow a longer mixed-neighbourhood route and deliver to the correct building/door; maintain food condition and meet a sensible time window. | Main-road junctions, local shops, bus stop, auto/taxi traffic, signals, flyover or service road, apartment clusters and destination variation. | Design / not playable yet |
+| Essentials — The 518 m Document Run | A junior office runner must get signed original documents from one local office to another before a night handover deadline. | 518 m | Deliver a sealed document envelope to the named reception/security desk and confirm handoff. | Office frontage, shuttered shops, society gate, street dogs at a distance, parked bikes, security cabin, streetlights and a clear destination marker. | Design / not playable yet |
+
+**Persona principles:** believable ordinary people, respectful and non-stereotyped portrayals, short dialogue, small stakes with human meaning, fictional names/addresses, no unsafe riding incentives, no real medicine advice, and no requirement to break traffic rules. Random homes must be selected from authored fictional destination nodes, not generated real addresses.
+
+**Mode selection:** the start screen will offer Circuit Race and Delivery Stories. Delivery Stories opens a three-card mission board; each card shows purpose, distance, route character, difficulty and reward. The 5 km mission uses a longer route corridor, not a 520 m loop repeated without narrative reason.
+
+## 4. Circuit section plan
 The six section lengths are planning targets totalling approximately 1,200 m. The final route must be measured from assembled geometry.
 
 | Order | Section | Target length | Gameplay purpose |
@@ -33,7 +47,7 @@ The six section lengths are planning targets totalling approximately 1,200 m. Th
 
 Track requirements: closed-loop continuity; consistent road width; coherent banking/elevation; safe run-off; barriers outside the rideable surface; start/finish line; ordered checkpoints; collision boundaries; recovery/respawn points; minimap route; reverse-direction support.
 
-## 4. Progression plan
+## 5. Progression plan
 | Level | Name | Laps | AI opponents | Unlock / challenge |
 |---:|---|---:|---:|---|
 | 1 | Rookie | 1 | 2 | Learn the circuit |
@@ -44,7 +58,7 @@ Track requirements: closed-loop continuity; consistent road width; coherent bank
 
 Progression changes race configuration, AI behaviour, weather and rewards—not the track mesh for every level. Persist level, XP, coins, best lap and settings locally in the first release.
 
-## 5. Premium visual direction
+## 6. Premium visual direction
 - Cinematic but readable composition; no cluttered arcade UI.
 - Dark graphite / near-black interface surfaces, restrained warm-metal accent, crisp white typography and clear race-state colours.
 - Full-screen 3D scene with a deliberate start/menu composition and clean transition into the race.
@@ -58,7 +72,7 @@ Progression changes race configuration, AI behaviour, weather and rewards—not 
 
 Premium is an acceptance target, not a claim that current blockout assets already meet it. Existing geometry needs renderer review and refinement.
 
-## 6. Camera and handling targets
+## 7. Camera and handling targets
 Initial tuning targets only; validate in playtests:
 - Third-person chase camera, roughly 3–4 m above and 5–7 m behind the bike.
 - Approximate 65–75 degree field of view, adjusted for mobile readability.
@@ -67,7 +81,7 @@ Initial tuning targets only; validate in playtests:
 - Avoid camera clipping through buildings, barriers or rider.
 - Include sensitivity and control settings.
 
-## 7. Required game systems
+## 8. Required game systems
 ### Core runtime
 - Deterministic update loop with delta-time handling.
 - Lifecycle: boot, loading, menu, garage, countdown, racing, paused and results.
@@ -102,7 +116,7 @@ Initial tuning targets only; validate in playtests:
 - Music only if original or appropriately licensed.
 - User-gesture audio start and mute/volume controls.
 
-## 8. Technical approach
+## 9. Technical approach
 Recommended: Three.js with a pinned version, bundled locally by Vite. This is a static frontend; GitHub Pages can host the built output for free. Use GLTFLoader for glTF/GLB. Avoid runtime dependence on unpinned third-party CDNs.
 
 Suggested modules:
@@ -118,7 +132,7 @@ Suggested modules:
 
 Use TypeScript if it does not slow the first playable milestone; keep built output static and path-safe for /cautious-potato/mumbai-circuit/.
 
-## 9. Milestones and exit criteria
+## 10. Milestones and exit criteria
 1. Foundation: isolated folder, build pipeline, loading screen, renderer and quality settings. Exit: loads on Pages path and mobile without touching old game.
 2. Greybox circuit: closed 1.2 km route, road, checkpoints, collision and respawn. Exit: one full lap with no gaps or missed checkpoints.
 3. Player ride: bike/rider, camera, steering, throttle, brake and lean. Exit: stable controllable lap on touch and keyboard.
