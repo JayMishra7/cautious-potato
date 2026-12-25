@@ -1,0 +1,48 @@
+{
+  "zone_id": "ZN-MUM-001",
+  "name": "Marine Drive",
+  "city": "Mumbai",
+  "country": "India",
+  "working_version": "v001",
+  "status": "planned",
+  "target_platform": "mobile-web",
+  "visual_direction": "realistic",
+  "quality_target": "balanced",
+  "gameplay_role": "first_playable_zone",
+  "boundaries": {
+    "type": "to_be_defined",
+    "reference_notes": "Define playable route bounds and streaming cells during blockout."
+  },
+  "asset_references": [
+    {
+      "asset_id": "JP-ROAD-001",
+      "version": "v001",
+      "role": "urban_road_kit"
+    },
+    {
+      "asset_id": "JP-PROP-001",
+      "version": "v001",
+      "role": "street_furniture"
+    },
+    {
+      "asset_id": "JP-VEH-001",
+      "version": "v001",
+      "role": "traffic"
+    },
+    {
+      "asset_id": "JP-VEH-002",
+      "version": "v001",
+      "role": "traffic"
+    }
+  ],
+  "local_assets": [],
+  "landmarks": [],
+  "performance": {
+    "streaming_cells": null,
+    "visible_asset_budget": null
+  },
+  "notes": [
+    "Create a playable blockout before detailed landmark modelling.",
+    "Keep shared vehicles and props in their global category folders; reference them here rather than duplicating them."
+  ]
+}
