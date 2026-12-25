@@ -1,0 +1,65 @@
+{
+  "batch_id": "BATCH-LAND-001",
+  "asset_pack_id": "JP-LAND-001",
+  "name": "Mumbai Iconic Landmark Blockout Pack",
+  "version": "v001",
+  "status": "Exported",
+  "created_date": "2026-12-25",
+  "category": "world/india/mumbai/landmarks",
+  "target_platform": "mobile-web",
+  "quality_target": "balanced mobile graphics",
+  "visual_direction": "recognisable Mumbai-inspired architectural blockouts; low-poly modular geometry",
+  "formats": [
+    "glTF 2.0"
+  ],
+  "license": {
+    "type": "original-created-for-JP-RIDER",
+    "third_party_assets": false,
+    "branding": "No third-party models, textures or logos",
+    "review_status": "original generic geometry"
+  },
+  "technical": {
+    "models": 5,
+    "scene_nodes": 95,
+    "mesh_variants": 9,
+    "materials": 9,
+    "external_textures": 0,
+    "embedded_geometry": true,
+    "geometry_buffer_bytes": 168,
+    "animations": [],
+    "dependencies": []
+  },
+  "components": [
+    {
+      "asset_id": "JP-LAND-001A",
+      "name": "Gateway of India inspired arch",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-LAND-001B",
+      "name": "Rajabai Clock Tower inspired landmark",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-LAND-001C",
+      "name": "Mumbai Art Deco facade module",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-LAND-001D",
+      "name": "Marine Drive apartment frontage",
+      "status": "Exported"
+    },
+    {
+      "asset_id": "JP-LAND-001E",
+      "name": "Nariman Point skyline cluster",
+      "status": "Exported"
+    }
+  ],
+  "notes": [
+    "These are first-pass architectural blockouts, not photorealistic landmark replicas.",
+    "Gateway and Rajabai tower forms are original simplified interpretations; proportions and details need visual review.",
+    "Art Deco and apartment modules are reusable generic facades; skyline buildings are generic placeholders.",
+    "Placement, scale, collision, draw-call budget, integration and mobile QA remain pending."
+  ]
+}
