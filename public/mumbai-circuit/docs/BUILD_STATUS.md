@@ -1,7 +1,7 @@
 # Mumbai Circuit — Build Status
 
 **Branch:** feature/mumbai-circuit  
-**Prototype version:** 0.1  
+**Prototype version:** 0.2 short-circuit iteration\n**Track target:** approximately 520 m, 10 m road width\n**Street dressing:** procedural Mumbai-inspired shopfronts, chai stalls, auto-rickshaws, black-yellow taxis, bus stop, streetlights, utility poles and cones  
 **Visual direction:** realistic motorcycle/environment, night lighting  
 **Latest build validation:** GitHub Actions CI passed on 2026-12-25.
 
@@ -17,7 +17,7 @@
 
 - Separate project folder: `public/mumbai-circuit/`.
 - Three.js + Vite with pinned dependencies.
-- Night-time urban scene, fog, city blockout, streetlights and trackside barriers.
+- Night-time urban scene, fog, city blockout, streetlights and trackside barriers.\n- Compact approximately 520 m circuit target for a faster first race.\n- Procedural Mumbai-inspired street-life set dressing around the circuit.
 - Closed-loop track geometry scaled to an approximately 1,200 m target.
 - Six visible checkpoint arches and six-sector progress HUD.
 - Procedural sportbike and two AI rivals following the circuit path.
@@ -28,7 +28,7 @@
 
 ## Not yet complete / not yet accepted
 
-- The latest CI pass validates dependency installation, Vite compilation and output files; it is not a browser runtime test.
+- Browser regression suite is being added; passing automation does not replace visual review on real iOS/Android devices.
 - No live public preview has been deployed from this branch.
 - Track dimensions, joins, checkpoint positions and road-edge behaviour need visual playtesting.
 - Bike and rider are procedural greybox geometry, not production models.
@@ -42,7 +42,7 @@
 
 ## Next development priorities
 
-1. Browser preview and inspect the track from race camera and menu camera.
+1. Run repeated desktop/mobile browser regression and inspect the track from race camera and menu camera.
 2. Tune track route shape, measured distance, road surface and six section boundaries.
 3. Add track-edge collision, off-track recovery and respawn.
 4. Improve bike model, rider fit, steering/lean animation and handling.
