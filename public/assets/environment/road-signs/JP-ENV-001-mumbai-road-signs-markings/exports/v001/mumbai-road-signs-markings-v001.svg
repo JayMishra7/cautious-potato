@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">JP RIDER Mumbai road signs and markings pack</title>
+<desc id="desc">Original vector road signs, traffic symbols and lane markings for a Mumbai-inspired motorcycle game.</desc>
+<defs>
+ <g id="sign-speed-40"><circle cx="0" cy="0" r="54" fill="#fff" stroke="#d62828" stroke-width="12"/><text x="0" y="18" text-anchor="middle" font-family="Arial" font-size="48" font-weight="bold" fill="#151515">40</text></g>
+ <g id="sign-no-entry"><circle r="54" fill="#d62828"/><rect x="-36" y="-9" width="72" height="18" rx="4" fill="#fff"/></g>
+ <g id="sign-one-way"><rect x="-60" y="-42" width="120" height="84" rx="8" fill="#1769aa"/><path d="M-34 0H24M8-22 32 0 8 22" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g id="sign-uturn"><rect x="-60" y="-50" width="120" height="100" rx="8" fill="#1769aa"/><path d="M25 25V-4a28 28 0 0 0-56 0v30m-18-18 18 18 18-18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>
+ <g id="sign-pedestrian"><path d="M0-62 62 48H-62z" fill="#f7d34a" stroke="#171717" stroke-width="7"/><circle cx="0" cy="-14" r="8" fill="#171717"/><path d="m0-5-8 22 17 9m-17-9-16 19m16-19 20-8 12 13" fill="none" stroke="#171717" stroke-width="8" stroke-linecap="round"/></g>
+ <g id="sign-school"><path d="M0-62 62 48H-62z" fill="#f7d34a" stroke="#171717" stroke-width="7"/><circle cx="-12" cy="-13" r="7" fill="#171717"/><circle cx="15" cy="-8" r="7" fill="#171717"/><path d="m-12-5-8 23 14 12m21-22-3 22-12 8m-20-20 30 0" fill="none" stroke="#171717" stroke-width="7" stroke-linecap="round"/></g>
+ <g id="sign-stop"><path d="M-28-55H28L55-28V28L28 55H-28L-55 28V-28z" fill="#d62828" stroke="#fff" stroke-width="6"/><text x="0" y="12" text-anchor="middle" font-family="Arial" font-size="30" font-weight="bold" fill="#fff">STOP</text></g>
+ <g id="mark-arrow"><path d="M0 58V-45m-35 35 35-35 35 35" fill="none" stroke="#f8f8f2" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter"/></g>
+ <g id="mark-zebra"><path d="M-70-50h140l-16 18H-54zm0 40h140l-16 18H-54zm0 40h140l-16 18H-54z" fill="#f8f8f2"/></g>
+ <g id="mark-stopline"><path d="M-70-8H70v16H-70z" fill="#f8f8f2"/></g>
+ <g id="mark-chevron"><path d="m-50-35 50 35-50 35m50-70 50 35-50 35" fill="none" stroke="#f8f8f2" stroke-width="13" stroke-linejoin="round"/></g>
+ <g id="mark-speed-hump"><path d="M-70 24Q0-52 70 24" fill="none" stroke="#f8f8f2" stroke-width="14"/><path d="M-70 42H70" stroke="#f8f8f2" stroke-width="8"/></g>
+</defs>
+<rect width="1600" height="900" fill="#17212d"/>
+<text x="70" y="78" fill="#fff" font-family="Arial" font-size="44" font-weight="bold">JP RIDER · MUMBAI ROAD KIT</text>
+<text x="70" y="120" fill="#ff7a1a" font-family="Arial" font-size="24" letter-spacing="4">BATCH 02 — ROAD SIGNS &amp; MARKINGS · v001</text>
+<g font-family="Arial" font-size="23" fill="#fff" text-anchor="middle">
+ <g transform="translate(170 265)"><use xlink:href="#sign-speed-40"/><text y="105">SPEED 40</text></g>
+ <g transform="translate(430 265)"><use xlink:href="#sign-no-entry"/><text y="105">NO ENTRY</text></g>
+ <g transform="translate(690 265)"><use xlink:href="#sign-one-way"/><text y="105">ONE WAY</text></g>
+ <g transform="translate(950 265)"><use xlink:href="#sign-uturn"/><text y="105">U-TURN</text></g>
+ <g transform="translate(1210 265)"><use xlink:href="#sign-pedestrian"/><text y="105">PEDESTRIAN</text></g>
+ <g transform="translate(1450 265)"><use xlink:href="#sign-school"/><text y="105">SCHOOL ZONE</text></g>
+ <g transform="translate(250 600)"><use xlink:href="#sign-stop"/><text y="105">STOP</text></g>
+ <g transform="translate(520 600)"><use xlink:href="#mark-arrow"/><text y="105">LANE ARROW</text></g>
+ <g transform="translate(790 600)"><use xlink:href="#mark-zebra"/><text y="105">ZEBRA CROSSING</text></g>
+ <g transform="translate(1060 600)"><use xlink:href="#mark-stopline"/><text y="105">STOP LINE</text></g>
+ <g transform="translate(1320 600)"><use xlink:href="#mark-chevron"/><text y="105">DIVIDER CHEVRON</text></g>
+ <g transform="translate(1500 600)"><use xlink:href="#mark-speed-hump"/><text y="105">SPEED HUMP</text></g>
+</g>
+<text x="70" y="850" fill="#9aa8b8" font-family="Arial" font-size="20">Original fictional game assets · vector SVG · transparent symbols in reusable sprite definitions</text>
+</svg>
