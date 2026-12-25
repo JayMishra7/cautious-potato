@@ -36,21 +36,21 @@ Planned asset list:
 
 | Asset ID | Asset | Target format | Status |
 |---|---|---|---|
-| JP-UI-001 | JP RIDER logo and app icon | Exported | Source created — wordmark SVG done; app icon pending |
-| JP-UI-002 | Game favicon | Integrated | Not started |
-| JP-UI-003 | Main menu background | Exported | Not started |
-| JP-UI-004 | Settings icon | Exported | Not started |
-| JP-UI-005 | Garage icon | Exported | Not started |
-| JP-UI-006 | Delivery mission icon | Exported | Not started |
-| JP-UI-007 | Racing mission icon | Exported | Not started |
-| JP-UI-008 | Coins icon | Exported | Not started |
-| JP-UI-009 | Reward points icon | Exported | Not started |
-| JP-UI-010 | Map/navigation icons | Exported | Not started |
-| JP-UI-011 | Pause/play icons | Exported | Not started |
-| JP-UI-012 | Speedometer graphics | Exported | Not started |
-| JP-UI-013 | Fuel/boost indicators | Exported | Not started |
-| JP-UI-014 | Achievement badges | Exported | Not started |
-| JP-UI-015 | Loading screen graphics | Exported | Not started |
+| JP-UI-001 | JP RIDER logo and app icon | Exported | Exported |
+| JP-UI-002 | Game favicon | Integrated | Integrated |
+| JP-UI-003 | Main menu background | Exported | Exported |
+| JP-UI-004 | Settings icon | Exported | Exported |
+| JP-UI-005 | Garage icon | Exported | Exported |
+| JP-UI-006 | Delivery mission icon | Exported | Exported |
+| JP-UI-007 | Racing mission icon | Exported | Exported |
+| JP-UI-008 | Coins icon | Exported | Exported |
+| JP-UI-009 | Reward points icon | Exported | Exported |
+| JP-UI-010 | Map/navigation icons | Exported | Exported |
+| JP-UI-011 | Pause/play icons | Exported | Exported |
+| JP-UI-012 | Speedometer graphics | Exported | Exported |
+| JP-UI-013 | Fuel/boost indicators | Exported | Exported |
+| JP-UI-014 | Achievement badges | Exported | Exported |
+| JP-UI-015 | Loading screen graphics | Exported | Exported |
 
 ## Asset completion rules
 
