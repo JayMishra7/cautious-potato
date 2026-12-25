@@ -22,7 +22,7 @@ Working branch: `chore/asset-library-foundation`
 | BATCH-PROP-001 | Small roadside 3D props | **Exported** | JP-PROP-002 v001 committed: 7 low-poly glTF props; integration, collision tuning and mobile QA pending. |
 | BATCH-AUD-001 | Audio effects | **Exported** | JP-AUD-001 v001 committed: 12 procedural Web Audio sound functions; gameplay wiring and mobile listening QA pending. |
 | BATCH-GEAR-001 | Helmets and rider accessories | **Exported** | JP-GEAR-002 v001 committed: 6 low-poly equipment meshes; rig fit, refinement and mobile QA pending. |
-| BATCH-CHAR-001 | Rider character | Not started | Main rider model and animations. |
+| BATCH-CHAR-001 | Rider character | **Exported** | JP-RIDER-001 v001 seated rider blockout committed; rigging, animation, motorcycle fit, refinement, integration and mobile QA pending. |
 | BATCH-VEH-001 | Mumbai traffic vehicles | Not started | Auto-rickshaw, taxi, bus and other traffic. |
 | BATCH-BIKE-001 | Player motorcycles | Not started | Starter sportbike first, then additional classes. |
 | BATCH-ZONE-001 | Mumbai world and zones | Not started | Marine Drive first, then other Mumbai zones. |
@@ -152,3 +152,14 @@ Pack manifest: `public/assets/audio/JP-AUD-001-procedural-sfx/asset.json`.
 | JP-GEAR-002F | Riding trousers | glTF 2.0 | Exported |
 
 Pack manifest: `public/assets/characters/gear/JP-GEAR-002-rider-equipment-kit/asset.json`.
+
+
+## BATCH-CHAR-001 — Main rider character
+
+**Status: Exported — v001 lightweight seated rider blockout; final refinement and integration pending**
+
+| Asset ID | Component | Target format | Status |
+|---|---|---|---|
+| JP-RIDER-001 | Main rider character, seated riding pose | glTF 2.0 | Exported |
+
+Pack: `public/assets/characters/riders/JP-RIDER-001-main-rider/`.
