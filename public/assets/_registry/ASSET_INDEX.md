@@ -1,0 +1,134 @@
+# JP RIDER — Master Asset Inventory
+
+Status values: `planned`, `in-progress`, `review`, `approved`, `deprecated`.
+All entries below begin as `planned`. No asset is considered created or licensed until its manifest and files are checked in.
+
+## Priority 0 — first playable asset batch
+
+| Asset ID | Asset | Category / location | Intended use | Priority |
+|---|---|---|---|---|
+| JP-BIKE-001 | Starter street/sport motorcycle | vehicles/motorcycles/sport | Player bike, garage, delivery, racing | P0 |
+| JP-RIDER-001 | Main rider character | characters/riders | Player character | P0 |
+| JP-GEAR-001 | Rider helmet and outfit set | characters/helmets + outfits | Player character | P0 |
+| JP-VEH-001 | Mumbai auto-rickshaw | vehicles/auto-rickshaws | Traffic | P0 |
+| JP-VEH-002 | Mumbai black-yellow taxi | vehicles/cars | Traffic | P0 |
+| JP-MISS-001 | Insulated delivery backpack | missions/food-delivery | Rider accessory and mission prop | P0 |
+| JP-ZONE-001 | Marine Drive starter zone kit | world/india/mumbai/zones | First playable environment | P0 |
+| JP-ROAD-001 | Mumbai urban road kit | environment/roads | Main road, junction and lane modules | P0 |
+| JP-PROP-001 | Mumbai street furniture starter kit | environment/street-props | Signals, lights, signs, barriers | P0 |
+
+## Motorcycles — JP-BIKE
+- JP-BIKE-001 — starter street/sport motorcycle (P0)
+- JP-BIKE-002 — performance superbike
+- JP-BIKE-003 — naked street motorcycle
+- JP-BIKE-004 — adventure motorcycle
+- JP-BIKE-005 — commuter motorcycle
+- JP-BIKE-006 — scooter
+
+Use original fictional designs unless brand/model rights and licences are documented. Do not use manufacturer logos or distinctive protected branding without permission.
+
+## Riders and gear — JP-RIDER / JP-GEAR
+- JP-RIDER-001 — main rider
+- JP-RIDER-002 — alternate rider
+- JP-GEAR-001 — full-face helmet
+- JP-GEAR-002 — riding jacket and trousers
+- JP-GEAR-003 — gloves and boots
+- JP-GEAR-004 — delivery rider outfit
+- JP-GEAR-005 — cosmetic accessories
+
+## Traffic vehicles — JP-VEH
+- JP-VEH-001 — auto-rickshaw (P0)
+- JP-VEH-002 — black-yellow taxi (P0)
+- JP-VEH-003 — BEST-style city bus (use original/unbranded livery unless licensed)
+- JP-VEH-004 — compact hatchback
+- JP-VEH-005 — sedan
+- JP-VEH-006 — SUV
+- JP-VEH-007 — delivery van
+- JP-VEH-008 — light goods truck
+- JP-VEH-009 — heavy truck
+- JP-VEH-010 — police vehicle
+- JP-VEH-011 — ambulance
+- JP-VEH-012 — city scooter
+
+## Mumbai world and zones — JP-ZONE / JP-LAND
+- JP-ZONE-001 — Marine Drive (first playable zone, P0)
+- JP-ZONE-002 — South Mumbai
+- JP-ZONE-003 — Bandra
+- JP-ZONE-004 — Worli
+- JP-ZONE-005 — Dadar
+- JP-ZONE-006 — Juhu
+- JP-ZONE-007 — Andheri
+- JP-ZONE-008 — Powai
+- JP-LAND-001 — Gateway of India landmark
+- JP-LAND-002 — Bandra-Worli Sea Link landmark
+- JP-LAND-003 — Marine Drive / Queen's Necklace skyline set
+- JP-LAND-004 — Haji Ali landmark
+- JP-LAND-005 — Siddhivinayak-area landmark set
+
+Landmark recreations must be checked for accuracy and any applicable usage restrictions. Generic zone dressing should not be mistaken for an exact landmark model.
+
+## Environment — JP-ROAD / JP-BLD / JP-PROP
+- JP-ROAD-001 — urban asphalt road kit (P0)
+- JP-ROAD-002 — lane markings and road decals
+- JP-ROAD-003 — junction and intersection kit
+- JP-ROAD-004 — flyover and bridge modules
+- JP-ROAD-005 — footpath and kerb kit
+- JP-BLD-001 — low-rise shopfronts
+- JP-BLD-002 — apartment blocks
+- JP-BLD-003 — office buildings
+- JP-BLD-004 — restaurant / café fronts
+- JP-BLD-005 — petrol pump
+- JP-PROP-001 — traffic signal and street sign kit (P0)
+- JP-PROP-002 — streetlights
+- JP-PROP-003 — barriers and cones
+- JP-PROP-004 — bus stops and benches
+- JP-PROP-005 — bins, poles and utility boxes
+- JP-PROP-006 — roadside stalls and kiosks
+- JP-ENV-001 — trees and coastal vegetation
+- JP-ENV-002 — day/night lighting setup
+- JP-ENV-003 — rain and wet-road environment
+
+## Missions — JP-MISS
+- JP-MISS-001 — insulated delivery backpack (P0)
+- JP-MISS-002 — food delivery parcel
+- JP-MISS-003 — courier package
+- JP-MISS-004 — pickup/drop-off marker
+- JP-MISS-005 — mission destination marker
+- JP-MISS-006 — VIP / fragile delivery package
+
+## UI — JP-UI
+- JP-UI-001 — JP RIDER logo and app icon
+- JP-UI-002 — main menu and loading screen
+- JP-UI-003 — garage and bike selection
+- JP-UI-004 — in-game HUD
+- JP-UI-005 — minimap and navigation markers
+- JP-UI-006 — mission briefing and results
+- JP-UI-007 — player profile and progression
+- JP-UI-008 — wallet / coins / rewards display
+- JP-UI-009 — settings and accessibility icons
+
+## Effects — JP-FX
+- JP-FX-001 — exhaust and engine smoke
+- JP-FX-002 — dust and road debris
+- JP-FX-003 — rain and water spray
+- JP-FX-004 — boost trail
+- JP-FX-005 — sparks and collision feedback
+- JP-FX-006 — pickup and reward feedback
+
+## Audio — JP-AUD
+- JP-AUD-001 — motorcycle engine idle / rev / acceleration
+- JP-AUD-002 — motorcycle braking / skid
+- JP-AUD-003 — horns
+- JP-AUD-004 — Mumbai traffic ambience
+- JP-AUD-005 — coastal / city ambience
+- JP-AUD-006 — UI and mission feedback
+- JP-AUD-007 — original menu / gameplay music
+
+## Required metadata for every asset
+Each asset must have an `asset.json` manifest containing: stable ID, name, category, version, status, formats, target platform, game uses, zone scope, source/creator, licence and attribution, dependencies, technical metrics, and change history. See the naming and versioning guides before creating files.
+
+## Delivery order
+1. P0 starter motorcycle, rider/gear, auto, taxi, backpack, road kit and Marine Drive blockout.
+2. Traffic variety, street props and first mission assets.
+3. Remaining Mumbai zones and landmarks.
+4. Garage/UI polish, effects, audio and additional motorcycles.
