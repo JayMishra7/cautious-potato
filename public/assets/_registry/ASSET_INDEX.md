@@ -207,3 +207,16 @@ Five original landmark-inspired architectural blockouts exported in one self-con
 - JP-STREET-001G — Residential building entrance
 
 Seven original generic street-detail blockouts exported in one self-contained GLTF; placement, refinement and mobile QA pending.
+
+
+## BATCH-ROAD-001 — Mumbai road infrastructure kit
+- JP-ROAD-001A — Two-lane asphalt road segment
+- JP-ROAD-001B — Painted lane divider markings
+- JP-ROAD-001C — Zebra pedestrian crossing
+- JP-ROAD-001D — Raised speed breaker
+- JP-ROAD-001E — Traffic signal assembly
+- JP-ROAD-001F — Street lamp pole
+- JP-ROAD-001G — Roadside curb and drain module
+- JP-ROAD-001H — Concrete median divider
+
+Eight original road infrastructure blockouts in one self-contained GLTF; alignment, collision, integration and mobile QA pending.
